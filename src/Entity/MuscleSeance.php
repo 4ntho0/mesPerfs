@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Entity;
+
+use App\Repository\MuscleSeanceRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity(repositoryClass: MuscleSeanceRepository::class)]
+class MuscleSeance
+{
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\ManyToOne(inversedBy: 'muscleSeances')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?seance $idSeance = null;
+
+    #[ORM\Column]
+    private ?int $ordre = null;
+
+    /**
+     * @var Collection<int, ExerciceSeance>
+     */
+    #[ORM\OneToMany(targetEntity: ExerciceSeance::class, mappedBy: 'idMuscleSeance')]
+    private Collection $exerciceSeances;
+
+    #[ORM\ManyToOne(inversedBy: 'muscleSeances')]
+    #[ORM\JoinColumn(nullable: false)]
+    private ?muscleReference $idMuscleReference = null;
+
+    public function __construct()
+    {
+        $this->exerciceSeances = new ArrayCollection();
+    }
+
+    public function getId(): ?int
+    {
+        return $this->id;
+    }
+
+    public function getIdSeance(): ?seance
+    {
+        return $this->idSeance;
+    }
+
+    public function setIdSeance(?seance $idSeance): static
+    {
+        $this->idSeance = $idSeance;
+
+        return $this;
+    }
+
+    public function getOrdre(): ?int
+    {
+        return $this->ordre;
+    }
+
+    public function setOrdre(int $ordre): static
+    {
+        $this->ordre = $ordre;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, ExerciceSeance>
+     */
+    public function getExerciceSeances(): Collection
+    {
+        return $this->exerciceSeances;
+    }
+
+    public function addExerciceSeance(ExerciceSeance $exerciceSeance): static
+    {
+        if (!$this->exerciceSeances->contains($exerciceSeance)) {
+            $this->exerciceSeances->add($exerciceSeance);
+            $exerciceSeance->setIdMuscleSeance($this);
+        }
+
+        return $this;
+    }
+
+    public function removeExerciceSeance(ExerciceSeance $exerciceSeance): static
+    {
+        if ($this->exerciceSeances->removeElement($exerciceSeance)) {
+            // set the owning side to null (unless already changed)
+            if ($exerciceSeance->getIdMuscleSeance() === $this) {
+                $exerciceSeance->setIdMuscleSeance(null);
+            }
+        }
+
+        return $this;
+    }
+
+    public function getIdMuscleReference(): ?muscleReference
+    {
+        return $this->idMuscleReference;
+    }
+
+    public function setIdMuscleReference(?muscleReference $idMuscleReference): static
+    {
+        $this->idMuscleReference = $idMuscleReference;
+
+        return $this;
+    }
+}
