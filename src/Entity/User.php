@@ -22,7 +22,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $username = null;
 
     /**
-     * @var list<string> The user roles
+     * @var list<string>
      */
     #[ORM\Column]
     private array $roles = [];
@@ -39,7 +39,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     private ?string $prenom = null;
 
-    #[ORM\Column]
+    #[ORM\Column(type: 'date')]
     private ?\DateTime $dateNaissance = null;
 
     #[ORM\Column]
@@ -49,7 +49,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private ?\DateTimeImmutable $dateInscription = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $poids = null;
+    private ?float $poids = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $taille = null;
@@ -95,23 +95,15 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    /**
-     * A visual identifier that represents this user.
-     *
-     * @see UserInterface
-     */
     public function getUserIdentifier(): string
     {
         return (string) $this->username;
     }
 
-    /**
-     * @see UserInterface
-     */
     public function getRoles(): array
     {
         $roles = $this->roles;
-        // guarantee every user at least has ROLE_USER
+
         $roles[] = 'ROLE_USER';
 
         return array_unique($roles);
@@ -127,9 +119,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    /**
-     * @see PasswordAuthenticatedUserInterface
-     */
     public function getPassword(): ?string
     {
         return $this->password;
@@ -208,12 +197,12 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function getPoids(): ?int
+    public function getPoids(): ?float
     {
         return $this->poids;
     }
 
-    public function setPoids(?int $poids): static
+    public function setPoids(?float $poids): static
     {
         $this->poids = $poids;
 
@@ -277,7 +266,6 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function removeSeance(Seance $seance): static
     {
         if ($this->seances->removeElement($seance)) {
-            // set the owning side to null (unless already changed)
             if ($seance->getIdUser() === $this) {
                 $seance->setIdUser(null);
             }
@@ -294,8 +282,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this->exerciceReferences;
     }
 
-    public function addExerciceReference(ExerciceReference $exerciceReference): static
-    {
+    public function addExerciceReference(
+        ExerciceReference $exerciceReference
+    ): static {
         if (!$this->exerciceReferences->contains($exerciceReference)) {
             $this->exerciceReferences->add($exerciceReference);
             $exerciceReference->setIdChampion($this);
@@ -304,10 +293,10 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         return $this;
     }
 
-    public function removeExerciceReference(ExerciceReference $exerciceReference): static
-    {
+    public function removeExerciceReference(
+        ExerciceReference $exerciceReference
+    ): static {
         if ($this->exerciceReferences->removeElement($exerciceReference)) {
-            // set the owning side to null (unless already changed)
             if ($exerciceReference->getIdChampion() === $this) {
                 $exerciceReference->setIdChampion(null);
             }

@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\ExerciceReferenceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use App\Entity\MuscleReference;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ExerciceReferenceRepository::class)]
@@ -20,7 +21,7 @@ class ExerciceReference
 
     #[ORM\ManyToOne(inversedBy: 'exerciceReferences')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?muscleReference $idMuscleReference = null;
+    private ?MuscleReference $idMuscleReference = null;
 
     #[ORM\ManyToOne(inversedBy: 'exerciceReferences')]
     private ?user $idChampion = null;
@@ -56,12 +57,12 @@ class ExerciceReference
         return $this;
     }
 
-    public function getIdMuscleReference(): ?muscleReference
+    public function getIdMuscleReference(): ?MuscleReference
     {
         return $this->idMuscleReference;
     }
 
-    public function setIdMuscleReference(?muscleReference $idMuscleReference): static
+    public function setIdMuscleReference(?MuscleReference $idMuscleReference): static
     {
         $this->idMuscleReference = $idMuscleReference;
 

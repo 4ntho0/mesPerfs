@@ -6,6 +6,7 @@ use App\Repository\MuscleSeanceRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\MuscleReference;
 
 #[ORM\Entity(repositoryClass: MuscleSeanceRepository::class)]
 class MuscleSeance
@@ -30,7 +31,7 @@ class MuscleSeance
 
     #[ORM\ManyToOne(inversedBy: 'muscleSeances')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?muscleReference $idMuscleReference = null;
+    private ?MuscleReference $idMuscleReference = null;
 
     public function __construct()
     {
@@ -96,12 +97,12 @@ class MuscleSeance
         return $this;
     }
 
-    public function getIdMuscleReference(): ?muscleReference
+    public function getIdMuscleReference(): ?MuscleReference
     {
         return $this->idMuscleReference;
     }
 
-    public function setIdMuscleReference(?muscleReference $idMuscleReference): static
+    public function setIdMuscleReference(?MuscleReference $idMuscleReference): static
     {
         $this->idMuscleReference = $idMuscleReference;
 

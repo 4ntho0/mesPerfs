@@ -1,0 +1,33 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil - MesPerfs{% endblock %}
+
+{% block body %}
+
+    <div class="profile-page">
+
+        <h1>Modifier mon profil</h1>
+
+        {{ form_start(form) }}
+
+            {{ form_row(form.username) }}
+            {{ form_row(form.nom) }}
+            {{ form_row(form.prenom) }}
+            {{ form_row(form.dateNaissance) }}
+            {{ form_row(form.poids) }}
+            {{ form_row(form.taille) }}
+            {{ form_row(form.visible) }}
+
+            <button type="submit">
+                Enregistrer
+            </button>
+
+        {{ form_end(form) }}
+
+        <a href="{{ path('app_profile') }}">
+            Annuler
+        </a>
+
+    </div>
+
+{% endblock %}
