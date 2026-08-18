@@ -2,9 +2,18 @@
 
 {% block body %}
 
-<h1>Bienvenue sur MesPerfs</h1>
+	<h1>Bienvenue sur MesPerfs</h1>
+	<div>
+		<a href="{{ path('app_profile') }}">
+			Mon profil
+		</a>
+	</div>
 
-<a href="{{ path('app_profile') }}">
-    Mon profil
-</a>
+	<div>
+		<a href="{{ path('app_seance_new') }}" class="btn-ajouter-seance">
+			+ Ajouter une séance
+		</a>
+	</div>
+
+
 {% endblock %}

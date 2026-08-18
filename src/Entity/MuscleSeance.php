@@ -18,7 +18,7 @@ class MuscleSeance
 
     #[ORM\ManyToOne(inversedBy: 'muscleSeances')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?seance $idSeance = null;
+    private ?Seance $idSeance = null;
 
     #[ORM\Column]
     private ?int $ordre = null;
@@ -43,12 +43,12 @@ class MuscleSeance
         return $this->id;
     }
 
-    public function getIdSeance(): ?seance
+    public function getIdSeance(): ?Seance
     {
         return $this->idSeance;
     }
 
-    public function setIdSeance(?seance $idSeance): static
+    public function setIdSeance(?Seance $idSeance): static
     {
         $this->idSeance = $idSeance;
 

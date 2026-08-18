@@ -18,7 +18,7 @@ class Seance
 
     #[ORM\ManyToOne(inversedBy: 'seances')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?user $idUser = null;
+    private ?User $idUser = null;
 
     #[ORM\Column]
     private ?\DateTime $date = null;
@@ -26,10 +26,10 @@ class Seance
     #[ORM\Column(type: Types::TIME_MUTABLE)]
     private ?\DateTime $heureDebut = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
+    #[ORM\Column(type: Types::TIME_MUTABLE, nullable: true)]
     private ?\DateTime $heureFin = null;
 
-    #[ORM\Column]
+    #[ORM\Column(nullable: true)]
     private ?int $xpGagnee = null;
 
     /**
@@ -48,12 +48,12 @@ class Seance
         return $this->id;
     }
 
-    public function getIdUser(): ?user
+    public function getIdUser(): ?User
     {
         return $this->idUser;
     }
 
-    public function setIdUser(?user $idUser): static
+    public function setIdUser(?User $idUser): static
     {
         $this->idUser = $idUser;
 
@@ -89,7 +89,7 @@ class Seance
         return $this->heureFin;
     }
 
-    public function setHeureFin(\DateTime $heureFin): static
+    public function setHeureFin(?\DateTime $heureFin): static
     {
         $this->heureFin = $heureFin;
 
@@ -101,7 +101,7 @@ class Seance
         return $this->xpGagnee;
     }
 
-    public function setXpGagnee(int $xpGagnee): static
+    public function setXpGagnee(?int $xpGagnee): static
     {
         $this->xpGagnee = $xpGagnee;
 

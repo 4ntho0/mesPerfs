@@ -17,11 +17,11 @@ class ExerciceSeance
 
     #[ORM\ManyToOne(inversedBy: 'exerciceSeances')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?exerciceReference $idExerciceReference = null;
+    private ?ExerciceReference $idExerciceReference = null;
 
     #[ORM\ManyToOne(inversedBy: 'exerciceSeances')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?muscleSeance $idMuscleSeance = null;
+    private ?MuscleSeance $idMuscleSeance = null;
 
     #[ORM\Column]
     private ?int $ordre = null;
@@ -45,24 +45,24 @@ class ExerciceSeance
         return $this->id;
     }
 
-    public function getIdExerciceReference(): ?exerciceReference
+    public function getIdExerciceReference(): ?ExerciceReference
     {
         return $this->idExerciceReference;
     }
 
-    public function setIdExerciceReference(?exerciceReference $idExerciceReference): static
+    public function setIdExerciceReference(?ExerciceReference $idExerciceReference): static
     {
         $this->idExerciceReference = $idExerciceReference;
 
         return $this;
     }
 
-    public function getIdMuscleSeance(): ?muscleSeance
+    public function getIdMuscleSeance(): ?MuscleSeance
     {
         return $this->idMuscleSeance;
     }
 
-    public function setIdMuscleSeance(?muscleSeance $idMuscleSeance): static
+    public function setIdMuscleSeance(?MuscleSeance $idMuscleSeance): static
     {
         $this->idMuscleSeance = $idMuscleSeance;
 

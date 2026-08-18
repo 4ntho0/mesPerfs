@@ -1,0 +1,241 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Ajouter une séance
+{% endblock %}
+
+{% block body %}
+
+    <div class="seance-container">
+
+        {% if seance.heureFin is null %}
+
+            <h1>Nouvelle séance</h1>
+
+            <p>
+                Séance commencée le
+                {{ seance.date|date('d/m/Y') }}
+                à
+                {{ seance.heureDebut|date('H:i') }}
+            </p>
+
+
+            {# ============================= #}
+            {# AJOUTER UN GROUPE MUSCULAIRE #}
+            {# ============================= #}
+
+            <section class="ajouter-muscle">
+
+                <h2>Ajouter un groupe musculaire</h2>
+
+                <form
+                    method="POST"
+                    action="{{ path('app_seance_add_muscle', {
+                        id: seance.id
+                    }) }}"
+                >
+
+                    <select name="muscle" required>
+
+                        <option value="">
+                            -- Choisir un muscle --
+                        </option>
+
+                        {% for muscle in muscles %}
+
+                            <option value="{{ muscle.id }}">
+                                {{ muscle.nom }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <button type="submit">
+                        + Ajouter groupe musculaire
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            {# ============================= #}
+            {# GROUPES MUSCULAIRES AJOUTÉS  #}
+            {# ============================= #}
+
+            {% for muscleSeance in seance.muscleSeances %}
+
+                <section class="muscle-seance">
+
+                    <h2>
+                        {{ muscleSeance.idMuscleReference.nom }}
+                    </h2>
+
+
+                    {# ============================= #}
+                    {# AJOUTER UN EXERCICE            #}
+                    {# ============================= #}
+
+                    <form
+                        method="POST"
+                        action="{{ path('app_seance_add_exercice', {
+                            id: seance.id,
+                            muscleId: muscleSeance.id
+                        }) }}"
+                    >
+
+                        <select name="exercice" required>
+
+                            <option value="">
+                                -- Choisir un exercice --
+                            </option>
+
+                            {% for exercice in muscleSeance.idMuscleReference.exerciceReferences %}
+
+                                <option value="{{ exercice.id }}">
+                                    {{ exercice.nom }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                        <button type="submit">
+                            + Ajouter exercice
+                        </button>
+
+                    </form>
+
+
+                    {# ============================= #}
+                    {# EXERCICES AJOUTÉS              #}
+                    {# ============================= #}
+
+                    {% for exerciceSeance in muscleSeance.exerciceSeances %}
+
+                        <div class="exercice-seance">
+
+                            <h3>
+                                {{ exerciceSeance.idExerciceReference.nom }}
+                            </h3>
+
+
+                            {# ============================= #}
+                            {# SÉRIES                         #}
+                            {# ============================= #}
+
+                            <div class="series">
+
+                                {% for serie in exerciceSeance.series %}
+
+                                    <div class="serie">
+
+                                        <span>
+                                            Série {{ serie.ordre }},
+                                        </span>
+
+                                        <span>
+                                            {{ serie.repetition }}
+                                            répétitions
+                                        </span>
+
+                                        <span>
+                                            {{ serie.poids }}
+                                            kg
+                                        </span>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            {# ============================= #}
+                            {# AJOUTER UNE SÉRIE              #}
+                            {# ============================= #}
+
+                            <form
+                                method="POST"
+                                action="{{ path('app_seance_add_serie', {
+                                    id: seance.id,
+                                    exerciceId: exerciceSeance.id
+                                }) }}"
+                            >
+
+                                <input
+                                    type="number"
+                                    name="repetition"
+                                    placeholder="Répétitions"
+                                    min="1"
+                                    required
+                                >
+
+                                <input
+                                    type="number"
+                                    name="poids"
+                                    placeholder="Poids (kg)"
+                                    min="0"
+                                    step="0.5"
+                                    required
+                                >
+
+                                <button type="submit">
+                                    + Ajouter série
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    {% endfor %}
+
+                </section>
+
+            {% endfor %}
+
+
+            {# ============================= #}
+            {# FIN DE SÉANCE                  #}
+            {# ============================= #}
+
+            <div class="fin-seance">
+
+                <form
+                    method="POST"
+                    action="{{ path('app_seance_finish', {
+                        id: seance.id
+                    }) }}"
+                >
+
+                    <button type="submit">
+                        ✓ Fin de séance
+                    </button>
+
+                </form>
+
+            </div>
+
+        {% else %}
+
+            {# ============================= #}
+            {# SÉANCE TERMINÉE                 #}
+            {# ============================= #}
+
+            <div class="seance-terminee">
+
+                <h1>Séance terminée</h1>
+
+                <p>
+                    Séance terminée à
+                    {{ seance.heureFin|date('H:i') }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+{% endblock %}
