@@ -26,6 +26,9 @@ class Serie
     #[ORM\Column]
     private ?float $poids = null;
 
+    #[ORM\Column]
+    private ?int $xpGagnee = 0;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -75,6 +78,18 @@ class Serie
     public function setPoids(float $poids): static
     {
         $this->poids = $poids;
+
+        return $this;
+    }
+
+    public function getXpGagnee(): ?int
+    {
+        return $this->xpGagnee;
+    }
+
+    public function setXpGagnee(int $xpGagnee): static
+    {
+        $this->xpGagnee = $xpGagnee;
 
         return $this;
     }

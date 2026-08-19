@@ -72,10 +72,17 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\OneToMany(targetEntity: ExerciceReference::class, mappedBy: 'idChampion')]
     private Collection $exerciceReferences;
 
+    /**
+     * @var Collection<int, Pr>
+     */
+    #[ORM\OneToMany(targetEntity: Pr::class, mappedBy: 'idUser')]
+    private Collection $prs;
+
     public function __construct()
     {
         $this->seances = new ArrayCollection();
         $this->exerciceReferences = new ArrayCollection();
+        $this->prs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -299,6 +306,36 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
         if ($this->exerciceReferences->removeElement($exerciceReference)) {
             if ($exerciceReference->getIdChampion() === $this) {
                 $exerciceReference->setIdChampion(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Pr>
+     */
+    public function getPrs(): Collection
+    {
+        return $this->prs;
+    }
+
+    public function addPr(Pr $pr): static
+    {
+        if (!$this->prs->contains($pr)) {
+            $this->prs->add($pr);
+            $pr->setIdUser($this);
+        }
+
+        return $this;
+    }
+
+    public function removePr(Pr $pr): static
+    {
+        if ($this->prs->removeElement($pr)) {
+            // set the owning side to null (unless already changed)
+            if ($pr->getIdUser() === $this) {
+                $pr->setIdUser(null);
             }
         }
 

@@ -24,10 +24,22 @@ class ExerciceReference
     private ?MuscleReference $idMuscleReference = null;
 
     #[ORM\ManyToOne(inversedBy: 'exerciceReferences')]
-    private ?user $idChampion = null;
+    private ?User $idChampion = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $prChampion = null;
+
+    #[ORM\Column]
+    private ?int $xpParSerie = 5;
+
+    #[ORM\Column]
+    private ?int $xpParExercice = 10;
+
+     #[ORM\Column]
+    private ?int $xpParPR = 25;
+
+    #[ORM\Column]
+    private ?int $xpParChampion = 50;
 
     /**
      * @var Collection<int, ExerciceSeance>
@@ -35,9 +47,16 @@ class ExerciceReference
     #[ORM\OneToMany(targetEntity: ExerciceSeance::class, mappedBy: 'idExerciceReference')]
     private Collection $exerciceSeances;
 
+    /**
+     * @var Collection<int, Pr>
+     */
+    #[ORM\OneToMany(targetEntity: Pr::class, mappedBy: 'idExerciceReference')]
+    private Collection $prs;
+
     public function __construct()
     {
         $this->exerciceSeances = new ArrayCollection();
+        $this->prs = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -69,12 +88,12 @@ class ExerciceReference
         return $this;
     }
 
-    public function getIdChampion(): ?user
+    public function getIdChampion(): ?User
     {
         return $this->idChampion;
     }
 
-    public function setIdChampion(?user $idChampion): static
+    public function setIdChampion(?User $idChampion): static
     {
         $this->idChampion = $idChampion;
 
@@ -92,7 +111,53 @@ class ExerciceReference
 
         return $this;
     }
+    public function getXpParSerie(): ?int
+    {
+        return $this->xpParSerie;
+    }
 
+    public function setXpParSerie(int $xpParSerie): static
+    {
+        $this->xpParSerie = $xpParSerie;
+
+        return $this;
+    }
+
+    public function getXpParExercice(): ?int
+    {
+        return $this->xpParExercice;
+    }
+
+    public function setXpParExercice(int $xpParExercice): static
+    {
+        $this->xpParExercice = $xpParExercice;
+
+        return $this;
+    }
+
+    public function getXpParPR(): ?int
+    {
+        return $this->xpParPR;
+    }
+
+    public function setXpParPR(int $xpParPR): static
+    {
+        $this->xpParPR = $xpParPR;
+
+        return $this;
+    }
+
+    public function getXpParChampion(): ?int
+    {
+        return $this->xpParChampion;
+    }
+
+    public function setXpParChampion(int $xpParChampion): static
+    {
+        $this->xpParChampion = $xpParChampion;
+
+        return $this;
+    }
     /**
      * @return Collection<int, ExerciceSeance>
      */
@@ -117,6 +182,36 @@ class ExerciceReference
             // set the owning side to null (unless already changed)
             if ($exerciceSeance->getIdExerciceReference() === $this) {
                 $exerciceSeance->setIdExerciceReference(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Pr>
+     */
+    public function getPrs(): Collection
+    {
+        return $this->prs;
+    }
+
+    public function addPr(Pr $pr): static
+    {
+        if (!$this->prs->contains($pr)) {
+            $this->prs->add($pr);
+            $pr->setIdExerciceReference($this);
+        }
+
+        return $this;
+    }
+
+    public function removePr(Pr $pr): static
+    {
+        if ($this->prs->removeElement($pr)) {
+            // set the owning side to null (unless already changed)
+            if ($pr->getIdExerciceReference() === $this) {
+                $pr->setIdExerciceReference(null);
             }
         }
 

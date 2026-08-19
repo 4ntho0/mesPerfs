@@ -6,8 +6,10 @@ use App\Entity\Seance;
 use App\Entity\MuscleSeance;
 use App\Entity\ExerciceSeance;
 use App\Entity\Serie;
+use App\Entity\Pr;
 use App\Entity\MuscleReference;
 use App\Entity\ExerciceReference;
+use App\Repository\PrRepository;
 use App\Repository\MuscleReferenceRepository;
 use App\Repository\ExerciceReferenceRepository;
 use App\Repository\SeanceRepository;
@@ -176,32 +178,52 @@ class SeanceController extends AbstractController
         ]);
     }
 
-    #[Route('/seance/{id}/exercice/{exerciceId}/add-serie', name: 'app_seance_add_serie', methods: ['POST'])]
+    #[Route(
+        '/seance/{id}/exercice/{exerciceId}/add-serie',
+        name: 'app_seance_add_serie',
+        methods: ['POST']
+    )]
     public function addSerie(
         Seance $seance,
         int $exerciceId,
         Request $request,
-        EntityManagerInterface $entityManager
+        EntityManagerInterface $entityManager,
+        PrRepository $prRepository
     ): Response {
 
-        if ($seance->getIdUser() !== $this->getUser()) {
+        $user = $this->getUser();
+
+        // Vérifie que la séance appartient à l'utilisateur
+        if ($seance->getIdUser() !== $user) {
             throw $this->createAccessDeniedException();
         }
 
+        // Vérifie que la séance n'est pas terminée
         if ($seance->getHeureFin() !== null) {
             throw $this->createAccessDeniedException(
                 'Cette séance est déjà terminée.'
             );
         }
 
+        // Récupère l'exercice de séance
         $exerciceSeance = $entityManager
             ->getRepository(ExerciceSeance::class)
             ->find($exerciceId);
 
         if (!$exerciceSeance) {
-            throw $this->createNotFoundException('Exercice de séance introuvable.');
+            throw $this->createNotFoundException(
+                'Exercice de séance introuvable.'
+            );
         }
 
+        // Vérifie que l'exercice appartient bien à cette séance
+        if (
+            $exerciceSeance->getIdMuscleSeance()->getIdSeance() !== $seance
+        ) {
+            throw $this->createAccessDeniedException();
+        }
+
+        // Récupération des données du formulaire
         $repetition = $request->request->get('repetition');
         $poids = $request->request->get('poids');
 
@@ -211,17 +233,121 @@ class SeanceController extends AbstractController
             ]);
         }
 
-        $serie = new Serie();
+        $repetition = (int) $repetition;
+        $poids = (float) $poids;
 
-        $serie->setIdExercice($exerciceSeance);
+        // Vérification des valeurs
+        if ($repetition <= 0 || $poids < 0) {
+            return $this->redirectToRoute('app_seance_add', [
+                'id' => $seance->getId()
+            ]);
+        }
+
+        // Récupère l'exercice de référence
+        $exerciceReference = $exerciceSeance->getIdExerciceReference();
+
+        /*
+         * ==========================================================
+         * 1. RECHERCHE DU PR PERSONNEL
+         * ==========================================================
+         */
+
+        $pr = $prRepository->findByUserAndExercice(
+            $user,
+            $exerciceReference
+        );
+
+        $nouveauPr = false;
+
+        // Aucun PR existant
+        if ($pr === null) {
+
+            $pr = new Pr();
+
+            $pr->setIdUser($user);
+            $pr->setIdExerciceReference($exerciceReference);
+            $pr->setPoids($poids);
+            $pr->setDate(new \DateTime());
+
+            $entityManager->persist($pr);
+
+            $nouveauPr = true;
+
+            // Nouveau poids supérieur au PR actuel
+        } elseif ($poids > $pr->getPoids()) {
+
+            $pr->setPoids($poids);
+            $pr->setDate(new \DateTime());
+
+            $nouveauPr = true;
+        }
+
+        /*
+         * ==========================================================
+         * 2. CRÉATION DE LA SÉRIE
+         * ==========================================================
+         */
 
         $ordre = $exerciceSeance->getSeries()->count() + 1;
 
+        $serie = new Serie();
+
         $serie->setOrdre($ordre);
-        $serie->setRepetition((int) $repetition);
-        $serie->setPoids((float) $poids);
+        $serie->setRepetition($repetition);
+        $serie->setPoids($poids);
+
+        $exerciceSeance->addSeries($serie);
+
+        /*
+         * ==========================================================
+         * 3. CALCUL XP DE LA SÉRIE
+         * ==========================================================
+         *
+         * Base :
+         * + XP par série
+         *
+         * Bonus :
+         * + XP par PR si nouveau PR
+         */
+
+        $xpSerie = $exerciceReference->getXpParSerie();
+
+        if ($nouveauPr) {
+            $xpSerie += $exerciceReference->getXpParPr();
+        }
+
+        $serie->setXpGagnee($xpSerie);
 
         $entityManager->persist($serie);
+
+
+        /*
+         * ==========================================================
+         * 4. CALCUL XP TOTAL DE L'EXERCICE
+         * ==========================================================
+         *
+         * XP de l'exercice =
+         * somme des XP de toutes les séries
+         * + XP bonus de l'exercice
+         */
+
+        $xpExercice = $exerciceReference->getXpParExercice();
+
+        foreach ($exerciceSeance->getSeries() as $serieExistante) {
+            $xpExercice += $serieExistante->getXpGagnee();
+        }
+
+        // On ajoute la série actuelle qui vient d'être créée
+        $xpExercice += $serie->getXpGagnee();
+
+        $exerciceSeance->setXpGagnee($xpExercice);
+
+        /*
+         * ==========================================================
+         * 5. SAUVEGARDE
+         * ==========================================================
+         */
+
         $entityManager->flush();
 
         return $this->redirectToRoute('app_seance_add', [
@@ -234,7 +360,9 @@ class SeanceController extends AbstractController
         EntityManagerInterface $entityManager
     ): Response {
 
-        if ($seance->getIdUser() !== $this->getUser()) {
+        $user = $this->getUser();
+
+        if ($seance->getIdUser() !== $user) {
             throw $this->createAccessDeniedException();
         }
 
@@ -243,10 +371,53 @@ class SeanceController extends AbstractController
             return $this->redirectToRoute('app_home');
         }
 
+        /*
+         * Calcul de l'XP des exercices
+         */
+        $xpExercices = 0;
+
+        foreach ($seance->getMuscleSeances() as $muscleSeance) {
+
+            foreach ($muscleSeance->getExerciceSeances() as $exerciceSeance) {
+
+                /*
+                 * L'XP de l'exercice =
+                 * somme des XP de ses séries
+                 * + XP propre à l'exercice
+                 */
+
+                $xpExercice = $exerciceSeance
+                    ->getIdExerciceReference()
+                    ->getXpParExercice();
+
+                foreach ($exerciceSeance->getSeries() as $serie) {
+                    $xpExercice += $serie->getXpGagnee();
+                }
+
+                $exerciceSeance->setXpGagnee($xpExercice);
+
+                $xpExercices += $xpExercice;
+            }
+        }
+
+        /*
+         * Bonus de fin de séance
+         */
+        $xpSeance = $xpExercices + 10;
+
+        /*
+         * Termine la séance
+         */
         $seance->setHeureFin(new \DateTime());
 
-        // Pour l'instant
-        $seance->setXpGagnee(0);
+        $seance->setXpGagnee($xpSeance);
+
+        /*
+         * Ajoute l'XP au User
+         */
+        $user->setXp(
+            $user->getXp() + $xpSeance
+        );
 
         $entityManager->flush();
 
