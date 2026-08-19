@@ -20,7 +20,13 @@ class Rang
     private ?int $xpMin = null;
 
     #[ORM\Column]
-    private ?int $xpMax = null;
+    private ?int $ordre = null;
+
+    #[ORM\Column(length: 255)]
+    private ?string $icone = null;
+
+    #[ORM\Column(length: 7)]
+    private ?string $couleur = null;
 
     public function getId(): ?int
     {
@@ -51,14 +57,38 @@ class Rang
         return $this;
     }
 
-    public function getXpMax(): ?int
+    public function getOrdre(): ?int
     {
-        return $this->xpMax;
+        return $this->ordre;
     }
 
-    public function setXpMax(int $xpMax): static
+    public function setOrdre(int $ordre): static
     {
-        $this->xpMax = $xpMax;
+        $this->ordre = $ordre;
+
+        return $this;
+    }
+
+    public function getIcone(): ?string
+    {
+        return $this->icone;
+    }
+
+    public function setIcone(string $icone): static
+    {
+        $this->icone = $icone;
+
+        return $this;
+    }
+
+    public function getCouleur(): ?string
+    {
+        return $this->couleur;
+    }
+
+    public function setCouleur(string $couleur): static
+    {
+        $this->couleur = $couleur;
 
         return $this;
     }

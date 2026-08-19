@@ -15,5 +15,12 @@
 		</a>
 	</div>
 
+	<p>XP :
+		{{ user.xp }}</p>
+	<h2 style="color: {{ rang.couleur }};">
+		{{ rang.nom }}
+	</h2>
+	<img src="{{ asset('images/rangs/' ~ rang.icone) }}" alt="{{ rang.nom }}">
+
 
 {% endblock %}

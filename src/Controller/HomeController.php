@@ -2,20 +2,24 @@
 
 namespace App\Controller;
 
-
-use Doctrine\ORM\EntityManagerInterface;
+use App\Repository\RangRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
-use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 
 class HomeController extends AbstractController
 {
-
-
     #[Route('/', name: 'app_home')]
-    public function index(): Response
+    public function index(RangRepository $rangRepository): Response
     {
-        return $this->render('home.html.twig');
+        /** @var \App\Entity\User $user */
+        $user = $this->getUser();
+
+        $rang = $rangRepository->findByXp($user->getXp());
+
+        return $this->render('home.html.twig', [
+            'user' => $user,
+            'rang' => $rang,
+        ]);
     }
 }

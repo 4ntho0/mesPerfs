@@ -16,28 +16,14 @@ class RangRepository extends ServiceEntityRepository
         parent::__construct($registry, Rang::class);
     }
 
-    //    /**
-    //     * @return Rang[] Returns an array of Rang objects
-    //     */
-    //    public function findByExampleField($value): array
-    //    {
-    //        return $this->createQueryBuilder('r')
-    //            ->andWhere('r.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->orderBy('r.id', 'ASC')
-    //            ->setMaxResults(10)
-    //            ->getQuery()
-    //            ->getResult()
-    //        ;
-    //    }
-
-    //    public function findOneBySomeField($value): ?Rang
-    //    {
-    //        return $this->createQueryBuilder('r')
-    //            ->andWhere('r.exampleField = :val')
-    //            ->setParameter('val', $value)
-    //            ->getQuery()
-    //            ->getOneOrNullResult()
-    //        ;
-    //    }
+    public function findByXp(int $xp): ?Rang
+    {
+        return $this->createQueryBuilder('r')
+            ->where('r.xpMin <= :xp')
+            ->setParameter('xp', $xp)
+            ->orderBy('r.xpMin', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }
