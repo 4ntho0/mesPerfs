@@ -27,4 +27,15 @@ class PrRepository extends ServiceEntityRepository
             ->getQuery()
             ->getOneOrNullResult();
     }
+    public function findBestPrForExercice(
+        ExerciceReference $exerciceReference
+    ): ?Pr {
+        return $this->createQueryBuilder('p')
+            ->andWhere('p.idExerciceReference = :exercice')
+            ->setParameter('exercice', $exerciceReference)
+            ->orderBy('p.poids', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

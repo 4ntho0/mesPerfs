@@ -282,15 +282,35 @@ class SeanceController extends AbstractController
             $nouveauPr = true;
         }
 
+
         /*
          * ==========================================================
-         * 2. CRÉATION DE LA SÉRIE
+         * 2. RECHERCHE DU CHAMPION
          * ==========================================================
          */
 
-        $ordre = $exerciceSeance->getSeries()->count() + 1;
+        $nouveauChampion = false;
+
+        if (
+            $exerciceReference->getPrChampion() === null
+            || $poids > $exerciceReference->getPrChampion()
+        ) {
+            $nouveauChampion = true;
+
+            $exerciceReference->setIdChampion($user);
+            $exerciceReference->setPrChampion((int) $poids);
+        }
+
+
+        /*
+         * ==========================================================
+         * 3. CRÉATION DE LA SÉRIE
+         * ==========================================================
+         */
 
         $serie = new Serie();
+
+        $ordre = $exerciceSeance->getSeries()->count() + 1;
 
         $serie->setOrdre($ordre);
         $serie->setRepetition($repetition);
@@ -298,9 +318,10 @@ class SeanceController extends AbstractController
 
         $exerciceSeance->addSeries($serie);
 
+
         /*
          * ==========================================================
-         * 3. CALCUL XP DE LA SÉRIE
+         * 4. CALCUL XP DE LA SÉRIE
          * ==========================================================
          *
          * Base :
@@ -308,12 +329,17 @@ class SeanceController extends AbstractController
          *
          * Bonus :
          * + XP par PR si nouveau PR
+         * + XP par Champion si nouveau Champion
          */
 
         $xpSerie = $exerciceReference->getXpParSerie();
 
         if ($nouveauPr) {
-            $xpSerie += $exerciceReference->getXpParPr();
+            $xpSerie += $exerciceReference->getXpParPR();
+        }
+
+        if ($nouveauChampion) {
+            $xpSerie += $exerciceReference->getXpParChampion();
         }
 
         $serie->setXpGagnee($xpSerie);
@@ -323,7 +349,7 @@ class SeanceController extends AbstractController
 
         /*
          * ==========================================================
-         * 4. CALCUL XP TOTAL DE L'EXERCICE
+         * 5. CALCUL XP TOTAL DE L'EXERCICE
          * ==========================================================
          *
          * XP de l'exercice =
@@ -337,14 +363,12 @@ class SeanceController extends AbstractController
             $xpExercice += $serieExistante->getXpGagnee();
         }
 
-        // On ajoute la série actuelle qui vient d'être créée
-        $xpExercice += $serie->getXpGagnee();
-
         $exerciceSeance->setXpGagnee($xpExercice);
+
 
         /*
          * ==========================================================
-         * 5. SAUVEGARDE
+         * 6. SAUVEGARDE
          * ==========================================================
          */
 
@@ -353,6 +377,7 @@ class SeanceController extends AbstractController
         return $this->redirectToRoute('app_seance_add', [
             'id' => $seance->getId()
         ]);
+
     }
     #[Route('/seance/{id}/finish', name: 'app_seance_finish', methods: ['POST'])]
     public function finish(
