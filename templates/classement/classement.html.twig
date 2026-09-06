@@ -1,0 +1,130 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Classement - MesPerfs
+{% endblock %}
+
+{% block body %}
+
+<div class="classement-container">
+
+    <div class="classement-header">
+
+        <h1>CLASSEMENT</h1>
+
+        <p>
+            Les meilleurs athlètes de MesPerfs
+        </p>
+
+    </div>
+
+
+    <div class="classement-list">
+
+        {% for ligne in classement %}
+
+            {% set user = ligne.user %}
+            {% set rang = ligne.rang %}
+
+            <div
+                class="classement-card
+                style="--rang-color: {{ rang.couleur }}"
+                {% if loop.index == 1 %}
+                    classement-first
+                {% elseif loop.index == 2 %}
+                    classement-second
+                {% elseif loop.index == 3 %}
+                    classement-third
+                {% endif %}"
+            >
+
+                {# POSITION #}
+
+                <div class="classement-position">
+
+                    {% if loop.index == 1 %}
+
+                        🥇
+
+                    {% elseif loop.index == 2 %}
+
+                        🥈
+
+                    {% elseif loop.index == 3 %}
+
+                        🥉
+
+                    {% else %}
+
+                        {{ loop.index }}
+
+                    {% endif %}
+
+                </div>
+
+
+                {# RANG #}
+
+                <div class="classement-rang">
+
+                    {% if rang %}
+
+                        <img src="{{ asset('images/rangs/' ~ rang.icone) }}" alt="{{ rang.nom }}" style="width: 100px; height: 100px; object-fit: contain;">
+
+                    {% endif %}
+
+                </div>
+
+
+                {# UTILISATEUR #}
+
+                <div class="classement-user">
+
+                    <strong>
+                        {{ user.username }}
+                    </strong>
+
+                    {% if rang %}
+
+                        <span>
+                            {{ rang.nom }}
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                {# XP #}
+
+                <div class="classement-xp">
+
+                    <strong>
+                        {{ user.xp|number_format(0, ',', ' ') }}
+                    </strong>
+
+                    <span>
+                        XP
+                    </span>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="classement-empty">
+
+                <p>
+                    Aucun utilisateur dans le classement.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

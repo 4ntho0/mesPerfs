@@ -1,0 +1,238 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Les rangs - MesPerfs
+{% endblock %}
+
+{% block body %}
+
+<div class="rang-container">
+
+    {# ====================================================== #}
+    {# TITRE                                                   #}
+    {# ====================================================== #}
+
+    <div class="rang-header">
+
+        <h1>LES RANGS</h1>
+
+        <p>
+            Progresse, gagne de l'XP et grimpe jusqu'au sommet.
+        </p>
+
+    </div>
+
+
+    {# ====================================================== #}
+    {# LISTE DES RANGS                                         #}
+    {# ====================================================== #}
+
+    <section class="rang-section">
+
+        <h2>LES DIFFÉRENTS RANGS</h2>
+
+        <div class="rang-list">
+
+            {% for rang in rangs %}
+
+                <div
+                    class="rang-card"
+                    style="--rang-color: {{ rang.couleur }}"
+                >
+
+                    <div class="rang-icon">
+
+                        <img
+                            src="{{ asset('images/rangs/' ~ rang.icone) }}" style="width: 100px; height: 100px; object-fit: contain;"
+                            alt="{{ rang.nom }}"
+                        >
+
+                    </div>
+
+                    <div class="rang-info">
+
+                        <h3>
+                            {{ rang.nom }}
+                        </h3>
+
+                        <p>
+                            {{ rang.xpMin|number_format(0, ',', ' ') }} XP minimum
+                        </p>
+
+                    </div>
+
+                    <div class="rang-order">
+                        #{{ rang.ordre }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {# ====================================================== #}
+    {# COMMENT GAGNER DE L'XP                                  #}
+    {# ====================================================== #}
+
+    <section class="xp-section">
+
+        <h2>COMMENT GAGNER DE L'XP ?</h2>
+
+        <div class="xp-list">
+
+            <div class="xp-card">
+
+                <div class="xp-card-icon">
+                    💪
+                </div>
+
+                <div>
+
+                    <h3>Faire une série</h3>
+
+                    <p>
+                        Chaque série réalisée rapporte
+                        l'XP définie pour l'exercice.
+                    </p>
+
+                </div>
+
+                <strong>
+                    + XP
+                </strong>
+
+            </div>
+
+
+            <div class="xp-card">
+
+                <div class="xp-card-icon">
+                    🏆
+                </div>
+
+                <div>
+
+                    <h3>Battre son PR</h3>
+
+                    <p>
+                        Lorsque tu dépasses ton record personnel
+                        sur un exercice, tu gagnes un bonus d'XP.
+                    </p>
+
+                </div>
+
+                <strong>
+                    + XP PR
+                </strong>
+
+            </div>
+
+
+            <div class="xp-card">
+
+                <div class="xp-card-icon">
+                    👑
+                </div>
+
+                <div>
+
+                    <h3>Devenir Champion</h3>
+
+                    <p>
+                        Dépasse le meilleur PR de tous les utilisateurs
+                        sur un exercice et deviens le Champion.
+                    </p>
+
+                </div>
+
+                <strong>
+                    + XP Champion
+                </strong>
+
+            </div>
+
+
+            <div class="xp-card">
+
+                <div class="xp-card-icon">
+                    ⭐
+                </div>
+
+                <div>
+
+                    <h3>Terminer une séance</h3>
+
+                    <p>
+                        Une séance terminée rapporte également
+                        un bonus d'XP.
+                    </p>
+
+                </div>
+
+                <strong>
+                    +10 XP
+                </strong>
+
+            </div>
+
+
+            <div class="xp-card">
+
+                <div class="xp-card-icon">
+                    👑
+                </div>
+
+                <div>
+
+                    <h3>Rester Champion</h3>
+
+                    <p>
+                        Chaque jour où tu conserves le titre de Champion,
+                        tu gagnes de l'XP pour chaque exercice dont tu détiens le record.
+                    </p>
+
+                </div>
+
+                <strong>
+                    +1 XP / jour
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {# ====================================================== #}
+    {# CONSEIL                                                  #}
+    {# ====================================================== #}
+
+    <section class="rang-tip">
+
+        <div class="rang-tip-icon">
+            💡
+        </div>
+
+        <div>
+
+            <h3>OBJECTIF</h3>
+
+            <p>
+                Plus tu t'entraînes, plus tu gagnes d'XP.
+                Améliore tes performances, bats tes records
+                et prends la place de Champion pour grimper
+                dans les rangs.
+            </p>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

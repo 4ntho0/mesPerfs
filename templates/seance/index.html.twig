@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Mes séances
+{% endblock %}
+
+{% block body %}
+
+<div class="seances-container">
+
+    <h1>Mes séances</h1>
+
+    {% if seances is empty %}
+
+        <div class="empty-seances">
+
+            <p>
+                Tu n'as encore effectué aucune séance.
+            </p>
+
+            <a href="{{ path('app_seance_new') }}">
+                + Ajouter une séance
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <div class="seances-list">
+
+            {% for seance in seances %}
+
+                <div class="seance-card">
+
+                    <div class="seance-card-header">
+
+                        <h2>
+                            Séance du
+                            {{ seance.date|date('d/m/Y') }}
+                        </h2>
+
+                        {% if seance.heureFin is null %}
+
+                            <span class="seance-status active">
+                                En cours
+                            </span>
+
+                        {% else %}
+
+                            <span class="seance-status finished">
+                                Terminée
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="seance-card-info">
+
+                        <p>
+                            <strong>Début :</strong>
+                            {{ seance.heureDebut|date('H:i') }}
+                        </p>
+
+                        {% if seance.heureFin is not null %}
+
+                            <p>
+                                <strong>Fin :</strong>
+                                {{ seance.heureFin|date('H:i') }}
+                            </p>
+
+                        {% endif %}
+
+                        <p>
+                            <strong>XP :</strong>
+                            {{ seance.xpGagnee ?? 0 }} XP
+                        </p>
+
+                    </div>
+
+                    <a
+                        class="seance-card-button"
+                        href="{{ path('app_seance_view', {
+                            id: seance.id
+                        }) }}"
+                    >
+                        Voir la séance
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

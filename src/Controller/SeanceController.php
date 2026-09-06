@@ -448,4 +448,45 @@ class SeanceController extends AbstractController
 
         return $this->redirectToRoute('app_home');
     }
+
+    #[Route('/seances', name: 'app_seances')]
+    public function index(
+        SeanceRepository $seanceRepository
+    ): Response {
+
+        $user = $this->getUser();
+
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        $seances = $seanceRepository->findBy(
+            ['idUser' => $user],
+            ['date' => 'DESC']
+        );
+
+        return $this->render('seance/index.html.twig', [
+            'seances' => $seances,
+        ]);
+    }
+
+    #[Route('/seance/{id}/view', name: 'app_seance_view')]
+    public function view(
+        Seance $seance
+    ): Response {
+
+        $user = $this->getUser();
+
+        if (!$user) {
+            return $this->redirectToRoute('app_login');
+        }
+
+        if ($seance->getIdUser() !== $user) {
+            throw $this->createAccessDeniedException();
+        }
+
+        return $this->render('seance/view.html.twig', [
+            'seance' => $seance,
+        ]);
+    }
 }

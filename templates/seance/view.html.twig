@@ -1,0 +1,157 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+    Séance du {{ seance.date|date('d/m/Y') }}
+{% endblock %}
+
+{% block body %}
+
+<div class="seance-detail-container">
+
+    <div class="seance-detail-header">
+
+        <h1>
+            Séance du {{ seance.date|date('d/m/Y') }}
+        </h1>
+
+        <div class="seance-detail-info">
+
+            <span>
+                Début :
+                {{ seance.heureDebut|date('H:i') }}
+            </span>
+
+            {% if seance.heureFin is not null %}
+
+                <span>
+                    Fin :
+                    {{ seance.heureFin|date('H:i') }}
+                </span>
+
+            {% else %}
+
+                <span>
+                    Séance en cours
+                </span>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    {# ====================================================== #}
+    {# GROUPES MUSCULAIRES                                    #}
+    {# ====================================================== #}
+
+    {% for muscleSeance in seance.muscleSeances %}
+
+        <section class="muscle-section">
+
+            <h2>
+                {{ muscleSeance.idMuscleReference.nom }}
+            </h2>
+
+
+            {# ================================================== #}
+            {# EXERCICES                                           #}
+            {# ================================================== #}
+
+            {% for exerciceSeance in muscleSeance.exerciceSeances %}
+
+                <div class="exercice-card">
+
+                    <div class="exercice-header">
+
+                        <h3>
+                            {{ exerciceSeance.idExerciceReference.nom }}
+                        </h3>
+
+                        <span>
+                            {{ exerciceSeance.xpGagnee }} XP
+                        </span>
+
+                    </div>
+
+
+                    {# ============================================== #}
+                    {# SERIES                                           #}
+                    {# ============================================== #}
+
+                    <div class="series-list">
+
+                        {% for serie in exerciceSeance.series %}
+
+                            <div class="serie-row">
+
+                                <span>
+                                    Série {{ serie.ordre }}
+                                </span>
+
+                                <span>
+                                    {{ serie.repetition }} reps
+                                </span>
+
+                                <span>
+                                    {{ serie.poids }} kg
+                                </span>
+
+                                <span>
+                                    +{{ serie.xpGagnee }} XP
+                                </span>
+
+                            </div>
+
+                        {% else %}
+
+                            <p>
+                                Aucune série.
+                            </p>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    {% else %}
+
+        <p>
+            Aucun exercice dans cette séance.
+        </p>
+
+    {% endfor %}
+
+
+    {# ====================================================== #}
+    {# TOTAL                                                  #}
+    {# ====================================================== #}
+
+    <div class="seance-total">
+
+        <h2>
+            XP gagnée
+        </h2>
+
+        <strong>
+            {{ seance.xpGagnee ?? 0 }} XP
+        </strong>
+
+    </div>
+
+
+    <a
+        href="{{ path('app_seances') }}"
+        class="back-button"
+    >
+        ← Retour à mes séances
+    </a>
+
+</div>
+
+{% endblock %}

@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Entity\Rang;
 use App\Repository\RangRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,9 +18,25 @@ class HomeController extends AbstractController
 
         $rang = $rangRepository->findByXp($user->getXp());
 
+        $rangSuivant = $this->getRangSuivant($rang, $rangRepository);
+
         return $this->render('home.html.twig', [
             'user' => $user,
             'rang' => $rang,
+            'rangSuivant' => $rangSuivant,
         ]);
+    }
+
+    public function getRangSuivant(
+        Rang $rang,
+        RangRepository $rangRepository
+    ): ?Rang {
+        return $rangRepository->createQueryBuilder('r')
+            ->where('r.xpMin > :xpMin')
+            ->setParameter('xpMin', $rang->getXpMin())
+            ->orderBy('r.xpMin', 'ASC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
     }
 }

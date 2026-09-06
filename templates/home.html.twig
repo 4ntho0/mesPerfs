@@ -10,17 +10,44 @@
 	</div>
 
 	<div>
-		<a href="{{ path('app_seance_new') }}" class="btn-ajouter-seance">
+		<a href="{{ path('app_seance_new') }}">
 			+ Ajouter une séance
 		</a>
 	</div>
+	<div>
+		<a href="{{ path('app_seances') }}">
+			Séances
+		</a>
+	</div>
+	<div>
+		<a href="{{ path('app_rangs') }}">
+			Rangs
+		</a>
+	</div>
+	<div>
+		<a href="{{ path('app_classement') }}">
+			Classement
+		</a>
+	</div>
 
-	<p>XP :
-		{{ user.xp }}</p>
-	<h2 style="color: {{ rang.couleur }};">
-		{{ rang.nom }}
+	{# ====================================================== #}
+	{# RANG ACTUEL                                            #}
+	{# ====================================================== #}
+
+
+		<h2 style="color: {{ rang.couleur }};"> {{ rang.nom }}
 	</h2>
-	<img src="{{ asset('images/rangs/' ~ rang.icone) }}" alt="{{ rang.nom }}">
+	<img src="{{ asset('images/rangs/' ~ rang.icone) }}" alt="{{ rang.nom }}" style="width: 100px; height: 100px; object-fit: contain;">
+	<p>
+		XP :
+		{{ user.xp }}
+		/
+		{% if rangSuivant %}
+			{{ rangSuivant.xpMin }}
+		{% else %}
+			MAX
+		{% endif %}
+	</p>
 
 
 {% endblock %}
