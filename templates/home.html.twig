@@ -1,53 +1,233 @@
+
 {% extends 'base.html.twig' %}
+
+{% block title %}MesPerfs - Accueil{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link rel="stylesheet" href="{{ asset('css/home.css') }}">
+{% endblock %}
+
+{# EN-TÊTE PERSONNALISÉ #}
+{% block page_header %}
+
+	<header class="home-header">
+
+		{# MENU BURGER À GAUCHE #}
+		<nav class="burger-menu">
+
+			<button
+				class="burger-button"
+				id="burgerButton"
+				aria-label="Ouvrir le menu"
+				aria-expanded="false"
+				aria-controls="burgerLinks"
+			>
+
+				<span></span>
+				<span></span>
+				<span></span>
+
+			</button>
+
+			<div class="burger-links" id="burgerLinks">
+
+				<a href="{{ path('app_home') }}">Home</a>
+				<a href="{{ path('app_profile') }}">Mon profil</a>
+				<a href="{{ path('app_seance_new') }}">+ Ajouter une séance</a>
+				<a href="{{ path('app_seances') }}">Séances</a>
+				<a href="{{ path('app_rangs') }}">Rangs</a>
+				<a href="{{ path('app_classement') }}">Classement</a>
+
+			</div>
+		</nav>
+
+		{# LOGO PRINCIPAL #}
+		<div class="home-logo">
+			<img
+				src="{{ asset('images/logos/LogoMesPerfs.png') }}"
+				alt="MesPerfs"
+			>
+		</div>
+
+		{# PANNEAU PROFIL ET RANG #}
+		<section class="player-panel">
+
+			{# ZONE GAUCHE : AVATAR #}
+			<div class="player-panel-zone avatar-zone">
+
+				<a href="{{ path('app_profile') }}" class="avatar-link">
+
+					<img
+						src="{{ asset('images/outils/Avatar.png') }}"
+						alt="Avatar"
+						class="profile-avatar"
+					>
+
+					<span>Profil</span>
+
+				</a>
+
+			</div>
+
+			{# ZONE CENTRALE : INFORMATIONS UTILISATEUR #}
+			<div class="player-panel-zone user-info-zone">
+
+				<p class="player-username">
+					{{ user.username }}
+				</p>
+
+				<div class="player-current-rank">
+
+					<span>Classement général</span>
+
+					<strong>
+						{% if positionClassement is not null %}
+							{% if positionClassement == 1 %}
+								🥇 1er
+							{% elseif positionClassement == 2 %}
+								🥈 2e
+							{% elseif positionClassement == 3 %}
+								🥉 3e
+							{% else %}
+								{{ positionClassement }}e
+							{% endif %}
+						{% else %}
+							Non classé
+						{% endif %}
+					</strong>
+
+				</div>
+
+			</div>
+
+			{# ZONE DROITE : INFORMATIONS DU RANG #}
+			<div class="player-panel-zone rank-panel">
+
+				<h2 style="color: {{ rang.couleur }};">
+					{{ rang.nom }}
+				</h2>
+
+				<img
+					class="rank-icon"
+					src="{{ asset('images/rangs/' ~ rang.icone) }}"
+					alt="{{ rang.nom }}"
+				>
+
+				<div class="rank-xp">
+					<p>
+						XP : {{ user.xp }}
+						/
+						{% if rangSuivant %}
+							{{ rangSuivant.xpMin }}
+						{% else %}
+							MAX
+						{% endif %}
+					</p>
+				</div>
+
+			</div>
+
+		</section>
+
+	</header>
+
+{% endblock %}
+
 
 {% block body %}
 
-	<h1>Bienvenue sur MesPerfs</h1>
-	<div>
-		<a href="{{ path('app_profile') }}">
-			Mon profil
-		</a>
-	</div>
+	<main class="home-page">
 
-	<div>
-		<a href="{{ path('app_seance_new') }}">
-			+ Ajouter une séance
-		</a>
-	</div>
-	<div>
-		<a href="{{ path('app_seances') }}">
-			Séances
-		</a>
-	</div>
-	<div>
-		<a href="{{ path('app_rangs') }}">
-			Rangs
-		</a>
-	</div>
-	<div>
-		<a href="{{ path('app_classement') }}">
-			Classement
-		</a>
-	</div>
+		{# DERNIÈRES SÉANCES #}
+		{% if dernieresSeances is not empty %}
 
-	{# ====================================================== #}
-	{# RANG ACTUEL                                            #}
-	{# ====================================================== #}
+			<section class="latest-sessions">
 
+				<div class="latest-sessions-title">
+					<h2>Dernières séances</h2>
+				</div>
 
-		<h2 style="color: {{ rang.couleur }};"> {{ rang.nom }}
-	</h2>
-	<img src="{{ asset('images/rangs/' ~ rang.icone) }}" alt="{{ rang.nom }}" style="width: 100px; height: 100px; object-fit: contain;">
-	<p>
-		XP :
-		{{ user.xp }}
-		/
-		{% if rangSuivant %}
-			{{ rangSuivant.xpMin }}
-		{% else %}
-			MAX
+				{# LISTE DES SÉANCES #}
+				<div class="sessions-container">
+
+					{% for seanceData in dernieresSeances %}
+						{% set seance = seanceData.seance %}
+
+						{% set nombreExercices = 0 %}
+
+						{% for muscleSeance in seance.muscleSeances %}
+							{% set nombreExercices = nombreExercices + muscleSeance.exerciceSeances|length %}
+						{% endfor %}
+
+						<article class="session-card">
+
+							<div class="session-card-header">
+								<div class="session-muscles">
+									{% for muscleSeance in seance.muscleSeances %}
+										{% if not loop.first %} / {% endif %}
+										{{ muscleSeance.idMuscleReference.nom }}
+									{% else %}
+										Aucun groupe musculaire
+									{% endfor %}
+								</div>
+
+								<div class="session-date">
+									{{ seance.date|date('d/m/Y') }}
+								</div>
+							</div>
+
+							<div class="session-info-panel">
+
+								<div class="session-stat">
+									<span class="session-stat-title">EXERCICES</span>
+									<span class="session-stat-value">{{ nombreExercices }}</span>
+								</div>
+
+								<div class="session-separator"></div>
+
+								<div class="session-stat">
+									<span class="session-stat-title">DURÉE</span>
+									<span class="session-stat-value">
+										{% if seanceData.duree >= 60 %}
+											{{ (seanceData.duree / 60)|round(0, 'floor') }} h {{ seanceData.duree % 60 }} min
+										{% else %}
+											{{ seanceData.duree }} min
+										{% endif %}
+									</span>
+								</div>
+
+								<div class="session-separator"></div>
+
+								<div class="session-stat">
+									<span class="session-stat-title">XP GAGNÉE</span>
+									<span class="session-stat-value">{{ seance.xpGagnee ?? 0 }} XP</span>
+								</div>
+
+							</div>
+
+							<a href="{{ path('app_seance_view', {'id': seance.id}) }}" class="session-link">
+								VOIR LA SÉANCE →
+							</a>
+
+						</article>
+					{% endfor %}
+
+				</div>
+
+			</section>
+
 		{% endif %}
-	</p>
 
+		{# BOUTON AJOUTER UNE SÉANCE #}
+		<div class="home-actions">
+
+			<a href="{{ path('app_seance_new') }}" class="add-session-button">
+				+ Ajouter une séance
+			</a>
+
+		</div>
+
+	</main>
 
 {% endblock %}

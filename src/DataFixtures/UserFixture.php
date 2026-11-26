@@ -35,7 +35,7 @@ class UserFixture extends Fixture
         // Informations personnelles
         $user->setNom("N");
         $user->setPrenom("P");
-        $user->setDateNaissance(new \DateTime("yyyy-mm-jj"));
+        $user->setDateNaissance(new \DateTime("2001-01-01"));
 
         // Statistiques
         $user->setXp(0);

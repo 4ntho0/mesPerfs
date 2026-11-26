@@ -1,0 +1,678 @@
+/* ========================================
+   PAGE D'ACCUEIL - MESPERFS
+======================================== */
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    background-image: url('../images/background/backgroundDesktop.png');
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* ========================================
+   EN-TÊTE PRINCIPAL
+======================================== */
+
+.home-header {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 210px;
+    margin: 0 auto;
+    padding: 25px 35px;
+
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: 55px minmax(250px, 1fr) minmax(420px, 650px);
+    align-items: center;
+    gap: 25px;
+
+    position: relative;
+    z-index: 10;
+}
+
+/* ========================================
+   MENU BURGER DANS L'EN-TÊTE
+======================================== */
+
+.home-header .burger-menu {
+    position: relative;
+    top: auto;
+    right: auto;
+    z-index: 1000;
+    justify-self: start;
+}
+
+.home-header .burger-links {
+    top: 55px;
+    left: 0;
+    right: auto;
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.home-logo {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    min-width: 0;
+}
+
+.home-logo img {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* ========================================
+   PANNEAU PROFIL ET RANG
+======================================== */
+
+.player-panel {
+    width: 100%;
+    min-width: 0;
+    min-height: 185px;
+    box-sizing: border-box;
+    padding: 18px 15px;
+
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr 1.4fr;
+    align-items: center;
+
+    border: 30px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 30px;
+    border-image-repeat: stretch;
+
+    color: white;
+}
+
+.player-panel-zone {
+    min-width: 0;
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Séparateurs */
+
+.avatar-zone,
+.user-info-zone {
+    border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+/* ========================================
+   ZONE GAUCHE : AVATAR
+======================================== */
+
+.avatar-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    color: white;
+    text-decoration: none;
+
+    transition: transform 0.2s ease;
+}
+
+.avatar-link:hover {
+    transform: scale(1.05);
+    color: #f59e0b;
+}
+
+.profile-avatar {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.avatar-link span {
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ========================================
+   ZONE CENTRALE : UTILISATEUR
+======================================== */
+
+.user-info-zone {
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+    text-align: center;
+}
+
+.player-username {
+    margin: 0;
+    color: #f59e0b;
+    font-size: 21px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.player-current-rank {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.player-current-rank span {
+    color: #d1d5db;
+    font-size: 13px;
+}
+
+.player-current-rank strong {
+    font-size: 17px;
+}
+
+/* ========================================
+   ZONE DROITE : RANG XP
+======================================== */
+
+.rank-panel {
+    flex-direction: column;
+    gap: 5px;
+    padding: 5px;
+    text-align: center;
+}
+
+.rank-panel h2 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.rank-icon {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.rank-xp p {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* ========================================
+   CONTENU PRINCIPAL
+======================================== */
+
+.home-page {
+    min-height: calc(100vh - 210px);
+    width: 100%;
+    box-sizing: border-box;
+    padding: 15px 20px 60px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ========================================
+   DERNIÈRES SÉANCES : CONTENEUR
+======================================== */
+
+.latest-sessions {
+    width: 90%;
+    max-width: 1100px;
+    margin: 10px auto 20px;
+    color: white;
+}
+
+/* ========================================
+   TITRE DERNIÈRES SÉANCES
+======================================== */
+
+.latest-sessions-title {
+    width: fit-content;
+    min-width: 260px;
+    padding: 18px 35px;
+    margin: 0 auto 15px;
+    box-sizing: border-box;
+
+    display: grid;
+    place-items: center;
+
+    border: 25px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 25px;
+    border-image-repeat: stretch;
+}
+
+.latest-sessions-title h2 {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    color: #f59e0b;
+    font-size: 25px;
+    text-align: center;
+    line-height: 1.2;
+    text-shadow: 2px 2px 3px #000;
+}
+
+/* ========================================
+   LISTE DES SÉANCES
+======================================== */
+
+.sessions-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 10px 5px 20px;
+
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+    scrollbar-color: #f59e0b #1f2937;
+}
+
+/* ========================================
+   CARTES DES SÉANCES
+======================================== */
+
+/* CONTENEUR DES CARTES */
+.sessions-container {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 25px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    width: 100%;
+    padding: 10px 5px 20px;
+    box-sizing: border-box;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+/* PANNEAU PRINCIPAL */
+.session-card {
+    flex: 0 0 280px;
+    min-height: 330px;
+    box-sizing: border-box;
+
+    border: 35px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 35px;
+    border-image-repeat: stretch;
+
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.sessions-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+.sessions-container::-webkit-scrollbar-track {
+    background: #1f2937;
+    border-radius: 10px;
+}
+
+.sessions-container::-webkit-scrollbar-thumb {
+    background: #f59e0b;
+    border-radius: 10px;
+}
+
+.session-card:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+}
+
+/* EN-TÊTE */
+.session-card-header {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+/* MUSCLES */
+.session-muscles {
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* DATE */
+.session-date {
+    color: #00bfff;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* PANNEAU BLEU */
+.session-info-panel {
+    width: 100%;
+    aspect-ratio: 1184 / 909;
+    box-sizing: border-box;
+    padding: 12% 10%;
+
+    background-image: url('../images/outils/PanelBleu.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+/* STATISTIQUES */
+.session-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 3px;
+}
+
+.session-stat-title {
+    color: #00bfff;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.session-stat-value {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* SÉPARATEURS */
+.session-separator {
+    width: 75%;
+    height: 1px;
+    min-height: 1px;
+    background: #00bfff;
+    opacity: 0.7;
+    margin: 3px 0;
+}
+
+/* LIEN */
+.session-link {
+    margin-top: auto;
+    color: #f59e0b;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: center;
+}
+
+.session-link:hover {
+    color: white;
+}
+
+/* ========================================
+   BOUTON AJOUTER UNE SÉANCE
+======================================== */
+
+.home-actions {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.add-session-button {
+    width: 400px;
+    max-width: 90vw;
+    aspect-ratio: 1485 / 248;
+    height: auto;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: url('../images/outils/boutonVert.png');
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    text-shadow: 2px 2px 3px #000;
+
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.add-session-button:hover {
+    transform: scale(1.05);
+    filter: brightness(1.15);
+    color: white;
+}
+
+/* ========================================
+   RESPONSIVE TABLETTE
+======================================== */
+
+@media (max-width: 1050px) and (min-width: 601px) {
+
+    .home-header {
+        grid-template-columns: 55px minmax(180px, 1fr) minmax(350px, 1.4fr);
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .home-logo img {
+        max-width: 100%;
+    }
+
+    .player-panel {
+        min-height: 165px;
+        padding: 12px 8px;
+        border-width: 25px;
+        border-image-width: 25px;
+    }
+
+    .profile-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .rank-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .rank-panel h2 {
+        font-size: 17px;
+    }
+
+    .player-username {
+        font-size: 17px;
+    }
+}
+
+/* ========================================
+   RESPONSIVE MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+    body {
+        background-image: url('../images/background/backgroundMobile.png');
+        background-attachment: scroll;
+        background-position: center top;
+        background-size: cover;
+    }
+
+    /* En-tête */
+
+    .home-header {
+        min-height: auto;
+        padding: 15px 12px 5px;
+
+        grid-template-columns: 45px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .home-header .burger-menu {
+        top: auto;
+        right: auto;
+    }
+
+    .home-header .burger-links {
+        top: 55px;
+        left: 0;
+        right: auto;
+        width: 200px;
+    }
+
+    /* Logo */
+
+    .home-logo {
+        justify-content: flex-start;
+    }
+
+    .home-logo img {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    /* Panneau profil */
+
+    .player-panel {
+        grid-column: 1 / -1;
+
+        width: 100%;
+        min-height: auto;
+        grid-template-columns: 0.8fr 1.2fr 1.4fr;
+        padding: 12px 8px;
+        gap: 0;
+
+        border-width: 22px;
+        border-image-width: 22px;
+    }
+
+    .player-panel-zone {
+        padding: 8px 4px;
+    }
+
+    .avatar-zone,
+    .user-info-zone {
+        border-right: 1px solid rgba(255, 255, 255, 0.25);
+        border-bottom: none;
+    }
+
+    .profile-avatar {
+        width: 48px;
+        height: 48px;
+    }
+
+    .avatar-link span {
+        font-size: 12px;
+    }
+
+    .user-info-zone {
+        gap: 8px;
+    }
+
+    .player-username {
+        font-size: 15px;
+    }
+
+    .player-current-rank span {
+        font-size: 11px;
+    }
+
+    .player-current-rank strong {
+        font-size: 14px;
+    }
+
+    .rank-panel h2 {
+        font-size: 15px;
+    }
+
+    .rank-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .rank-xp p {
+        font-size: 11px;
+    }
+
+    /* Arrière-plan */
+
+    .home-page {
+        min-height: calc(100vh - 200px);
+        padding: 10px 10px 40px;
+    }
+
+    /* Dernières séances */
+
+    .latest-sessions {
+        width: 95%;
+        margin: 10px auto 15px;
+    }
+
+    .latest-sessions-title {
+        min-width: 230px;
+        padding: 15px 25px;
+        border-width: 20px;
+        border-image-width: 20px;
+    }
+
+    .latest-sessions-title h2 {
+        font-size: 21px;
+    }
+
+    /* Cartes */
+
+    .session-card {
+        flex-basis: 250px;
+        padding: 25px 20px;
+    }
+
+    /* Bouton */
+
+    .home-actions {
+        margin-top: 10px;
+    }
+
+    .add-session-button {
+        width: 340px;
+        max-width: 90vw;
+        font-size: 17px;
+    }
+}
