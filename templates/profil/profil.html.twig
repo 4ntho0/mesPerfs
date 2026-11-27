@@ -1,151 +1,175 @@
+
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Mon profil - MesPerfs{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+{% endblock %}
+
+{% block page_header %}
+    {% include 'partials/_home_header.html.twig' %}
+{% endblock %}
+
 {% block body %}
 
-<div>
+    <main class="profile-page">
 
-    <h1>Mon profil</h1>
-
-    {# Informations du compte #}
-    <section>
-        <h2>Informations du compte</h2>
-
-        <div>
-            
-
-            <div>
-                <span>Nom d'utilisateur</span>
-                <span>{{ user.username }}</span>
-            </div>
-
-            <div>
-                <span>Date d'inscription</span>
-                <span>
-                    {{ user.dateInscription|date('d/m/Y') }}
-                </span>
-            </div>
-
-            <div>
-                <span>Profil visible</span>
-                <span>
-                    {% if user.visible %}
-                        Oui
-                    {% else %}
-                        Non
-                    {% endif %}
-                </span>
-            </div>
-
-            <div>
-                <span>Compte banni</span>
-                <span>
-                    {% if user.banni %}
-                        Oui
-                    {% else %}
-                        Non
-                    {% endif %}
-                </span>
-            </div>
+        {# TITRE #}
+        <div class="profile-title-panel">
+            <h1>♟ PROFIL</h1>
         </div>
-    </section>
 
+        {# PANNEAU PRINCIPAL #}
+        <section class="profile-main-panel">
 
-    {# Informations personnelles #}
-    <section>
-        <h2>Informations personnelles</h2>
+            {# IDENTITÉ #}
+            <div class="profile-identity">
 
-        <div>
+                <div class="profile-avatar-panel">
+                    <img
+                        src="{{ asset('images/outils/Avatar.png') }}"
+                        alt="Avatar du profil"
+                        class="profile-avatar"
+                    >
+                </div>
 
-            <div>
-                <span>Nom</span>
-                <span>{{ user.nom }}</span>
+                <div class="profile-identity-info">
+
+                    <div class="profile-line">
+                        <span class="profile-icon">♟</span>
+                        <span class="profile-label">NOM</span>
+                        <span class="profile-value">{{ user.nom }}</span>
+                    </div>
+
+                    <div class="profile-line">
+                        <span class="profile-icon">♟</span>
+                        <span class="profile-label">PRÉNOM</span>
+                        <span class="profile-value">{{ user.prenom }}</span>
+                    </div>
+
+                    <div class="profile-line">
+                        <span class="profile-icon">@</span>
+                        <span class="profile-label">USERNAME</span>
+                        <span class="profile-value">{{ user.username }}</span>
+                    </div>
+
+                </div>
+
             </div>
 
-            <div>
-                <span>Prénom</span>
-                <span>{{ user.prenom }}</span>
+            <div class="profile-separator"></div>
+
+            {# DATES #}
+            <div class="profile-information">
+
+                <div class="profile-line">
+                    <span class="profile-icon">📅</span>
+                    <span class="profile-label">DATE DE NAISSANCE</span>
+                    <span class="profile-value">
+                        {{ user.dateNaissance ? user.dateNaissance|date('d/m/Y') : 'Non renseignée' }}
+                    </span>
+                </div>
+
+                <div class="profile-line">
+                    <span class="profile-icon">▦</span>
+                    <span class="profile-label">DATE D'INSCRIPTION</span>
+                    <span class="profile-value">
+                        {{ user.dateInscription|date('d/m/Y') }}
+                    </span>
+                </div>
+
             </div>
 
-            <div>
-                <span>Date de naissance</span>
-                <span>
-                    {{ user.dateNaissance|date('d/m/Y') }}
+            <div class="profile-separator"></div>
+
+            {# XP #}
+            <div class="profile-line profile-xp">
+                <span class="profile-icon">⭐</span>
+                <span class="profile-label">XP TOTAL</span>
+                <span class="profile-value">
+                    {{ user.xp|number_format(0, ',', ' ') }} XP
                 </span>
             </div>
 
-        </div>
-    </section>
+            <div class="profile-separator"></div>
 
+            {# POIDS ET TAILLE #}
+            <div class="profile-physical">
 
-    {# Statistiques #}
-    <section>
-        <h2>Mes statistiques</h2>
+                <div class="profile-line">
+                    <span class="profile-icon">⚖</span>
+                    <span class="profile-label">POIDS</span>
+                    <span class="profile-value">
+                        {{ user.poids is not null ? user.poids ~ ' kg' : 'Non renseigné' }}
+                    </span>
+                </div>
 
-        <div>
+                <div class="profile-line">
+                    <span class="profile-icon">📏</span>
+                    <span class="profile-label">TAILLE</span>
+                    <span class="profile-value">
+                        {{ user.taille is not null ? user.taille ~ ' cm' : 'Non renseignée' }}
+                    </span>
+                </div>
 
-            <div>
-                <span>XP</span>
-                <span>{{ user.xp }}</span>
             </div>
 
-            <div>
-                <span>Poids</span>
-                <span>
-                    {% if user.poids is not null %}
-                        {{ user.poids }} kg
-                    {% else %}
-                        Non renseigné
-                    {% endif %}
-                </span>
+            <div class="profile-separator"></div>
+
+            {# BADGES #}
+            <section class="profile-badges">
+
+                <div class="badges-title">
+                    <h2>BADGES DÉBLOQUÉS</h2>
+                    <span class="badges-count">
+                        {{ user.badges|length }}
+                    </span>
+                </div>
+
+                {% if user.badges is not empty %}
+
+                    <div class="badges-grid">
+
+                        {% for badge in user.badges %}
+                            <div class="badge-item">
+                                <img
+                                    src="{{ asset('images/badges/' ~ badge.icone) }}"
+                                    alt="{{ badge.nom }}"
+                                    class="badge-icon"
+                                >
+
+                                <div class="badge-tooltip">
+                                    <strong>{{ badge.nom }}</strong>
+                                    <p>{{ badge.description }}</p>
+                                </div>
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                {% else %}
+
+                    <p class="badges-empty">
+                        Aucun badge débloqué pour le moment.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+            {# MODIFICATION #}
+            <div class="profile-actions">
+                <a href="{{ path('app_profile_edit') }}" class="profile-edit-button">
+                    ✎ MODIFIER MON PROFIL
+                </a>
             </div>
 
-            <div>
-                <span>Taille</span>
-                <span>
-                    {% if user.taille is not null %}
-                        {{ user.taille }} cm
-                    {% else %}
-                        Non renseignée
-                    {% endif %}
-                </span>
-            </div>
+        </section>
 
-        </div>
-    </section>
-
-
-    {# Relations #}
-    <section>
-        <h2>Activité</h2>
-
-        <div>
-
-            <div>
-                <span>Séances</span>
-                <span>
-                    {{ user.seances|length }}
-                </span>
-            </div>
-
-            <div>
-                <span>Exercices champions</span>
-                <span>
-                    {{ user.exerciceReferences|length }}
-                </span>
-            </div>
-
-        </div>
-    </section>
-
-
-    <div>
-        <a href="{{ path('app_profile_edit') }}" class="btn">
-    Modifier mon profil
-</a>
-    </div>
-
-</div>
+    </main>
 
 {% endblock %}

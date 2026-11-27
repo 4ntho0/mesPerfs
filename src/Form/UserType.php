@@ -24,7 +24,7 @@ class UserType extends AbstractType
                 'required' => false,
             ])
             ->add('taille')
-            ->add('visible')
+            
         ;
     }
 

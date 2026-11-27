@@ -1,33 +1,92 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}Modifier mon profil - MesPerfs{% endblock %}
 
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil-edit.css') }}">
+{% endblock %}
+
+{% block page_header %}
+    {% include 'partials/_home_header.html.twig' %}
+{% endblock %}
+
 {% block body %}
 
-    <div class="profile-page">
+    <main class="profile-page">
 
-        <h1>Modifier mon profil</h1>
+        {# TITRE #}
+        <div class="profile-title-panel">
+            <h1>✎ MODIFIER MON PROFIL</h1>
+        </div>
 
-        {{ form_start(form) }}
+        {# PANNEAU PRINCIPAL #}
+        <section class="profile-main-panel profile-edit-panel">
 
-            {{ form_row(form.username) }}
-            {{ form_row(form.nom) }}
-            {{ form_row(form.prenom) }}
-            {{ form_row(form.dateNaissance) }}
-            {{ form_row(form.poids) }}
-            {{ form_row(form.taille) }}
-            {{ form_row(form.visible) }}
+            {{ form_start(form, {'attr': {'class': 'profile-edit-form'}}) }}
 
-            <button type="submit">
-                Enregistrer
-            </button>
+                {# IDENTITÉ #}
+                <div class="edit-section">
+                    <h2>♟ INFORMATIONS PERSONNELLES</h2>
 
-        {{ form_end(form) }}
+                    <div class="edit-fields">
+                        <div class="edit-field">
+                            {{ form_row(form.username) }}
+                        </div>
 
-        <a href="{{ path('app_profile') }}">
-            Annuler
-        </a>
+                        <div class="edit-field">
+                            {{ form_row(form.nom) }}
+                        </div>
 
-    </div>
+                        <div class="edit-field">
+                            {{ form_row(form.prenom) }}
+                        </div>
+
+                        <div class="edit-field">
+                            {{ form_row(form.dateNaissance) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-separator"></div>
+
+                {# INFORMATIONS PHYSIQUES #}
+                <div class="edit-section">
+                    <h2>⚖ INFORMATIONS PHYSIQUES</h2>
+
+                    <div class="edit-fields edit-fields-physical">
+                        <div class="edit-field">
+                            {{ form_row(form.poids) }}
+                        </div>
+
+                        <div class="edit-field">
+                            {{ form_row(form.taille) }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="profile-separator"></div>
+
+                {# BOUTONS #}
+                <div class="edit-actions">
+
+                    <a href="{{ path('app_profile') }}" class="edit-cancel-button">
+                        ANNULER
+                    </a>
+
+                    <button type="submit" class="edit-save-button">
+                        ENREGISTRER
+                    </button>
+
+                </div>
+
+            {{ form_end(form) }}
+
+        </section>
+
+    </main>
 
 {% endblock %}
