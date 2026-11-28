@@ -1,0 +1,228 @@
+
+/* =========================================
+   PAGE DÉTAIL D'UNE SÉANCE
+========================================= */
+
+.seance-detail-container {
+    width: min(1100px, 92%);
+    margin: 35px auto 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    color: white;
+}
+
+/* =========================================
+   EN-TÊTE DE LA SÉANCE
+========================================= */
+
+.seance-detail-header {
+    padding: 25px;
+    border: 25px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 25px;
+    border-image-repeat: stretch;
+}
+
+.seance-detail-header h1 {
+    margin: 0 0 15px;
+    text-align: center;
+    font-size: 26px;
+    color: #00bfff;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(0, 191, 255, 0.4);
+}
+
+.seance-detail-info {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* =========================================
+   SECTION MUSCULAIRE
+========================================= */
+
+.muscle-section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.muscle-section h2 {
+    margin: 0;
+    padding-bottom: 10px;
+    color: #00bfff;
+    font-size: 20px;
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(0, 191, 255, 0.4);
+    text-shadow: 0 0 8px rgba(0, 191, 255, 0.3);
+}
+
+/* =========================================
+   CARTE EXERCICE
+========================================= */
+
+.exercice-card {
+    padding: 20px;
+    border: 25px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 25px;
+    border-image-repeat: stretch;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.exercice-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.exercice-header h3 {
+    margin: 0;
+    color: white;
+    font-size: 17px;
+    text-transform: uppercase;
+}
+
+.exercice-header span {
+    color: #00bfff;
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   LISTE DES SÉRIES
+========================================= */
+
+.series-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.serie-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+
+    background: rgba(3, 17, 31, 0.75);
+    border: 1px solid rgba(0, 191, 255, 0.2);
+    border-radius: 5px;
+
+    color: #cbd5e1;
+    font-size: 13px;
+    text-align: center;
+}
+
+.serie-row span:first-child {
+    color: #00bfff;
+    font-weight: bold;
+}
+
+/* =========================================
+   TOTAL XP
+========================================= */
+
+.seance-total {
+    padding: 25px;
+    border: 25px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 25px;
+    border-image-repeat: stretch;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.seance-total h2 {
+    margin: 0;
+    color: #00bfff;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.seance-total strong {
+    color: white;
+    font-size: 30px;
+    text-shadow: 0 0 12px rgba(0, 191, 255, 0.5);
+}
+
+/* =========================================
+   BOUTON RETOUR
+========================================= */
+
+.back-button {
+    align-self: flex-start;
+    padding: 12px 20px;
+
+    background: linear-gradient(180deg, #123b59, #0b2035);
+    border: 1px solid #0879ad;
+    border-radius: 5px;
+
+    color: #00bfff;
+    font-size: 12px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+
+    transition: 0.2s ease;
+}
+
+.back-button:hover {
+    color: white;
+    background: linear-gradient(180deg, #14547a, #10314d);
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .seance-detail-container {
+        width: 95%;
+        margin-top: 20px;
+        gap: 18px;
+    }
+
+    .seance-detail-header h1 {
+        font-size: 20px;
+    }
+
+    .seance-detail-info {
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .exercice-header h3 {
+        font-size: 14px;
+    }
+
+    .serie-row {
+        grid-template-columns: repeat(2, 1fr);
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .seance-total strong {
+        font-size: 25px;
+    }
+}

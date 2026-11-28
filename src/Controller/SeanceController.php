@@ -3,10 +3,14 @@
 namespace App\Controller;
 
 use App\Entity\Seance;
+use App\Service\PlayerHeaderService;
 use App\Entity\MuscleSeance;
 use App\Entity\ExerciceSeance;
 use App\Entity\Serie;
 use App\Entity\Pr;
+use App\Entity\User;
+use App\Repository\UserRepository;
+use App\Repository\RangRepository;
 use App\Entity\MuscleReference;
 use App\Entity\ExerciceReference;
 use App\Repository\PrRepository;
@@ -449,44 +453,81 @@ class SeanceController extends AbstractController
         return $this->redirectToRoute('app_home');
     }
 
+
+
     #[Route('/seances', name: 'app_seances')]
     public function index(
-        SeanceRepository $seanceRepository
+        SeanceRepository $seanceRepository,
+        Request $request,
+        PlayerHeaderService $playerHeaderService
     ): Response {
-
         $user = $this->getUser();
 
         if (!$user) {
             return $this->redirectToRoute('app_login');
         }
 
-        $seances = $seanceRepository->findBy(
-            ['idUser' => $user],
-            ['date' => 'DESC']
+        // Configuration de la pagination
+        $limit = 3;
+
+        $page = max(1, $request->query->getInt('page', 1));
+
+        // Nombre total de séances
+        $totalSeances = $seanceRepository->countByUser($user);
+
+        // Nombre total de pages
+        $totalPages = max(1, (int) ceil($totalSeances / $limit));
+
+        // Empêche de demander une page inexistante
+        $page = min($page, $totalPages);
+
+        // Récupération des séances de la page actuelle
+        $seances = $seanceRepository->findPaginatedByUser(
+            $user,
+            $page,
+            $limit
         );
 
-        return $this->render('seance/index.html.twig', [
-            'seances' => $seances,
-        ]);
+        // Récupération des statistiques globales
+        $stats = $seanceRepository->getStatsByUser($user);
+        $headerData = $playerHeaderService->getHeaderData($user);
+        return $this->render('seance/index.html.twig', array_merge([
+    'user' => $user,
+    'seances' => $seances,
+    'page' => $page,
+    'totalPages' => $totalPages,
+    'totalSeances' => $totalSeances,
+    'stats' => $stats,
+], $headerData));
     }
+
+
+
 
     #[Route('/seance/{id}/view', name: 'app_seance_view')]
-    public function view(
-        Seance $seance
-    ): Response {
+public function view(
+    Seance $seance,
+    PlayerHeaderService $playerHeaderService
+): Response {
 
-        $user = $this->getUser();
+    $user = $this->getUser();
 
-        if (!$user) {
-            return $this->redirectToRoute('app_login');
-        }
-
-        if ($seance->getIdUser() !== $user) {
-            throw $this->createAccessDeniedException();
-        }
-
-        return $this->render('seance/view.html.twig', [
-            'seance' => $seance,
-        ]);
+    if (!$user instanceof User) {
+        return $this->redirectToRoute('app_login');
     }
+
+    // Vérification de propriété
+    if ($seance->getIdUser() !== $user) {
+        throw $this->createAccessDeniedException();
+    }
+
+    // Récupération des informations de l'en-tête
+    $headerData = $playerHeaderService->getHeaderData($user);
+
+    return $this->render('seance/view.html.twig', array_merge([
+        'seance' => $seance,
+        'user' => $user,
+    ], $headerData));
+}
+
 }

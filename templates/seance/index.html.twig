@@ -1,100 +1,246 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}
-    Mes séances
+{% block title %}Mes séances - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/index_seances.css') }}">
+{% endblock %}
+
+{% block page_header %}
+    {% include 'partials/_home_header.html.twig' %}
 {% endblock %}
 
 {% block body %}
 
-<div class="seances-container">
+    <main class="seances-page">
 
-    <h1>Mes séances</h1>
+        {# TITRE #}
+        <div class="seances-title-panel">
+            <h1>MES SÉANCES</h1>
+        </div>
+        {# STATISTIQUES GLOBALES #}
+        {% set totalHeures = (stats.dureeMinutes / 60)|round(0, 'floor') %}
+        {% set minutesRestantes = stats.dureeMinutes % 60 %}
 
-    {% if seances is empty %}
+        <div class="seances-stats">
 
-        <div class="empty-seances">
+            <div class="seances-stat-card">
+                <span class="seances-stat-label">SÉANCES</span>
+                <span class="seances-stat-value">{{ stats.seances }}</span>
+                <span class="seances-stat-detail">Enregistrées</span>
+            </div>
 
-            <p>
-                Tu n'as encore effectué aucune séance.
-            </p>
+            <div class="seances-stat-card">
+                <span class="seances-stat-label">EXERCICES</span>
+                <span class="seances-stat-value">{{ stats.exercices }}</span>
+                <span class="seances-stat-detail">Réalisés</span>
+            </div>
 
-            <a href="{{ path('app_seance_new') }}">
-                + Ajouter une séance
-            </a>
+            <div class="seances-stat-card">
+                <span class="seances-stat-label">ENTRAÎNEMENT</span>
+                <span class="seances-stat-value">{{ totalHeures }}h{{ '%02d'|format(minutesRestantes) }}</span>
+                <span class="seances-stat-detail">Temps total</span>
+            </div>
+            
+            <div class="seances-stat-card">
+                <span class="seances-stat-label">EXPÉRIENCE</span>
+                <span class="seances-stat-value">{{ stats.xp }}</span>
+                <span class="seances-stat-detail">XP gagnés</span>
+            </div>
+
+            
 
         </div>
 
-    {% else %}
+        {% if seances is empty %}
 
-        <div class="seances-list">
+            {# AUCUNE SÉANCE #}
+            <section class="seances-empty-panel">
 
-            {% for seance in seances %}
+                <p>Tu n'as encore effectué aucune séance.</p>
 
-                <div class="seance-card">
+                <a href="{{ path('app_seance_new') }}" class="seances-add-button">
+                    + AJOUTER UNE SÉANCE
+                </a>
 
-                    <div class="seance-card-header">
+            </section>
 
-                        <h2>
-                            Séance du
-                            {{ seance.date|date('d/m/Y') }}
-                        </h2>
+        {% else %}
 
-                        {% if seance.heureFin is null %}
+            {# LISTE DES SÉANCES #}
+            <div class="seances-list">
 
-                            <span class="seance-status active">
-                                En cours
+                {% set dernierMois = null %}
+
+                {% for seance in seances %}
+
+                    {% set moisActuel = seance.date|date('Y-m') %}
+
+                    {% if dernierMois != moisActuel %}
+                        {% set mois = {
+            '01': 'JANVIER',
+            '02': 'FÉVRIER',
+            '03': 'MARS',
+            '04': 'AVRIL',
+            '05': 'MAI',
+            '06': 'JUIN',
+            '07': 'JUILLET',
+            '08': 'AOÛT',
+            '09': 'SEPTEMBRE',
+            '10': 'OCTOBRE',
+            '11': 'NOVEMBRE',
+            '12': 'DÉCEMBRE'
+        } %}
+
+                        <div class="seances-month-separator">
+                            <span class="seances-month-name">
+                                {{ mois[seance.date|date('m')] }}
+                                {{ seance.date|date('Y') }}
                             </span>
 
-                        {% else %}
+                            <div class="seances-month-line">{% set dernierMois = moisActuel %}</div>
+                        </div>
 
-                            <span class="seance-status finished">
-                                Terminée
-                            </span>
+                    {% endif %}
+                    {# NOMBRE D'EXERCICES #}
+                    {% set nombreExercices = 0 %}
 
+                    {% for muscleSeance in seance.muscleSeances %}
+                        {% set nombreExercices = nombreExercices + muscleSeance.exerciceSeances|length %}
+                    {% endfor %}
+
+                    {# DURÉE DE LA SÉANCE #}
+                    {% set dureeMinutes = 0 %}
+
+                    {% if seance.heureFin is not null %}
+
+                        {% set debutMinutes = seance.heureDebut|date('H') * 60 + seance.heureDebut|date('i') %}
+                        {% set finMinutes = seance.heureFin|date('H') * 60 + seance.heureFin|date('i') %}
+
+                        {% set dureeMinutes = finMinutes - debutMinutes %}
+
+                        {% if dureeMinutes < 0 %}
+                            {% set dureeMinutes = dureeMinutes + 1440 %}
                         {% endif %}
 
-                    </div>
+                    {% endif %}
 
-                    <div class="seance-card-info">
+                    {% set heures = (dureeMinutes / 60)|round(0, 'floor') %}
+                    {% set minutes = dureeMinutes % 60 %}
 
-                        <p>
-                            <strong>Début :</strong>
-                            {{ seance.heureDebut|date('H:i') }}
-                        </p>
+                    
+                    <article class="seance-card">
 
-                        {% if seance.heureFin is not null %}
+                        {# EN-TÊTE : MUSCLES ET DATE #}
+                        <div class="seance-card-header">
 
-                            <p>
-                                <strong>Fin :</strong>
-                                {{ seance.heureFin|date('H:i') }}
-                            </p>
+                            <div class="seance-card-heading">
+                                <div class="seance-muscles">
+                                    {% for muscleSeance in seance.muscleSeances %}
+                                        <span class="seance-muscle-name">
+                                            {{ muscleSeance.idMuscleReference.nom }}
+                                        </span>
 
-                        {% endif %}
+                                        {% if not loop.last %}
+                                            <span class="seance-muscle-separator">•</span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="seance-muscle-name">
+                                            AUCUN MUSCLE
+                                        </span>
+                                    {% endfor %}
+                                </div>
 
-                        <p>
-                            <strong>XP :</strong>
-                            {{ seance.xpGagnee ?? 0 }} XP
-                        </p>
+                                <div class="seance-date">
+                                    {{ seance.date|date('d/m/Y') }}
+                                </div>
+                            </div>
 
-                    </div>
+                            <div class="seance-status-wrapper">
+                                {% if seance.heureFin is null %}
+                                    <span class="seance-status active">EN COURS</span>
+                                {% else %}
+                                    <span class="seance-status finished">TERMINÉE</span>
+                                {% endif %}
+                            </div>
 
-                    <a
-                        class="seance-card-button"
-                        href="{{ path('app_seance_view', {
-                            id: seance.id
-                        }) }}"
-                    >
-                        Voir la séance
-                    </a>
+                        </div>
 
-                </div>
+                        {# INFORMATIONS PRINCIPALES #}
+                        <div class="seance-details-panel">
 
-            {% endfor %}
+                            <div class="seance-detail">
+                                <span class="seance-detail-title">EXERCICES</span>
+                                <strong>{{ nombreExercices }}</strong>
+                            </div>
 
-        </div>
+                            <div class="seance-detail">
+                                <span class="seance-detail-title">DURÉE</span>
+                                <strong>
+                                    {% if seance.heureFin is null %}
+                                        En cours
+                                    {% else %}
+                                        {{ heures }}h {{ '%02d'|format(minutes) }}
+                                    {% endif %}
+                                </strong>
+                            </div>
 
-    {% endif %}
+                            <div class="seance-detail">
+                                <span class="seance-detail-title">XP GAGNÉE</span>
+                                <strong>{{ seance.xpGagnee ?? 0 }} XP</strong>
+                            </div>
 
-</div>
+                        </div>
+
+                        {# ACTION #}
+                        <div class="seance-card-footer">
+
+                            <a
+                                href="{{ path('app_seance_view', { id: seance.id }) }}"
+                                class="seance-card-button"
+                            >
+                                VOIR LA SÉANCE →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                {% endfor %}
+
+            </div>
+
+            {# PAGINATION #}
+            {% if totalPages > 1 %}
+
+                <nav class="seances-pagination">
+
+                    {% if page > 1 %}
+                        <a href="{{ path('app_seances', {page: page - 1}) }}">
+                            ← PRÉCÉDENT
+                        </a>
+                    {% endif %}
+
+                    <span>
+                        PAGE {{ page }} / {{ totalPages }}
+                    </span>
+
+                    {% if page < totalPages %}
+                        <a href="{{ path('app_seances', {page: page + 1}) }}">
+                            SUIVANT →
+                        </a>
+                    {% endif %}
+
+                </nav>
+
+            {% endif %}
+
+        {% endif %}
+
+    </main>
 
 {% endblock %}

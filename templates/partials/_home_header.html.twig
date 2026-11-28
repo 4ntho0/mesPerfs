@@ -59,7 +59,7 @@
                 <span>Classement général</span>
 
                 <strong>
-                    {% if positionClassement is not null %}
+                    {% if positionClassement|default(null) is not null %}
                         {% if positionClassement == 1 %}
                             🥇 1er
                         {% elseif positionClassement == 2 %}

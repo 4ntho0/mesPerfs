@@ -16,6 +16,10 @@ class SeanceRepository extends ServiceEntityRepository
         parent::__construct($registry, Seance::class);
     }
 
+    /**
+     * Récupère les dernières séances terminées.
+     * Utilisé sur la page d'accueil.
+     */
     public function findDernieresTerminees($user): array
     {
         return $this->createQueryBuilder('s')
@@ -27,5 +31,107 @@ class SeanceRepository extends ServiceEntityRepository
             ->setMaxResults(5)
             ->getQuery()
             ->getResult();
+    }
+
+    /**
+     * Récupère les séances d'un utilisateur avec pagination.
+     */
+    public function findPaginatedByUser(
+        $user,
+        int $page = 1,
+        int $limit = 15
+    ): array {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.idUser = :user')
+            ->setParameter('user', $user)
+            ->orderBy('s.date', 'DESC')
+            ->addOrderBy('s.id', 'DESC')
+            ->setFirstResult(($page - 1) * $limit)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Compte le nombre total de séances d'un utilisateur.
+     */
+    public function countByUser($user): int
+    {
+        return (int) $this->createQueryBuilder('s')
+            ->select('COUNT(s.id)')
+            ->andWhere('s.idUser = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * Calcule les statistiques globales d'un utilisateur.
+     */
+    public function getStatsByUser($user): array
+    {
+        // Nombre total de séances
+        $totalSeances = $this->countByUser($user);
+
+        // Nombre total d'exercices réalisés
+        $totalExercices = (int) $this->createQueryBuilder('s')
+            ->select('COUNT(e.id)')
+            ->innerJoin('s.muscleSeances', 'ms')
+            ->innerJoin('ms.exerciceSeances', 'e')
+            ->andWhere('s.idUser = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        // XP totale gagnée
+        $totalXp = (int) ($this->createQueryBuilder('s')
+            ->select('COALESCE(SUM(s.xpGagnee), 0)')
+            ->andWhere('s.idUser = :user')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult());
+
+        // Récupération des séances terminées
+        $seancesTerminees = $this->createQueryBuilder('s')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+
+        // Calcul du temps total d'entraînement en minutes
+        $totalDureeMinutes = 0;
+
+        foreach ($seancesTerminees as $seance) {
+
+            $debut = $seance->getHeureDebut();
+            $fin = $seance->getHeureFin();
+
+            if ($debut === null || $fin === null) {
+                continue;
+            }
+
+            $debutMinutes = ((int) $debut->format('H') * 60)
+                + (int) $debut->format('i');
+
+            $finMinutes = ((int) $fin->format('H') * 60)
+                + (int) $fin->format('i');
+
+            $duree = $finMinutes - $debutMinutes;
+
+            // Gestion d'une séance passant minuit
+            if ($duree < 0) {
+                $duree += 1440;
+            }
+
+            $totalDureeMinutes += $duree;
+        }
+
+        return [
+            'seances' => $totalSeances,
+            'exercices' => $totalExercices,
+            'xp' => $totalXp,
+            'dureeMinutes' => $totalDureeMinutes,
+        ];
     }
 }

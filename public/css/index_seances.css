@@ -1,0 +1,427 @@
+
+/* =========================================
+   PAGE SÉANCES
+========================================= */
+
+.seances-page {
+    width: min(950px, 94%);
+    margin: 35px auto;
+    color: white;
+    font-family: inherit;
+}
+
+/* =========================================
+   TITRE
+========================================= */
+
+.seances-title-panel {
+    border: 25px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 25px;
+    border-image-repeat: stretch;
+
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+.seances-title-panel h1 {
+    margin: 0;
+    color: #00bfff;
+    font-size: 23px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* =========================================
+   STATISTIQUES GLOBALES
+========================================= */
+
+.seances-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin: 30px 0 40px;
+}
+
+.seances-stat-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 135px;
+    padding: 22px 15px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        145deg,
+        rgba(20, 29, 45, 0.96),
+        rgba(10, 16, 27, 0.98)
+    );
+
+    border: 1px solid rgba(22, 140, 255, 0.22);
+    border-radius: 12px;
+
+    box-shadow:
+        0 5px 18px rgba(0, 0, 0, 0.25),
+        inset 0 0 20px rgba(22, 140, 255, 0.025);
+
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.seances-stat-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(22, 140, 255, 0.7);
+    box-shadow: 0 0 18px rgba(22, 140, 255, 0.12);
+}
+
+.seances-stat-label {
+    color: #8b9bb3;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.seances-stat-value {
+    color: #168cff;
+    font-size: 30px;
+    font-weight: 900;
+    text-shadow: 0 0 12px rgba(22, 140, 255, 0.35);
+}
+
+.seances-stat-detail {
+    color: #718096;
+    font-size: 12px;
+}
+
+/* =========================================
+   SÉPARATEUR MENSUEL
+========================================= */
+
+.seances-month-separator {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    margin: 35px 0 20px;
+}
+
+.seances-month-name {
+    color: #168cff;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(22, 140, 255, 0.35);
+}
+
+.seances-month-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        rgba(22, 140, 255, 0.8),
+        rgba(22, 140, 255, 0.05)
+    );
+}
+
+/* =========================================
+   LISTE DES SÉANCES
+========================================= */
+
+.seances-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    padding: 10px 0 20px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   CARTE DE SÉANCE
+========================================= */
+
+.seance-card {
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 25px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 25px;
+    border-image-repeat: stretch;
+
+    padding: 12px 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* =========================================
+   EN-TÊTE
+========================================= */
+
+.seance-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    width: 100%;
+}
+
+.seance-card-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.seance-muscles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.seance-muscle-name {
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.seance-muscle-separator {
+    color: #00bfff;
+    font-weight: bold;
+}
+
+.seance-date {
+    color: #00bfff;
+    font-size: 14px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 191, 255, 0.35);
+}
+
+/* =========================================
+   STATUT
+========================================= */
+
+.seance-status-wrapper {
+    flex-shrink: 0;
+}
+
+.seance-status {
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.seance-status.active {
+    color: #42ff35;
+    text-shadow: 0 0 8px rgba(66, 255, 53, 0.3);
+}
+
+.seance-status.finished {
+    color: #94a3b8;
+}
+
+/* =========================================
+   INFORMATIONS DE LA SÉANCE
+========================================= */
+
+.seance-details-panel {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    gap: 5px;
+
+    padding: 12px 0;
+    border-top: 1px solid rgba(0, 191, 255, 0.2);
+    border-bottom: 1px solid rgba(0, 191, 255, 0.2);
+}
+
+.seance-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.seance-detail-title {
+    color: #00bfff;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.seance-detail strong {
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.seance-detail-separator {
+    display: none;
+}
+
+/* =========================================
+   PIED DE CARTE
+========================================= */
+
+.seance-card-footer {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.seance-card-button {
+    width: auto;
+    min-width: 145px;
+    min-height: 36px;
+    padding: 5px 15px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(180deg, #123b59, #0b2035);
+    border: 1px solid #0879ad;
+    border-radius: 5px;
+
+    color: #00bfff;
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 1px;
+
+    transition: 0.2s ease;
+}
+
+.seance-card-button:hover {
+    color: white;
+    background: linear-gradient(180deg, #14547a, #10314d);
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   BOUTONS COMMUNS
+========================================= */
+
+.seance-card-button,
+.seances-add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(180deg, #123b59, #0b2035);
+    border: 1px solid #0879ad;
+    border-radius: 5px;
+
+    color: #00bfff;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    letter-spacing: 1px;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.seance-card-button:hover,
+.seances-add-button:hover {
+    color: white;
+    background: linear-gradient(180deg, #14547a, #10314d);
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.35);
+    transform: translateY(-2px);
+}
+
+.seances-add-button {
+    width: 90%;
+    max-width: 260px;
+    min-height: 42px;
+}
+
+/* =========================================
+   AUCUNE SÉANCE
+========================================= */
+
+.seances-empty-panel {
+    border: 30px solid transparent;
+    border-image-source: url('../images/outils/Panel.png');
+    border-image-slice: 180 fill;
+    border-image-width: 30px;
+    border-image-repeat: stretch;
+
+    padding: 25px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    text-align: center;
+}
+
+.seances-empty-panel p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETTES
+========================================= */
+
+@media (max-width: 900px) {
+    .seances-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .seance-card {
+        padding: 10px 12px;
+        gap: 10px;
+    }
+
+    .seance-muscle-name {
+        font-size: 13px;
+    }
+
+    .seance-date {
+        font-size: 12px;
+    }
+
+    .seance-detail-title {
+        font-size: 9px;
+        letter-spacing: 0.5px;
+    }
+
+    .seance-detail strong {
+        font-size: 16px;
+    }
+
+    .seance-status {
+        font-size: 10px;
+    }
+
+    .seance-card-button {
+        min-width: 125px;
+        min-height: 34px;
+        font-size: 10px;
+    }
+}
