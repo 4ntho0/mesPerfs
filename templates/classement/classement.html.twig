@@ -1,130 +1,185 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}
-    Classement - MesPerfs
+{% block title %}Classement - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/classement.css') }}">
+{% endblock %}
+
+{% block page_header %}
+    {% include 'partials/_home_header.html.twig' %}
 {% endblock %}
 
 {% block body %}
 
-<div class="classement-container">
+    <main class="profile-page">
 
-    <div class="classement-header">
+        <div class="profile-title-panel classement-title">
+            <h1>🏆 CLASSEMENT</h1>
+        </div>
 
-        <h1>CLASSEMENT</h1>
+        <section class="profile-main-panel classement-main-panel">
 
-        <p>
-            Les meilleurs athlètes de MesPerfs
-        </p>
+            <div class="classement-list">
 
-    </div>
+                {% for ligne in classement %}
 
+                    {% set joueur = ligne.user %}
+                    {% set rangJoueur = ligne.rang %}
 
-    <div class="classement-list">
+                    <button
+                        type="button"
+                        class="classement-card{% if loop.index == 1 %} classement-first{% elseif loop.index == 2 %} classement-second{% elseif loop.index == 3 %} classement-third{% endif %}"
+                        style="--rang-color: {{ rangJoueur ? rangJoueur.couleur : '#00bfff' }};"
+                        data-profile="{{ ligne.profilPublic|json_encode|e('html_attr') }}"
+                        aria-label="Voir le profil de {{ joueur.username }}"
+                    >
 
-        {% for ligne in classement %}
+                        {# POSITION #}
+                        <div class="classement-position">
+                            {% if loop.index == 1 %}
+                                🥇
+                            {% elseif loop.index == 2 %}
+                                🥈
+                            {% elseif loop.index == 3 %}
+                                🥉
+                            {% else %}
+                                #{{ loop.index }}
+                            {% endif %}
+                        </div>
 
-            {% set user = ligne.user %}
-            {% set rang = ligne.rang %}
+                        {# RANG #}
+                        <div class="classement-rang">
+                            {% if rangJoueur %}
+                                <img
+                                    src="{{ asset('images/rangs/' ~ rangJoueur.icone) }}"
+                                    alt="{{ rangJoueur.nom }}"
+                                >
+                            {% endif %}
+                        </div>
 
-            <div
-                class="classement-card
-                style="--rang-color: {{ rang.couleur }}"
-                {% if loop.index == 1 %}
-                    classement-first
-                {% elseif loop.index == 2 %}
-                    classement-second
-                {% elseif loop.index == 3 %}
-                    classement-third
-                {% endif %}"
+                        {# UTILISATEUR #}
+                        <div class="classement-user">
+                            <strong>{{ joueur.username }}</strong>
+
+                            {% if rangJoueur %}
+                                <span>{{ rangJoueur.nom }}</span>
+                            {% endif %}
+                        </div>
+
+                        {# XP #}
+                        <div class="classement-xp">
+                            <strong>{{ joueur.xp|number_format(0, ',', ' ') }}</strong>
+                            <span>XP</span>
+                        </div>
+
+                    </button>
+
+                {% else %}
+
+                    <div class="classement-empty">
+                        <p>Aucun utilisateur dans le classement.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {# MODALE PROFIL PUBLIC #}
+        <div
+            class="profile-modal"
+            id="profileModal"
+            aria-hidden="true"
+            data-badge-base="{{ asset('images/badges/') }}"
+            data-rank-base="{{ asset('images/rangs/') }}"
+        >
+
+            <div class="profile-modal-backdrop" data-modal-close></div>
+
+            <section
+                class="profile-modal-dialog"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="modalUsername"
             >
 
-                {# POSITION #}
+                <button
+                    type="button"
+                    class="profile-modal-close"
+                    data-modal-close
+                    aria-label="Fermer"
+                >
+                    ×
+                </button>
 
-                <div class="classement-position">
+                <div class="profile-modal-header">
 
-                    {% if loop.index == 1 %}
+                    <div class="profile-modal-avatar" id="modalAvatar">
+                        ?
+                    </div>
 
-                        🥇
+                    <div class="profile-modal-identity">
+                        <h2 id="modalUsername">Joueur</h2>
+                        <span id="modalRank">Sans rang</span>
+                        <p id="modalPosition">Position : --</p>
+                    </div>
 
-                    {% elseif loop.index == 2 %}
-
-                        🥈
-
-                    {% elseif loop.index == 3 %}
-
-                        🥉
-
-                    {% else %}
-
-                        {{ loop.index }}
-
-                    {% endif %}
-
-                </div>
-
-
-                {# RANG #}
-
-                <div class="classement-rang">
-
-                    {% if rang %}
-
-                        <img src="{{ asset('images/rangs/' ~ rang.icone) }}" alt="{{ rang.nom }}" style="width: 100px; height: 100px; object-fit: contain;">
-
-                    {% endif %}
+                    <img
+                        src=""
+                        alt=""
+                        class="profile-modal-rank-icon"
+                        id="modalRankIcon"
+                        hidden
+                    >
 
                 </div>
 
+                <div class="profile-modal-xp">
+                    <span>EXPÉRIENCE</span>
+                    <strong id="modalXp">0 XP</strong>
+                </div>
 
-                {# UTILISATEUR #}
+                <div class="profile-modal-stats">
 
-                <div class="classement-user">
+                    <div class="profile-modal-stat">
+                        <strong id="modalSeances">0</strong>
+                        <span>SÉANCES</span>
+                    </div>
 
-                    <strong>
-                        {{ user.username }}
-                    </strong>
-
-                    {% if rang %}
-
-                        <span>
-                            {{ rang.nom }}
-                        </span>
-
-                    {% endif %}
+                    <div class="profile-modal-stat">
+                        <strong id="modalBadgesCount">0</strong>
+                        <span>BADGES</span>
+                    </div>
 
                 </div>
 
+                <div class="profile-modal-badges-section">
 
-                {# XP #}
+                    <h3>BADGES OBTENUS</h3>
 
-                <div class="classement-xp">
-
-                    <strong>
-                        {{ user.xp|number_format(0, ',', ' ') }}
-                    </strong>
-
-                    <span>
-                        XP
-                    </span>
+                    <div class="profile-modal-badges" id="modalBadges">
+                        <p class="profile-modal-empty">
+                            Aucun badge obtenu.
+                        </p>
+                    </div>
 
                 </div>
 
-            </div>
+            </section>
 
-        {% else %}
+        </div>
 
-            <div class="classement-empty">
+    </main>
 
-                <p>
-                    Aucun utilisateur dans le classement.
-                </p>
+{% endblock %}
 
-            </div>
-
-        {% endfor %}
-
-    </div>
-
-</div>
-
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/classement.js') }}" defer></script>
 {% endblock %}

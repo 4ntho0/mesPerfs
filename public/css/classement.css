@@ -1,0 +1,576 @@
+/* =========================
+   CLASSEMENT
+========================= */
+
+.classement-title {
+    margin-bottom: 8px;
+}
+
+.classement-main-panel {
+    margin-top: 8px;
+}
+
+/* INTRODUCTION */
+
+.classement-intro {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 5px 0 25px;
+}
+
+/* LISTE */
+
+.classement-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* CARTE JOUEUR */
+
+.classement-card {
+    display: grid;
+    grid-template-columns: 65px 85px 1fr 120px;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 100px;
+    padding: 12px 20px;
+    box-sizing: border-box;
+
+    background: linear-gradient(135deg, #17283b, #101b2b);
+    border: 1px solid #294052;
+    border-left: 4px solid var(--rang-color, #00bfff);
+    border-radius: 6px;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.classement-card:hover {
+    transform: translateX(4px);
+    box-shadow: 0 0 12px rgba(0, 191, 255, 0.15);
+}
+
+/* PODIUM */
+
+.classement-first {
+    border-color: #d6ad36;
+    border-left: 4px solid #ffd700;
+    background: linear-gradient(135deg, #42391e, #17283b);
+}
+
+.classement-second {
+    border-color: #9da9b5;
+    border-left: 4px solid #c0c0c0;
+    background: linear-gradient(135deg, #303b48, #17283b);
+}
+
+.classement-third {
+    border-color: #a86e43;
+    border-left: 4px solid #cd7f32;
+    background: linear-gradient(135deg, #3c2b23, #17283b);
+}
+
+/* POSITION */
+
+.classement-position {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #e2e8f0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ICONE DU RANG */
+
+.classement-rang {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.classement-rang img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* UTILISATEUR */
+
+.classement-user {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.classement-user strong {
+    color: #e5e7eb;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.classement-user span {
+    color: var(--rang-color, #00bfff);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* XP */
+
+.classement-xp {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.classement-xp strong {
+    color: #66d9ef;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.classement-xp span {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* CLASSEMENT VIDE */
+
+.classement-empty {
+    text-align: center;
+    color: #94a3b8;
+    padding: 35px 10px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .classement-card {
+        grid-template-columns: 40px 60px 1fr 75px;
+        gap: 8px;
+        padding: 10px;
+        min-height: 85px;
+    }
+
+    .classement-rang img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .classement-position {
+        font-size: 16px;
+    }
+
+    .classement-user strong {
+        font-size: 13px;
+    }
+
+    .classement-xp strong {
+        font-size: 15px;
+    }
+}
+
+
+@media (max-width: 400px) {
+
+    .classement-card {
+        grid-template-columns: 30px 45px 1fr 65px;
+        gap: 5px;
+        padding: 8px;
+    }
+
+    .classement-rang img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .classement-xp strong {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================
+   MODALE PROFIL PUBLIC
+========================= */
+
+/* Les cartes deviennent de vrais boutons */
+.classement-card {
+    width: 100%;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* FOND DE LA MODALE */
+
+.profile-modal[aria-hidden="true"] {
+    display: none;
+}
+
+.profile-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.profile-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 8, 18, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+/* FENÊTRE */
+
+.profile-modal-dialog {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 30px;
+    box-sizing: border-box;
+
+    background: linear-gradient(145deg, #17283b, #0b1422);
+    border: 2px solid #0879ad;
+    border-radius: 10px;
+
+    box-shadow:
+        0 0 20px rgba(0, 191, 255, 0.2),
+        inset 0 0 15px rgba(0, 191, 255, 0.04);
+
+    animation: profileModalAppear 0.2s ease-out;
+}
+
+@keyframes profileModalAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* BOUTON FERMER */
+
+.profile-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+
+    width: 35px;
+    height: 35px;
+
+    background: transparent;
+    border: 1px solid #294052;
+    border-radius: 5px;
+
+    color: #94a3b8;
+    font-size: 25px;
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.profile-modal-close:hover {
+    color: white;
+    border-color: #00bfff;
+    background: #19334a;
+}
+
+/* IDENTITÉ */
+
+.profile-modal-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #294052;
+}
+
+.profile-modal-avatar {
+    flex-shrink: 0;
+
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #1d4967, #101b2b);
+    border: 2px solid #00bfff;
+    border-radius: 8px;
+
+    color: #66d9ef;
+    font-size: 32px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.profile-modal-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-modal-identity h2 {
+    margin: 0 0 6px;
+    color: #ffffff;
+    font-size: 21px;
+    overflow-wrap: anywhere;
+}
+
+.profile-modal-identity span {
+    color: #00bfff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.profile-modal-identity p {
+    margin: 7px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.profile-modal-rank-icon {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+/* XP */
+
+.profile-modal-xp {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 20px;
+    padding: 15px;
+
+    background: #172c43;
+    border: 1px solid #294052;
+    border-radius: 6px;
+}
+
+.profile-modal-xp span {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.profile-modal-xp strong {
+    color: #66d9ef;
+    font-size: 21px;
+}
+
+/* STATISTIQUES */
+
+.profile-modal-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.profile-modal-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+
+    padding: 18px 10px;
+
+    background: #172c43;
+    border: 1px solid #294052;
+    border-radius: 6px;
+}
+
+.profile-modal-stat strong {
+    color: #66d9ef;
+    font-size: 25px;
+}
+
+.profile-modal-stat span {
+    color: #94a3b8;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* BADGES */
+
+.profile-modal-badges-section {
+    margin-top: 25px;
+}
+
+.profile-modal-badges-section h3 {
+    margin: 0 0 15px;
+    padding-bottom: 10px;
+
+    color: #00bfff;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    border-bottom: 1px solid #294052;
+}
+
+.profile-modal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 15px;
+    padding: 5px 0;
+}
+
+.profile-modal-badge {
+    position: relative;
+    width: 75px;
+    height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-image: url('../images/outils/PanelBleu.png');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: contain;
+
+    transition: transform 0.2s ease;
+}
+
+.profile-modal-badge:hover {
+    transform: translateY(-4px);
+}
+
+.profile-modal-badge-icon {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.profile-modal-badge-tooltip {
+    position: absolute;
+    bottom: 105%;
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+
+    width: 155px;
+    padding: 8px;
+    box-sizing: border-box;
+
+    background: #172554;
+    border: 1px solid #3b82f6;
+    border-radius: 6px;
+
+    color: white;
+    text-align: center;
+    font-size: 11px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    z-index: 100;
+    pointer-events: none;
+}
+
+.profile-modal-badge-tooltip strong {
+    display: block;
+    color: #60a5fa;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.profile-modal-badge-tooltip p {
+    margin: 0;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+/* AFFICHAGE AU SURVOL */
+
+.profile-modal-badge:hover .profile-modal-badge-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+.profile-modal-badge img {
+    width: 80%;
+    height: 80%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.profile-modal-empty {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* EMPÊCHER LE DÉFILEMENT EN ARRIÈRE-PLAN */
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 550px) {
+
+    .profile-modal {
+        padding: 12px;
+    }
+
+    .profile-modal-dialog {
+        padding: 22px 16px;
+    }
+
+    .profile-modal-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 25px;
+    }
+
+    .profile-modal-rank-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .profile-modal-identity h2 {
+        font-size: 17px;
+    }
+
+    .profile-modal-xp strong {
+        font-size: 17px;
+    }
+}
