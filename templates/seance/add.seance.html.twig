@@ -1,58 +1,81 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}
-    Ajouter une séance
+    Séance en cours
+{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/add_seance.css') }}">
 {% endblock %}
 
 {% block body %}
 
-    <div class="seance-container">
+    {% include 'partials/_home_header.html.twig' %}
+
+    <main class="add-seance-container">
 
         {% if seance.heureFin is null %}
 
-            <h1>Nouvelle séance</h1>
+            {# EN-TÊTE DE SÉANCE #}
+            <section class="seance-header-panel">
 
-            <p>
-                Séance commencée le
-                {{ seance.date|date('d/m/Y') }}
-                à
-                {{ seance.heureDebut|date('H:i') }}
-            </p>
+                <div class="seance-header-info">
+                    <span class="seance-eyebrow">ESPACE D'ENTRAÎNEMENT</span>
+                    <h1>SÉANCE EN COURS</h1>
+
+                    <p>
+                        {{ seance.date|date('d/m/Y') }}
+                        <span class="seance-separator">•</span>
+                        Début à {{ seance.heureDebut|date('H:i') }}
+                    </p>
+                </div>
+
+                <div class="seance-status">
+                    <span class="status-indicator"></span>
+                    EN COURS
+                </div>
+
+            </section>
 
 
-            {# ============================= #}
             {# AJOUTER UN GROUPE MUSCULAIRE #}
-            {# ============================= #}
+            <section class="add-muscle-panel">
 
-            <section class="ajouter-muscle">
-
-                <h2>Ajouter un groupe musculaire</h2>
+                <div class="section-heading">
+                    <div>
+                        <span class="section-eyebrow">ORGANISATION</span>
+                        <h2>GROUPES MUSCULAIRES</h2>
+                    </div>
+                </div>
 
                 <form
+                    class="add-muscle-form"
                     method="POST"
                     action="{{ path('app_seance_add_muscle', {
-                        id: seance.id
-                    }) }}"
+        id: seance.id
+    }) }}"
                 >
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('add_muscle_' ~ seance.id) }}"
+                    >
 
                     <select name="muscle" required>
-
-                        <option value="">
-                            -- Choisir un muscle --
-                        </option>
+                        <option value="">-- Choisir un groupe musculaire --</option>
 
                         {% for muscle in muscles %}
-
                             <option value="{{ muscle.id }}">
                                 {{ muscle.nom }}
                             </option>
-
                         {% endfor %}
-
                     </select>
 
-                    <button type="submit">
-                        + Ajouter groupe musculaire
+                    <button type="submit" class="btn-add">
+                        + AJOUTER UN GROUPE
                     </button>
 
                 </form>
@@ -60,182 +83,263 @@
             </section>
 
 
-            {# ============================= #}
-            {# GROUPES MUSCULAIRES AJOUTÉS  #}
-            {# ============================= #}
+            {# GROUPES MUSCULAIRES AJOUTÉS #}
+            <div class="muscle-list">
 
-            {% for muscleSeance in seance.muscleSeances %}
+                {% for muscleSeance in seance.muscleSeances %}
 
-                <section class="muscle-seance">
+                    <section class="muscle-card">
 
-                    <h2>
-                        {{ muscleSeance.idMuscleReference.nom }}
-                    </h2>
-
-
-                    {# ============================= #}
-                    {# AJOUTER UN EXERCICE            #}
-                    {# ============================= #}
-
-                    <form
-                        method="POST"
-                        action="{{ path('app_seance_add_exercice', {
-                            id: seance.id,
-                            muscleId: muscleSeance.id
-                        }) }}"
-                    >
-
-                        <select name="exercice" required>
-
-                            <option value="">
-                                -- Choisir un exercice --
-                            </option>
-
-                            {% for exercice in muscleSeance.idMuscleReference.exerciceReferences %}
-
-                                <option value="{{ exercice.id }}">
-                                    {{ exercice.nom }}
-                                </option>
-
-                            {% endfor %}
-
-                        </select>
-
-                        <button type="submit">
-                            + Ajouter exercice
-                        </button>
-
-                    </form>
-
-
-                    {# ============================= #}
-                    {# EXERCICES AJOUTÉS              #}
-                    {# ============================= #}
-
-                    {% for exerciceSeance in muscleSeance.exerciceSeances %}
-
-                        <div class="exercice-seance">
-
-                            <h3>
-                                {{ exerciceSeance.idExerciceReference.nom }}
-                            </h3>
-
-
-                            {# ============================= #}
-                            {# SÉRIES                         #}
-                            {# ============================= #}
-
-                            <div class="series">
-
-                                {% for serie in exerciceSeance.series %}
-
-                                    <div class="serie">
-
-                                        <span>
-                                            Série {{ serie.ordre }},
-                                        </span>
-
-                                        <span>
-                                            {{ serie.repetition }}
-                                            répétitions
-                                        </span>
-
-                                        <span>
-                                            {{ serie.poids }}
-                                            kg
-                                        </span>
-
-                                    </div>
-
-                                {% endfor %}
-
+                        <div class="muscle-card-header">
+                            <div>
+                                <span class="card-eyebrow">GROUPE MUSCULAIRE</span>
+                                <h2>{{ muscleSeance.idMuscleReference.nom }}</h2>
                             </div>
-
-
-                            {# ============================= #}
-                            {# AJOUTER UNE SÉRIE              #}
-                            {# ============================= #}
 
                             <form
                                 method="POST"
-                                action="{{ path('app_seance_add_serie', {
-                                    id: seance.id,
-                                    exerciceId: exerciceSeance.id
-                                }) }}"
+                                action="{{ path('app_seance_delete_muscle', {
+            id: seance.id,
+            muscleId: muscleSeance.id
+        }) }}"
+                                onsubmit="return confirm('Supprimer ce groupe musculaire et tous ses exercices et séries ?');"
                             >
-
                                 <input
-                                    type="number"
-                                    name="repetition"
-                                    placeholder="Répétitions"
-                                    min="1"
-                                    required
+                                    type="hidden"
+                                    name="_token"
+                                    value="{{ csrf_token('delete_muscle_' ~ muscleSeance.id) }}"
                                 >
 
-                                <input
-                                    type="number"
-                                    name="poids"
-                                    placeholder="Poids (kg)"
-                                    min="0"
-                                    step="0.5"
-                                    required
-                                >
-
-                                <button type="submit">
-                                    + Ajouter série
+                                <button type="submit" class="btn-delete" title="Supprimer le groupe">
+                                    ×
                                 </button>
-
                             </form>
+                        </div>
+
+
+                        {# AJOUTER UN EXERCICE #}
+                        <form
+                            class="add-exercice-form"
+                            method="POST"
+                            action="{{ path('app_seance_add_exercice', {
+                                id: seance.id,
+                                muscleId: muscleSeance.id
+                            }) }}"
+                        >
+
+                            <select name="exercice" required>
+                                <option value="">-- Choisir un exercice --</option>
+
+                                {% for exercice in muscleSeance.idMuscleReference.exerciceReferences %}
+                                    <option value="{{ exercice.id }}">
+                                        {{ exercice.nom }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+
+                            <button type="submit" class="btn-add">
+                                + AJOUTER UN EXERCICE
+                            </button>
+
+                        </form>
+
+
+                        {# EXERCICES AJOUTÉS #}
+                        <div class="exercice-list">
+
+                            {% for exerciceSeance in muscleSeance.exerciceSeances %}
+
+                                <article class="exercice-card">
+
+                                    <div class="exercice-card-header">
+
+                                        <div>
+                                            <span class="exercice-label">EXERCICE</span>
+                                            <h3>{{ exerciceSeance.idExerciceReference.nom }}</h3>
+                                        </div>
+
+                                        <form
+                                            method="POST"
+                                            action="{{ path('app_seance_delete_exercice', {
+            id: seance.id,
+            exerciceId: exerciceSeance.id
+        }) }}"
+                                            onsubmit="return confirm('Supprimer cet exercice et toutes ses séries ?');"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="_token"
+                                                value="{{ csrf_token('delete_exercice_' ~ exerciceSeance.id) }}"
+                                            >
+
+                                            <button type="submit" class="btn-delete" title="Supprimer l'exercice">
+                                                ×
+                                            </button>
+                                        </form>
+
+                                    </div>
+
+
+                                    {# SÉRIES #}
+                                    <div class="series-list">
+
+                                        {% if exerciceSeance.series is empty %}
+                                            <p class="empty-series">
+                                                Aucune série enregistrée pour cet exercice.
+                                            </p>
+                                        {% else %}
+
+                                            <div class="series-heading">
+                                                <span>SÉRIE</span>
+                                                <span>RÉPÉTITIONS</span>
+                                                <span>POIDS</span>
+                                            </div>
+
+                                            {% for serie in exerciceSeance.series %}
+
+                                                <div class="serie-row">
+
+                                                    <span class="serie-number">
+                                                        {{ serie.ordre }}
+                                                    </span>
+
+                                                    <span>
+                                                        {{ serie.repetition }} répétitions
+                                                    </span>
+
+                                                    <span class="serie-weight">
+                                                        {{ serie.poids }} kg
+                                                    </span>
+
+                                                    <form
+                                                        method="POST"
+                                                        action="{{ path('app_seance_delete_serie', {
+            id: seance.id,
+            exerciceId: exerciceSeance.id,
+            serieId: serie.id
+        }) }}"
+                                                        onsubmit="return confirm('Supprimer cette série ?');"
+                                                    >
+                                                        <input
+                                                            type="hidden"
+                                                            name="_token"
+                                                            value="{{ csrf_token('delete_serie_' ~ serie.id) }}"
+                                                        >
+
+                                                        <button type="submit" class="btn-delete btn-delete-small" title="Supprimer la série">
+                                                            ×
+                                                        </button>
+                                                    </form>
+
+                                                </div>
+
+                                            {% endfor %}
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    {# AJOUTER UNE SÉRIE #}
+                                    <form
+                                        class="add-serie-form"
+                                        method="POST"
+                                        action="{{ path('app_seance_add_serie', {
+                                            id: seance.id,
+                                            exerciceId: exerciceSeance.id
+                                        }) }}"
+                                    >
+
+                                        <div class="serie-input">
+                                            <label>RÉPÉTITIONS</label>
+                                            <input
+                                                type="number"
+                                                name="repetition"
+                                                placeholder="Ex : 10"
+                                                min="1"
+                                                required
+                                            >
+                                        </div>
+
+                                        <div class="serie-input">
+                                            <label>POIDS (KG)</label>
+                                            <input
+                                                type="number"
+                                                name="poids"
+                                                placeholder="Ex : 60"
+                                                min="0"
+                                                step="0.5"
+                                                required
+                                            >
+                                        </div>
+
+                                        <button type="submit" class="btn-add-serie">
+                                            + AJOUTER SÉRIE
+                                        </button>
+
+                                    </form>
+
+                                </article>
+
+                            {% else %}
+
+                                <p class="empty-exercices">
+                                    Aucun exercice ajouté à ce groupe musculaire.
+                                </p>
+
+                            {% endfor %}
 
                         </div>
 
-                    {% endfor %}
+                    </section>
 
-                </section>
+                {% else %}
 
-            {% endfor %}
+                    <div class="empty-muscles">
+                        <h3>AUCUN GROUPE MUSCULAIRE</h3>
+                        <p>Commence par ajouter un groupe musculaire à ta séance.</p>
+                    </div>
+
+                {% endfor %}
+
+            </div>
 
 
-            {# ============================= #}
-            {# FIN DE SÉANCE                  #}
-            {# ============================= #}
+            {# TERMINER LA SÉANCE #}
+            <section class="finish-seance-panel">
 
-            <div class="fin-seance">
+                <div>
+                    <span class="section-eyebrow">OBJECTIF ATTEINT ?</span>
+                    <h2>TERMINER L'ENTRAÎNEMENT</h2>
+                    <p>Vérifie tes exercices et tes séries avant de clôturer ta séance.</p>
+                </div>
 
                 <form
                     method="POST"
                     action="{{ path('app_seance_finish', {
                         id: seance.id
                     }) }}"
+                    onsubmit="return confirm('Veux-tu vraiment terminer cette séance ?');"
                 >
-
-                    <button type="submit">
-                        ✓ Fin de séance
+                    <button type="submit" class="btn-finish">
+                        ✓ TERMINER LA SÉANCE
                     </button>
-
                 </form>
 
-            </div>
+            </section>
 
         {% else %}
 
-            {# ============================= #}
-            {# SÉANCE TERMINÉE                 #}
-            {# ============================= #}
-
-            <div class="seance-terminee">
-
-                <h1>Séance terminée</h1>
-
+            <section class="seance-finished-panel">
+                <h1>SÉANCE TERMINÉE</h1>
                 <p>
-                    Séance terminée à
-                    {{ seance.heureFin|date('H:i') }}
+                    Cette séance a été terminée à
+                    {{ seance.heureFin|date('H:i') }}.
                 </p>
-
-            </div>
+            </section>
 
         {% endif %}
 
-    </div>
+    </main>
 
 {% endblock %}

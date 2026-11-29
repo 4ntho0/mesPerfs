@@ -9,6 +9,11 @@ use Doctrine\ORM\Mapping as ORM;
 use App\Entity\MuscleReference;
 
 #[ORM\Entity(repositoryClass: MuscleSeanceRepository::class)]
+#[ORM\Table(name: 'muscle_seance')]
+#[ORM\UniqueConstraint(
+    name: 'UNIQ_SEANCE_MUSCLE',
+    columns: ['id_seance_id', 'id_muscle_reference_id']
+)]
 class MuscleSeance
 {
     #[ORM\Id]
@@ -88,7 +93,6 @@ class MuscleSeance
     public function removeExerciceSeance(ExerciceSeance $exerciceSeance): static
     {
         if ($this->exerciceSeances->removeElement($exerciceSeance)) {
-            // set the owning side to null (unless already changed)
             if ($exerciceSeance->getIdMuscleSeance() === $this) {
                 $exerciceSeance->setIdMuscleSeance(null);
             }

@@ -26,8 +26,8 @@ class ExerciceReference
     #[ORM\ManyToOne(inversedBy: 'exerciceReferences')]
     private ?User $idChampion = null;
 
-    #[ORM\Column(nullable: true)]
-    private ?int $prChampion = null;
+    #[ORM\Column(type: 'float', nullable: true)]
+    private ?float $prChampion = null;
 
     #[ORM\Column]
     private ?int $xpParSerie = 5;
@@ -35,7 +35,7 @@ class ExerciceReference
     #[ORM\Column]
     private ?int $xpParExercice = 10;
 
-     #[ORM\Column]
+    #[ORM\Column]
     private ?int $xpParPR = 25;
 
     #[ORM\Column]
@@ -100,12 +100,12 @@ class ExerciceReference
         return $this;
     }
 
-    public function getPrChampion(): ?int
+    public function getPrChampion(): ?float
     {
         return $this->prChampion;
     }
 
-    public function setPrChampion(?int $prChampion): static
+    public function setPrChampion(?float $prChampion): static
     {
         $this->prChampion = $prChampion;
 

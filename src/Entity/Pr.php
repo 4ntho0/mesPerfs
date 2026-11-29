@@ -46,7 +46,7 @@ class Pr
     {
         return $this->idExerciceReference;
     }
-
+ 
     public function setIdExerciceReference(?ExerciceReference $idExerciceReference): static
     {
         $this->idExerciceReference = $idExerciceReference;

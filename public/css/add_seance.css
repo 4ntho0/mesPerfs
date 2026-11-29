@@ -1,0 +1,516 @@
+
+/* =========================================
+   CONTENEUR PRINCIPAL
+========================================= */
+
+.add-seance-container {
+    width: min(1100px, 94%);
+    margin: 40px auto 70px;
+    color: #e8edf5;
+}
+
+
+/* =========================================
+   EN-TÊTE DE SÉANCE
+========================================= */
+
+.seance-header-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 28px;
+    margin-bottom: 30px;
+    background: rgba(10, 17, 30, 0.94);
+    border: 1px solid #087cff;
+    border-radius: 12px;
+    box-shadow: 0 0 18px rgba(0, 123, 255, 0.15);
+}
+
+.seance-eyebrow,
+.section-eyebrow,
+.card-eyebrow,
+.exercice-label {
+    display: block;
+    color: #168bff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.seance-header-info h1 {
+    margin: 8px 0;
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.seance-header-info p {
+    margin: 0;
+    color: #aab8ca;
+}
+
+.seance-separator {
+    margin: 0 8px;
+    color: #168bff;
+}
+
+.seance-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    color: #54e6a1;
+    background: rgba(30, 180, 110, 0.10);
+    border: 1px solid rgba(84, 230, 161, 0.35);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    background: #54e6a1;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #54e6a1;
+}
+
+
+/* =========================================
+   PANNEAUX GÉNÉRAUX
+========================================= */
+
+.add-muscle-panel,
+.muscle-card,
+.finish-seance-panel,
+.seance-finished-panel {
+    padding: 25px;
+    margin-bottom: 25px;
+    background: rgba(10, 17, 30, 0.94);
+    border: 1px solid rgba(22, 139, 255, 0.55);
+    border-radius: 10px;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2,
+.finish-seance-panel h2 {
+    margin: 7px 0 0;
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   FORMULAIRES ET CHAMPS
+========================================= */
+
+.add-muscle-form,
+.add-exercice-form {
+    display: flex;
+    gap: 12px;
+}
+
+.add-muscle-form select,
+.add-exercice-form select,
+.serie-input input {
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    color: #ffffff;
+    background: #111d30;
+    border: 1px solid #34465f;
+    border-radius: 6px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.add-muscle-form select:focus,
+.add-exercice-form select:focus,
+.serie-input input:focus {
+    border-color: #168bff;
+    box-shadow: 0 0 10px rgba(22, 139, 255, 0.2);
+}
+
+.add-muscle-form option,
+.add-exercice-form option {
+    color: #ffffff;
+    background: #111d30;
+}
+
+.serie-input input::placeholder {
+    color: #718198;
+}
+
+
+/* =========================================
+   BOUTONS BLEUS
+========================================= */
+
+.btn-add,
+.btn-add-serie {
+    padding: 13px 18px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #087cff, #0052b8);
+    border: 1px solid #168bff;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-add:hover,
+.btn-add-serie:hover {
+    background: #168bff;
+    box-shadow: 0 0 15px rgba(22, 139, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+
+/* =========================================
+   CARTES MUSCULAIRES
+========================================= */
+
+.muscle-card {
+    border-left: 4px solid #168bff;
+}
+
+.muscle-card-header {
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(22, 139, 255, 0.3);
+}
+
+.muscle-card-header h2 {
+    margin: 7px 0 0;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+
+/* =========================================
+   EXERCICES
+========================================= */
+
+.add-exercice-form {
+    margin-bottom: 22px;
+}
+
+.exercice-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.exercice-card {
+    padding: 20px;
+    background: rgba(20, 32, 50, 0.85);
+    border: 1px solid #30445e;
+    border-radius: 8px;
+}
+
+.exercice-card-header {
+    margin-bottom: 18px;
+}
+
+.exercice-card-header h3 {
+    margin: 6px 0 0;
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   LISTE DES SÉRIES
+========================================= */
+
+.series-list {
+    margin-bottom: 18px;
+}
+
+.series-heading,
+.serie-row {
+    display: grid;
+    grid-template-columns: 0.7fr 1.5fr 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 14px;
+}
+
+.series-heading {
+    color: #168bff;
+    background: rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid rgba(22, 139, 255, 0.4);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.serie-row {
+    color: #dce5f2;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+}
+
+.serie-row:last-child {
+    border-bottom: none;
+}
+
+.serie-number {
+    color: #168bff;
+    font-weight: 900;
+}
+
+.empty-series,
+.empty-exercices {
+    padding: 12px;
+    color: #8d9cb0;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+
+/* =========================================
+   AJOUTER UNE SÉRIE
+========================================= */
+
+.add-serie-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    padding-top: 17px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.serie-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.serie-input label {
+    display: block;
+    margin-bottom: 7px;
+    color: #168bff;
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.btn-add-serie {
+    min-height: 43px;
+}
+
+
+/* =========================================
+   ÉTATS VIDES
+========================================= */
+
+.empty-muscles {
+    padding: 40px 20px;
+    margin-bottom: 25px;
+    text-align: center;
+    background: rgba(10, 17, 30, 0.85);
+    border: 1px dashed #34516f;
+    border-radius: 10px;
+}
+
+.empty-muscles h3 {
+    color: #168bff;
+    font-size: 1rem;
+    letter-spacing: 1px;
+}
+
+.empty-muscles p {
+    color: #aab8ca;
+    font-size: 0.9rem;
+}
+
+
+/* =========================================
+   FIN DE SÉANCE
+========================================= */
+
+.finish-seance-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-color: rgba(255, 75, 75, 0.5);
+}
+
+.finish-seance-panel .section-eyebrow {
+    color: #ff6262;
+}
+
+.finish-seance-panel h2 {
+    font-size: 1.15rem;
+}
+
+.finish-seance-panel p {
+    margin: 8px 0 0;
+    color: #aab8ca;
+    font-size: 0.85rem;
+}
+
+.btn-finish {
+    padding: 15px 22px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #d93636, #941e28);
+    border: 1px solid #ff5555;
+    border-radius: 6px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-finish:hover {
+    background: #ed3939;
+    box-shadow: 0 0 15px rgba(255, 60, 60, 0.35);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   BOUTONS DE SUPPRESSION
+========================================= */
+
+.muscle-card-header,
+.exercice-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn-delete {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: #ff6262;
+    background: rgba(255, 60, 60, 0.08);
+    border: 1px solid rgba(255, 80, 80, 0.4);
+    border-radius: 6px;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-delete:hover {
+    color: #ffffff;
+    background: #d93636;
+    border-color: #ff5555;
+    box-shadow: 0 0 12px rgba(255, 60, 60, 0.35);
+}
+
+.btn-delete-small {
+    width: 27px;
+    height: 27px;
+    font-size: 1.2rem;
+}
+
+.serie-row {
+    grid-template-columns: 0.5fr 1.5fr 1fr auto;
+    gap: 10px;
+}
+
+.serie-row form {
+    margin: 0;
+}
+
+
+/* =========================================
+   SÉANCE TERMINÉE
+========================================= */
+
+.seance-finished-panel {
+    padding: 50px 25px;
+    text-align: center;
+    border-color: rgba(84, 230, 161, 0.5);
+}
+
+.seance-finished-panel h1 {
+    color: #54e6a1;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.seance-finished-panel p {
+    color: #aab8ca;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .add-seance-container {
+        width: 94%;
+        margin-top: 20px;
+    }
+
+    .seance-header-panel,
+    .finish-seance-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .seance-header-info h1 {
+        font-size: 1.5rem;
+    }
+
+    .add-muscle-form,
+    .add-exercice-form {
+        flex-direction: column;
+    }
+
+    .add-serie-form {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .btn-add-serie {
+        grid-column: 1 / -1;
+    }
+
+    .btn-add,
+    .btn-finish {
+        width: 100%;
+    }
+
+    .muscle-card,
+    .add-muscle-panel,
+    .finish-seance-panel {
+        padding: 18px;
+    }
+
+    .exercice-card {
+        padding: 15px;
+    }
+
+    .series-heading,
+    .serie-row {
+        grid-template-columns: 0.6fr 1.3fr 1fr;
+        padding: 10px 8px;
+        font-size: 0.8rem;
+    }
+}

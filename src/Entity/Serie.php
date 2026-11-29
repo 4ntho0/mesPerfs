@@ -15,7 +15,7 @@ class Serie
 
     #[ORM\ManyToOne(inversedBy: 'series')]
     #[ORM\JoinColumn(nullable: false)]
-    private ?exerciceSeance $idExercice = null;
+    private ?ExerciceSeance $idExercice = null;
 
     #[ORM\Column]
     private ?int $ordre = null;
@@ -34,12 +34,12 @@ class Serie
         return $this->id;
     }
 
-    public function getIdExercice(): ?exerciceSeance
+    public function getIdExercice(): ?ExerciceSeance
     {
         return $this->idExercice;
     }
 
-    public function setIdExercice(?exerciceSeance $idExercice): static
+    public function setIdExercice(?ExerciceSeance $idExercice): static
     {
         $this->idExercice = $idExercice;
 

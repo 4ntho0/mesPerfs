@@ -33,36 +33,6 @@
 
     <body>
 
-        {% block page_header %}
-            {# MENU BURGER PAR DÉFAUT POUR LES AUTRES PAGES #}
-            <nav class="burger-menu">
-
-                <button class="burger-button"
-                        id="burgerButton"
-                        aria-label="Ouvrir le menu"
-                        aria-expanded="false"
-                        aria-controls="burgerLinks">
-
-                    <span></span>
-                    <span></span>
-                    <span></span>
-
-                </button>
-
-                <div class="burger-links" id="burgerLinks">
-
-                    <a href="{{ path('app_home') }}">Home</a>
-                    <a href="{{ path('app_profile') }}">Mon profil</a>
-                    <a href="{{ path('app_seance_new') }}">+ Ajouter une séance</a>
-                    <a href="{{ path('app_seances') }}">Séances</a>
-                    <a href="{{ path('app_rangs') }}">Rangs</a>
-                    <a href="{{ path('app_classement') }}">Classement</a>
-
-                </div>
-            </nav>
-        {% endblock %}
-
-        {# CONTENU DES PAGES #}
         {% block body %}{% endblock %}
 
     </body>
