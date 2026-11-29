@@ -13,7 +13,38 @@
 {% block body %}
     {% include 'partials/_home_header.html.twig' %}
 	<main class="home-page">
+{# SÉANCE EN COURS #}
+{% if seanceEnCours is not null %}
 
+    <section class="active-session">
+
+        <div class="active-session-header">
+            <span class="active-session-indicator"></span>
+            <h2>SÉANCE EN COURS</h2>
+        </div>
+
+        <div class="active-session-content">
+
+            <div class="active-session-info">
+                <span class="active-session-date">
+                    {{ seanceEnCours.date|date('d/m/Y') }}
+                </span>
+
+                <span class="active-session-time">
+                    Débutée à {{ seanceEnCours.heureDebut|date('H:i') }}
+                </span>
+            </div>
+
+            <a href="{{ path('app_seance_add', {'id': seanceEnCours.id}) }}"
+               class="resume-session-button">
+                REPRENDRE MA SÉANCE →
+            </a>
+
+        </div>
+
+    </section>
+
+{% endif %}
 		{# DERNIÈRES SÉANCES #}
 		{% if dernieresSeances is not empty %}
 

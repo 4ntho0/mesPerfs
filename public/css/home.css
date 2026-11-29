@@ -226,7 +226,88 @@ body {
     flex-direction: column;
     align-items: center;
 }
+/* =========================================
+   SÉANCE EN COURS
+========================================= */
 
+.active-session {
+    margin-bottom: 35px;
+    padding: 22px;
+    background: linear-gradient(135deg, #101c30, #111827);
+    border: 1px solid #168cff;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(22, 140, 255, 0.12);
+}
+
+.active-session-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.active-session-header h2 {
+    margin: 0;
+    color: #168cff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.active-session-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #168cff;
+    box-shadow: 0 0 10px #168cff;
+    animation: session-pulse 1.5s infinite;
+}
+
+.active-session-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.active-session-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.active-session-date {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.active-session-time {
+    color: #9ca3af;
+    font-size: 0.9rem;
+}
+
+.resume-session-button {
+    display: inline-block;
+    padding: 13px 22px;
+    color: #ffffff;
+    background: #087cff;
+    border: 1px solid #38a0ff;
+    border-radius: 7px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s ease;
+}
+
+.resume-session-button:hover {
+    color: #ffffff;
+    background: #0065d9;
+    box-shadow: 0 0 15px rgba(22, 140, 255, 0.5);
+    transform: translateY(-2px);
+}
 /* ========================================
    DERNIÈRES SÉANCES : CONTENEUR
 ======================================== */
@@ -523,7 +604,17 @@ body {
         font-size: 17px;
     }
 }
+@keyframes session-pulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 10px #168cff;
+    }
 
+    50% {
+        opacity: 0.4;
+        box-shadow: 0 0 3px #168cff;
+    }
+}
 /* ========================================
    RESPONSIVE MOBILE
 ======================================== */
@@ -638,7 +729,15 @@ body {
         min-height: calc(100vh - 200px);
         padding: 10px 10px 40px;
     }
+  .active-session-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
 
+    .resume-session-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
     /* Dernières séances */
 
     .latest-sessions {

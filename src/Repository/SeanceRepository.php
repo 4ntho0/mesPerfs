@@ -162,4 +162,20 @@ public function findSeancesACloturerAutomatiquement(): array
         return $debut <= $limite;
     });
 }
+
+/**
+ * Récupère la dernière séance encore en cours d'un utilisateur.
+ */
+public function findSeanceEnCoursByUser($user): ?Seance
+{
+    return $this->createQueryBuilder('s')
+        ->andWhere('s.idUser = :user')
+        ->andWhere('s.heureFin IS NULL')
+        ->setParameter('user', $user)
+        ->orderBy('s.date', 'DESC')
+        ->addOrderBy('s.id', 'DESC')
+        ->setMaxResults(1)
+        ->getQuery()
+        ->getOneOrNullResult();
+}
 }

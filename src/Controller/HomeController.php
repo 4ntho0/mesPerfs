@@ -55,6 +55,9 @@ class HomeController extends AbstractController
         // Récupération des 5 dernières séances terminées
         $seances = $seanceRepository->findDernieresTerminees($user);
 
+        // Récupération de la séance en cours
+$seanceEnCours = $seanceRepository->findSeanceEnCoursByUser($user);
+
         // Préparation des données pour l'affichage
         $dernieresSeances = [];
 
@@ -84,12 +87,13 @@ class HomeController extends AbstractController
         }
 
         return $this->render('home.html.twig', [
-            'user' => $user,
-            'positionClassement' => $positionClassement,
-            'rang' => $rang,
-            'rangSuivant' => $rangSuivant,
-            'dernieresSeances' => $dernieresSeances,
-        ]);
+    'user' => $user,
+    'positionClassement' => $positionClassement,
+    'rang' => $rang,
+    'rangSuivant' => $rangSuivant,
+    'dernieresSeances' => $dernieresSeances,
+    'seanceEnCours' => $seanceEnCours,
+]);
     }
 
     public function getRangSuivant(
@@ -104,4 +108,6 @@ class HomeController extends AbstractController
             ->getQuery()
             ->getOneOrNullResult();
     }
+
+    
 }

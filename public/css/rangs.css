@@ -1,0 +1,694 @@
+
+/* =========================================
+   PAGE DES RANGS - MESPERFS
+========================================= */
+
+.rang-container {
+    width: min(1200px, 92%);
+    margin: 40px auto 70px;
+    color: #e5edf8;
+}
+
+/* =========================================
+   EN-TÊTE
+========================================= */
+
+.rang-header {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 38px 20px;
+    background: linear-gradient(135deg, #101c30, #0b1220);
+    border: 1px solid #243b59;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.rang-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: #168cff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.rang-header h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-shadow: 0 0 18px rgba(22, 140, 255, 0.25);
+}
+
+.rang-header > p {
+    margin: 14px 0 0;
+    color: #94a8c3;
+    font-size: 0.95rem;
+}
+
+.rang-current-summary {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    min-width: 190px;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: rgba(22, 140, 255, 0.09);
+    border: 1px solid rgba(22, 140, 255, 0.4);
+    border-radius: 8px;
+    box-shadow: 0 0 18px rgba(22, 140, 255, 0.12);
+}
+
+.rang-current-summary span:first-child {
+    color: #70bdff;
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.rang-current-summary strong {
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 900;
+}
+
+.rang-current-summary span:last-child {
+    color: #91a9c5;
+    font-size: 0.8rem;
+}
+
+.rang-title-line {
+    width: 75px;
+    height: 3px;
+    margin: 23px auto 0;
+    background: #168cff;
+    border-radius: 5px;
+    box-shadow: 0 0 12px rgba(22, 140, 255, 0.7);
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.rang-section,
+.xp-section {
+    margin-bottom: 55px;
+}
+
+.rang-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.rang-section-index {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    color: #168cff;
+    background: #101f35;
+    border: 1px solid #1d5b94;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 900;
+}
+
+.rang-section-heading h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.rang-section-heading p {
+    margin: 5px 0 0;
+    color: #8294aa;
+    font-size: 0.85rem;
+}
+
+/* =========================================
+   CATÉGORIES DE RANGS
+========================================= */
+
+.rang-categories {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.rang-category {
+    padding: 22px;
+    background: rgba(13, 24, 40, 0.72);
+    border: 1px solid #233750;
+    border-radius: 12px;
+}
+
+.rang-category-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #293d59;
+}
+
+.rang-category-heading h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.rang-category-heading > span {
+    padding: 6px 10px;
+    color: #8da5c0;
+    background: #17263b;
+    border: 1px solid #304762;
+    border-radius: 5px;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   GRILLE DES CARTES
+========================================= */
+
+.rang-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.rang-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: 17px 14px 0;
+    overflow: hidden;
+    background: linear-gradient(155deg, #142137, #0c1422);
+    border: 1px solid #293d59;
+    border-radius: 10px;
+    transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.rang-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--rang-color, #168cff);
+    box-shadow: 0 0 12px var(--rang-color, #168cff);
+}
+
+.rang-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--rang-color, #168cff);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.rang-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.rang-card-number {
+    color: #8498b2;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.rang-card-indicator {
+    width: 7px;
+    height: 7px;
+    background: var(--rang-color, #168cff);
+    border-radius: 50%;
+    box-shadow: 0 0 9px var(--rang-color, #168cff);
+}
+
+.rang-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 125px;
+    height: 125px;
+    margin: 12px 0;
+    background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.045),
+        transparent 70%
+    );
+}
+
+.rang-icon img {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 9px rgba(0, 0, 0, 0.35));
+    transition: transform 0.25s ease;
+}
+
+.rang-card:hover .rang-icon img {
+    transform: scale(1.07);
+}
+
+.rang-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+}
+
+.rang-info h4 {
+    margin: 0;
+    color: var(--rang-color, #168cff);
+    font-size: 1.08rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.rang-xp {
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.rang-xp-label {
+    color: #778ba5;
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.rang-card-bottom {
+    width: calc(100% + 28px);
+    margin-top: 19px;
+    padding: 11px 5px;
+    background: rgba(0, 0, 0, 0.18);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    text-align: center;
+}
+
+.rang-card-bottom span {
+    color: #758ba6;
+    font-size: 0.61rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   RANG ACTUEL
+========================================= */
+
+.rang-card-current {
+    border: 2px solid #168cff;
+    background: linear-gradient(155deg, #17365a, #101e33);
+    box-shadow:
+        0 0 12px rgba(22, 140, 255, 0.35),
+        0 0 28px rgba(22, 140, 255, 0.15);
+    transform: translateY(-3px);
+}
+
+.rang-card-current::before {
+    height: 5px;
+    background: #168cff;
+    box-shadow: 0 0 18px #168cff;
+}
+
+.rang-card-current .rang-info h4 {
+    color: #65bdff;
+    text-shadow: 0 0 12px rgba(22, 140, 255, 0.55);
+}
+
+.rang-card-current .rang-card-bottom {
+    background: rgba(22, 140, 255, 0.12);
+    border-top-color: rgba(22, 140, 255, 0.3);
+}
+
+.rang-card-current .rang-card-bottom span {
+    color: #65bdff;
+}
+
+.rang-current-label {
+    align-self: center;
+    margin: 7px 0 12px;
+    padding: 5px 10px;
+    color: #fff;
+    background: #087ee5;
+    border: 1px solid #55b4ff;
+    border-radius: 4px;
+    font-size: 0.62rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    box-shadow: 0 0 12px rgba(22, 140, 255, 0.45);
+}
+
+.rang-card-current .rang-card-top {
+    margin-top: 0;
+}
+
+.rang-empty {
+    padding: 30px;
+    color: #91a2b9;
+    background: #101c30;
+    border: 1px solid #293d59;
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* =========================================
+   SYSTÈME D'XP
+========================================= */
+
+.xp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.xp-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    background: linear-gradient(100deg, #111e31, #0e1726);
+    border: 1px solid #253b58;
+    border-radius: 10px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.xp-card:hover {
+    border-color: #168cff;
+    transform: translateX(4px);
+}
+
+.xp-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    background: #172941;
+    border: 1px solid #2d4d70;
+    border-radius: 9px;
+    font-size: 1.5rem;
+}
+
+.xp-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.xp-card-info h3 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.xp-card-info p {
+    margin: 0;
+    color: #91a2b8;
+    font-size: 0.82rem;
+    line-height: 1.5;
+}
+
+.xp-card-reward {
+    flex-shrink: 0;
+    padding: 9px 13px;
+    color: #168cff;
+    background: rgba(22, 140, 255, 0.09);
+    border: 1px solid rgba(22, 140, 255, 0.35);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 900;
+    text-align: center;
+}
+
+/* =========================================
+   OBJECTIF
+========================================= */
+
+.rang-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+    background: linear-gradient(110deg, #10243d, #101827);
+    border: 1px solid #1c5a91;
+    border-left: 4px solid #168cff;
+    border-radius: 10px;
+}
+
+.rang-tip-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    color: #168cff;
+    background: rgba(22, 140, 255, 0.12);
+    border: 1px solid #1c5a91;
+    border-radius: 9px;
+    font-size: 1.6rem;
+}
+
+.rang-tip-label {
+    color: #168cff;
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.rang-tip-content h3 {
+    margin: 6px 0 9px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.rang-tip-content p {
+    margin: 0;
+    color: #9aacc2;
+    font-size: 0.88rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   RESPONSIVE - TABLETTE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .rang-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .rang-category {
+        padding: 18px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .rang-container {
+        width: 94%;
+        margin-top: 25px;
+    }
+
+    .rang-header {
+        padding: 28px 15px;
+        margin-bottom: 35px;
+    }
+
+    .rang-header h1 {
+        letter-spacing: 2px;
+    }
+
+    .rang-eyebrow {
+        font-size: 0.62rem;
+        letter-spacing: 2px;
+    }
+
+    .rang-section-heading {
+        gap: 11px;
+    }
+
+    .rang-section-heading h2 {
+        font-size: 1rem;
+    }
+
+    .rang-section-heading p {
+        font-size: 0.76rem;
+    }
+
+    .rang-category {
+        padding: 14px;
+    }
+
+    .rang-category-heading h3 {
+        font-size: 1rem;
+    }
+
+    .rang-list {
+        gap: 10px;
+    }
+
+    .rang-card {
+        padding: 13px 9px 0;
+    }
+
+    .rang-card-number {
+        font-size: 0.58rem;
+    }
+
+    .rang-icon {
+        width: 95px;
+        height: 95px;
+        margin: 9px 0;
+    }
+
+    .rang-icon img {
+        width: 82px;
+        height: 82px;
+    }
+
+    .rang-info h4 {
+        font-size: 0.9rem;
+    }
+
+    .rang-xp {
+        font-size: 1rem;
+    }
+
+    .rang-card-bottom {
+        width: calc(100% + 18px);
+    }
+
+    .rang-card-bottom span {
+        font-size: 0.52rem;
+    }
+
+    .rang-current-label {
+        padding: 4px 6px;
+        font-size: 0.52rem;
+        letter-spacing: 0.5px;
+    }
+
+    .xp-card {
+        gap: 12px;
+        padding: 14px 12px;
+    }
+
+    .xp-card-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.2rem;
+    }
+
+    .xp-card-info h3 {
+        font-size: 0.86rem;
+    }
+
+    .xp-card-info p {
+        font-size: 0.73rem;
+    }
+
+    .xp-card-reward {
+        padding: 7px 8px;
+        font-size: 0.65rem;
+    }
+
+    .rang-tip {
+        padding: 18px 14px;
+        gap: 13px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE - PETITS ÉCRANS
+========================================= */
+
+@media (max-width: 360px) {
+
+    .rang-list {
+        grid-template-columns: 1fr;
+    }
+
+    .rang-card {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .rang-icon {
+        width: 110px;
+        height: 110px;
+    }
+
+    .rang-icon img {
+        width: 95px;
+        height: 95px;
+    }
+
+    .xp-card {
+        flex-wrap: wrap;
+    }
+
+    .xp-card-reward {
+        margin-left: 54px;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITÉ
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .rang-card,
+    .rang-icon img,
+    .xp-card {
+        transition: none;
+    }
+
+    .rang-card:hover,
+    .xp-card:hover {
+        transform: none;
+    }
+
+}

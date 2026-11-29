@@ -12,7 +12,7 @@
 
 
 {% block body %}
- {% include 'partials/_home_header.html.twig' %}
+    {% include 'partials/_home_header.html.twig' %}
     <main class="seances-page">
 
         {# TITRE #}
@@ -196,12 +196,25 @@
                         {# ACTION #}
                         <div class="seance-card-footer">
 
-                            <a
-                                href="{{ path('app_seance_view', { id: seance.id }) }}"
-                                class="seance-card-button"
-                            >
-                                VOIR LA SÉANCE →
-                            </a>
+                            {% if seance.heureFin is null %}
+
+                                <a
+                                    href="{{ path('app_seance_add', { id: seance.id }) }}"
+                                    class="seance-card-button"
+                                >
+                                    REPRENDRE LA SÉANCE →
+                                </a>
+
+                            {% else %}
+
+                                <a
+                                    href="{{ path('app_seance_view', { id: seance.id }) }}"
+                                    class="seance-card-button"
+                                >
+                                    VOIR LA SÉANCE →
+                                </a>
+
+                            {% endif %}
 
                         </div>
 

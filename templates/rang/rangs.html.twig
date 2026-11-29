@@ -1,238 +1,241 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}
-    Les rangs - MesPerfs
+{% block title %}Les rangs - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/rangs.css') }}">
 {% endblock %}
 
 {% block body %}
 
-<div class="rang-container">
+    {% include 'partials/_home_header.html.twig' %}
 
-    {# ====================================================== #}
-    {# TITRE                                                   #}
-    {# ====================================================== #}
+    <main class="rang-container">
 
-    <div class="rang-header">
+       
 
-        <h1>LES RANGS</h1>
+        {# LES DIFFÉRENTES CATÉGORIES #}
+        <section class="rang-section">
 
-        <p>
-            Progresse, gagne de l'XP et grimpe jusqu'au sommet.
-        </p>
+            <div class="rang-section-heading">
+                <span class="rang-section-index">01</span>
 
-    </div>
+                <div>
+                    <h2>LES DIFFÉRENTS RANGS</h2>
+                    <p>
+                        Découvre les différents paliers de progression.
+                    </p>
+                </div>
+            </div>
 
+            <div class="rang-categories">
 
-    {# ====================================================== #}
-    {# LISTE DES RANGS                                         #}
-    {# ====================================================== #}
+                {% for categorie, rangsCategorie in rangsParCategorie %}
 
-    <section class="rang-section">
+                    <section class="rang-category">
 
-        <h2>LES DIFFÉRENTS RANGS</h2>
+                        <div class="rang-category-heading">
+                            <h3>{{ categorie }}</h3>
+                            <span>
+                                {{ rangsCategorie|length }}
+                                {% if rangsCategorie|length > 1 %}
+                                    PALIERS
+                                {% else %}
+                                    PALIER
+                                {% endif %}
+                            </span>
+                        </div>
 
-        <div class="rang-list">
+                        <div class="rang-list">
 
-            {% for rang in rangs %}
+                            {% for rang in rangsCategorie %}
 
-                <div
-                    class="rang-card"
-                    style="--rang-color: {{ rang.couleur }}"
-                >
+                                {% set estRangActuel =
+                                    rangActuel is not null
+                                    and rang.id == rangActuel.id
+                                %}
 
-                    <div class="rang-icon">
+                                <article
+                                    class="rang-card{% if estRangActuel %} rang-card-current{% endif %}"
+                                    style="--rang-color: {{ rang.couleur }}"
+                                >
 
-                        <img
-                            src="{{ asset('images/rangs/' ~ rang.icone) }}" style="width: 100px; height: 100px; object-fit: contain;"
-                            alt="{{ rang.nom }}"
-                        >
+                                    {% if estRangActuel %}
+                                        <span class="rang-current-label">
+                                            TON RANG ACTUEL
+                                        </span>
+                                    {% endif %}
 
-                    </div>
+                                    <div class="rang-card-top">
+                                        <span class="rang-card-number">
+                                            RANG #{{ '%02d'|format(rang.ordre) }}
+                                        </span>
 
-                    <div class="rang-info">
+                                        <span class="rang-card-indicator"></span>
+                                    </div>
 
-                        <h3>
-                            {{ rang.nom }}
-                        </h3>
+                                    <div class="rang-icon">
+                                        <img
+                                            src="{{ asset('images/rangs/' ~ rang.icone) }}"
+                                            alt="{{ rang.nom }}"
+                                            loading="lazy"
+                                        >
+                                    </div>
 
+                                    <div class="rang-info">
+                                        <h4>{{ rang.nom }}</h4>
+
+                                        <span class="rang-xp">
+                                            {{ rang.xpMin|number_format(0, ',', ' ') }}
+                                            XP
+                                        </span>
+
+                                        <span class="rang-xp-label">
+                                            XP MINIMUM
+                                        </span>
+                                    </div>
+
+                                    <div class="rang-card-bottom">
+                                        {% if estRangActuel %}
+                                            <span>POSITION ACTUELLE</span>
+                                        {% else %}
+                                            <span>PALIER DE PROGRESSION</span>
+                                        {% endif %}
+                                    </div>
+
+                                </article>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </section>
+
+                {% else %}
+
+                    <p class="rang-empty">
+                        Aucun rang disponible pour le moment.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        {# COMMENT GAGNER DE L'XP #}
+        <section class="xp-section">
+
+            <div class="rang-section-heading">
+                <span class="rang-section-index">02</span>
+
+                <div>
+                    <h2>COMMENT GAGNER DE L'XP ?</h2>
+                    <p>
+                        Chaque effort contribue à ta progression.
+                    </p>
+                </div>
+            </div>
+
+            <div class="xp-list">
+
+                <article class="xp-card">
+                    <div class="xp-card-icon">💪</div>
+
+                    <div class="xp-card-info">
+                        <h3>Faire une série</h3>
                         <p>
-                            {{ rang.xpMin|number_format(0, ',', ' ') }} XP minimum
+                            Chaque série réalisée rapporte l'XP définie
+                            pour l'exercice.
                         </p>
-
                     </div>
 
-                    <div class="rang-order">
-                        #{{ rang.ordre }}
+                    <div class="xp-card-reward">+ XP</div>
+                </article>
+
+                <article class="xp-card">
+                    <div class="xp-card-icon">🏆</div>
+
+                    <div class="xp-card-info">
+                        <h3>Battre son PR</h3>
+                        <p>
+                            Dépasse ton record personnel sur un exercice
+                            pour gagner un bonus d'expérience.
+                        </p>
                     </div>
 
-                </div>
+                    <div class="xp-card-reward">+ XP PR</div>
+                </article>
 
-            {% endfor %}
+                <article class="xp-card">
+                    <div class="xp-card-icon">👑</div>
 
-        </div>
+                    <div class="xp-card-info">
+                        <h3>Devenir Champion</h3>
+                        <p>
+                            Dépasse le meilleur PR de tous les utilisateurs
+                            sur un exercice et deviens le Champion.
+                        </p>
+                    </div>
 
-    </section>
+                    <div class="xp-card-reward">+ XP Champion</div>
+                </article>
 
+                <article class="xp-card">
+                    <div class="xp-card-icon">⭐</div>
 
-    {# ====================================================== #}
-    {# COMMENT GAGNER DE L'XP                                  #}
-    {# ====================================================== #}
+                    <div class="xp-card-info">
+                        <h3>Terminer une séance</h3>
+                        <p>
+                            Chaque séance terminée rapporte un bonus
+                            d'expérience.
+                        </p>
+                    </div>
 
-    <section class="xp-section">
+                    <div class="xp-card-reward">+10 XP</div>
+                </article>
 
-        <h2>COMMENT GAGNER DE L'XP ?</h2>
+                <article class="xp-card">
+                    <div class="xp-card-icon">👑</div>
 
-        <div class="xp-list">
+                    <div class="xp-card-info">
+                        <h3>Rester Champion</h3>
+                        <p>
+                            Chaque jour où tu conserves le titre de Champion,
+                            tu gagnes de l'XP pour chaque exercice dont tu
+                            détiens le record.
+                        </p>
+                    </div>
 
-            <div class="xp-card">
-
-                <div class="xp-card-icon">
-                    💪
-                </div>
-
-                <div>
-
-                    <h3>Faire une série</h3>
-
-                    <p>
-                        Chaque série réalisée rapporte
-                        l'XP définie pour l'exercice.
-                    </p>
-
-                </div>
-
-                <strong>
-                    + XP
-                </strong>
-
-            </div>
-
-
-            <div class="xp-card">
-
-                <div class="xp-card-icon">
-                    🏆
-                </div>
-
-                <div>
-
-                    <h3>Battre son PR</h3>
-
-                    <p>
-                        Lorsque tu dépasses ton record personnel
-                        sur un exercice, tu gagnes un bonus d'XP.
-                    </p>
-
-                </div>
-
-                <strong>
-                    + XP PR
-                </strong>
+                    <div class="xp-card-reward">+1 XP / JOUR</div>
+                </article>
 
             </div>
 
+        </section>
 
-            <div class="xp-card">
+        {# OBJECTIF #}
+        <section class="rang-tip">
 
-                <div class="xp-card-icon">
-                    👑
-                </div>
+            <div class="rang-tip-icon">✦</div>
 
-                <div>
+            <div class="rang-tip-content">
+                <span class="rang-tip-label">TON PROCHAIN DÉFI</span>
 
-                    <h3>Devenir Champion</h3>
+                <h3>GRIMPE DANS LES RANGS</h3>
 
-                    <p>
-                        Dépasse le meilleur PR de tous les utilisateurs
-                        sur un exercice et deviens le Champion.
-                    </p>
-
-                </div>
-
-                <strong>
-                    + XP Champion
-                </strong>
-
+                <p>
+                    Entraîne-toi régulièrement, améliore tes performances,
+                    bats tes records et prends la place de Champion.
+                    Chaque effort te rapproche du sommet.
+                </p>
             </div>
 
+        </section>
 
-            <div class="xp-card">
-
-                <div class="xp-card-icon">
-                    ⭐
-                </div>
-
-                <div>
-
-                    <h3>Terminer une séance</h3>
-
-                    <p>
-                        Une séance terminée rapporte également
-                        un bonus d'XP.
-                    </p>
-
-                </div>
-
-                <strong>
-                    +10 XP
-                </strong>
-
-            </div>
-
-
-            <div class="xp-card">
-
-                <div class="xp-card-icon">
-                    👑
-                </div>
-
-                <div>
-
-                    <h3>Rester Champion</h3>
-
-                    <p>
-                        Chaque jour où tu conserves le titre de Champion,
-                        tu gagnes de l'XP pour chaque exercice dont tu détiens le record.
-                    </p>
-
-                </div>
-
-                <strong>
-                    +1 XP / jour
-                </strong>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    {# ====================================================== #}
-    {# CONSEIL                                                  #}
-    {# ====================================================== #}
-
-    <section class="rang-tip">
-
-        <div class="rang-tip-icon">
-            💡
-        </div>
-
-        <div>
-
-            <h3>OBJECTIF</h3>
-
-            <p>
-                Plus tu t'entraînes, plus tu gagnes d'XP.
-                Améliore tes performances, bats tes records
-                et prends la place de Champion pour grimper
-                dans les rangs.
-            </p>
-
-        </div>
-
-    </section>
-
-</div>
+    </main>
 
 {% endblock %}
