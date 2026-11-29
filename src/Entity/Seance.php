@@ -7,7 +7,6 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-use Doctrine\ORM\EntityManagerInterface;
 
 #[ORM\Entity(repositoryClass: SeanceRepository::class)]
 class Seance
@@ -109,6 +108,9 @@ class Seance
         return $this;
     }
 
+    #[ORM\Column(options: ['default' => false])]
+    private bool $clotureeAutomatiquement = false;
+
     /**
      * @return Collection<int, MuscleSeance>
      */
@@ -138,6 +140,16 @@ class Seance
 
         return $this;
     }
+    public function isClotureeAutomatiquement(): bool
+    {
+        return $this->clotureeAutomatiquement;
+    }
 
+    public function setClotureeAutomatiquement(bool $clotureeAutomatiquement): static
+    {
+        $this->clotureeAutomatiquement = $clotureeAutomatiquement;
+
+        return $this;
+    }
 
 }

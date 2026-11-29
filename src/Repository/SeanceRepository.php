@@ -134,4 +134,32 @@ class SeanceRepository extends ServiceEntityRepository
             'dureeMinutes' => $totalDureeMinutes,
         ];
     }
+/**
+ * Récupère les séances commencées depuis plus de 24 heures
+ * et qui ne sont pas encore terminées.
+ */
+public function findSeancesACloturerAutomatiquement(): array
+{
+    $limite = new \DateTimeImmutable('-24 hours');
+
+    $seancesEnCours = $this->createQueryBuilder('s')
+        ->andWhere('s.heureFin IS NULL')
+        ->getQuery()
+        ->getResult();
+
+    return array_filter($seancesEnCours, function (Seance $seance) use ($limite) {
+        $date = $seance->getDate();
+        $heureDebut = $seance->getHeureDebut();
+
+        if ($date === null || $heureDebut === null) {
+            return false;
+        }
+
+        $debut = new \DateTimeImmutable(
+            $date->format('Y-m-d') . ' ' . $heureDebut->format('H:i:s')
+        );
+
+        return $debut <= $limite;
+    });
+}
 }
