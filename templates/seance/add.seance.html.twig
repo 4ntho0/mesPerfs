@@ -55,8 +55,8 @@
                     class="add-muscle-form"
                     method="POST"
                     action="{{ path('app_seance_add_muscle', {
-        id: seance.id
-    }) }}"
+                        id: seance.id
+                    }) }}"
                 >
                     <input
                         type="hidden"
@@ -99,9 +99,9 @@
                             <form
                                 method="POST"
                                 action="{{ path('app_seance_delete_muscle', {
-            id: seance.id,
-            muscleId: muscleSeance.id
-        }) }}"
+                                    id: seance.id,
+                                    muscleId: muscleSeance.id
+                                }) }}"
                                 onsubmit="return confirm('Supprimer ce groupe musculaire et tous ses exercices et séries ?');"
                             >
                                 <input
@@ -161,9 +161,9 @@
                                         <form
                                             method="POST"
                                             action="{{ path('app_seance_delete_exercice', {
-            id: seance.id,
-            exerciceId: exerciceSeance.id
-        }) }}"
+                                                id: seance.id,
+                                                exerciceId: exerciceSeance.id
+                                            }) }}"
                                             onsubmit="return confirm('Supprimer cet exercice et toutes ses séries ?');"
                                         >
                                             <input
@@ -214,10 +214,10 @@
                                                     <form
                                                         method="POST"
                                                         action="{{ path('app_seance_delete_serie', {
-            id: seance.id,
-            exerciceId: exerciceSeance.id,
-            serieId: serie.id
-        }) }}"
+                                                            id: seance.id,
+                                                            exerciceId: exerciceSeance.id,
+                                                            serieId: serie.id
+                                                        }) }}"
                                                         onsubmit="return confirm('Supprimer cette série ?');"
                                                     >
                                                         <input
@@ -305,13 +305,16 @@
             </div>
 
 
-            {# TERMINER LA SÉANCE #}
+            {# CADRE : TERMINER LA SÉANCE #}
             <section class="finish-seance-panel">
 
-                <div>
+                <div class="finish-seance-info">
                     <span class="section-eyebrow">OBJECTIF ATTEINT ?</span>
                     <h2>TERMINER L'ENTRAÎNEMENT</h2>
-                    <p>Vérifie tes exercices et tes séries avant de clôturer ta séance.</p>
+                    <p>
+                        Vérifie tes exercices et tes séries avant de clôturer ta séance.
+                        Les XP seront ajoutés à ton profil.
+                    </p>
                 </div>
 
                 <form
@@ -323,6 +326,40 @@
                 >
                     <button type="submit" class="btn-finish">
                         ✓ TERMINER LA SÉANCE
+                    </button>
+                </form>
+
+            </section>
+
+
+            {# CADRE : ANNULER LA SÉANCE #}
+            <section class="cancel-seance-panel">
+
+                <div class="cancel-seance-info">
+                    <span class="cancel-eyebrow">ABANDONNER L'ENTRAÎNEMENT</span>
+                    <h2>ANNULER LA SÉANCE</h2>
+                    <p>
+                        Cette action supprimera définitivement cette séance,
+                        ainsi que tous les exercices et séries enregistrés.
+                    </p>
+                </div>
+
+                <form
+                    class="cancel-seance-form"
+                    method="POST"
+                    action="{{ path('app_seance_cancel', {
+                        id: seance.id
+                    }) }}"
+                    onsubmit="return confirm('Attention ! Cette action est définitive. Veux-tu vraiment supprimer cette séance et tout son contenu ?');"
+                >
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('cancel_seance_' ~ seance.id) }}"
+                    >
+
+                    <button type="submit" class="btn-cancel">
+                        × ANNULER LA SÉANCE
                     </button>
                 </form>
 

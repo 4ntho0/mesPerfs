@@ -86,6 +86,7 @@
 .add-muscle-panel,
 .muscle-card,
 .finish-seance-panel,
+.cancel-seance-panel,
 .seance-finished-panel {
     padding: 25px;
     margin-bottom: 25px;
@@ -98,8 +99,7 @@
     margin-bottom: 20px;
 }
 
-.section-heading h2,
-.finish-seance-panel h2 {
+.section-heading h2 {
     margin: 7px 0 0;
     color: #ffffff;
     font-size: 1.25rem;
@@ -186,6 +186,10 @@
 }
 
 .muscle-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     padding-bottom: 18px;
     margin-bottom: 20px;
     border-bottom: 1px solid rgba(22, 139, 255, 0.3);
@@ -222,6 +226,10 @@
 }
 
 .exercice-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
     margin-bottom: 18px;
 }
 
@@ -260,6 +268,7 @@
 }
 
 .serie-row {
+    grid-template-columns: 0.5fr 1.5fr 1fr auto;
     color: #dce5f2;
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     font-size: 0.9rem;
@@ -267,6 +276,10 @@
 
 .serie-row:last-child {
     border-bottom: none;
+}
+
+.serie-row form {
+    margin: 0;
 }
 
 .serie-number {
@@ -340,23 +353,35 @@
 
 
 /* =========================================
-   FIN DE SÉANCE
+   TERMINER LA SÉANCE
 ========================================= */
 
 .finish-seance-panel {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    border-color: rgba(255, 75, 75, 0.5);
+    gap: 30px;
+    padding: 28px;
+    background: rgba(10, 17, 30, 0.94);
+    border: 1px solid rgba(22, 139, 255, 0.55);
+    border-radius: 10px;
+    box-shadow: 0 0 18px rgba(0, 123, 255, 0.08);
+}
+
+.finish-seance-info {
+    flex: 1;
 }
 
 .finish-seance-panel .section-eyebrow {
-    color: #ff6262;
+    color: #168bff;
 }
 
 .finish-seance-panel h2 {
-    font-size: 1.15rem;
+    margin: 7px 0;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
 .finish-seance-panel p {
@@ -368,8 +393,8 @@
 .btn-finish {
     padding: 15px 22px;
     color: #ffffff;
-    background: linear-gradient(135deg, #d93636, #941e28);
-    border: 1px solid #ff5555;
+    background: linear-gradient(135deg, #087cff, #0052b8);
+    border: 1px solid #168bff;
     border-radius: 6px;
     font-weight: 900;
     letter-spacing: 0.5px;
@@ -379,22 +404,87 @@
 }
 
 .btn-finish:hover {
-    background: #ed3939;
-    box-shadow: 0 0 15px rgba(255, 60, 60, 0.35);
+    background: #168bff;
+    box-shadow: 0 0 15px rgba(22, 139, 255, 0.4);
     transform: translateY(-2px);
 }
+
+
+/* =========================================
+   ANNULER LA SÉANCE
+========================================= */
+
+.cancel-seance-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding: 24px 28px;
+    background: rgba(25, 12, 19, 0.88);
+    border: 1px solid rgba(255, 80, 80, 0.35);
+    border-left: 4px solid #d93636;
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(255, 60, 60, 0.04);
+}
+
+.cancel-seance-info {
+    flex: 1;
+}
+
+.cancel-eyebrow {
+    display: block;
+    color: #ff6262;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.cancel-seance-panel h2 {
+    margin: 7px 0;
+    color: #e9edf4;
+    font-size: 1.05rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.cancel-seance-panel p {
+    max-width: 650px;
+    margin: 8px 0 0;
+    color: #9c8790;
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.cancel-seance-form {
+    margin: 0;
+}
+
+.btn-cancel {
+    padding: 12px 18px;
+    color: #ff7777;
+    background: rgba(180, 35, 45, 0.10);
+    border: 1px solid rgba(255, 80, 80, 0.4);
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn-cancel:hover {
+    color: #ffffff;
+    background: #b92d38;
+    border-color: #ff6262;
+    box-shadow: 0 0 13px rgba(255, 60, 60, 0.25);
+    transform: translateY(-2px);
+}
+
 
 /* =========================================
    BOUTONS DE SUPPRESSION
 ========================================= */
-
-.muscle-card-header,
-.exercice-card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
 
 .btn-delete {
     display: flex;
@@ -426,33 +516,20 @@
     font-size: 1.2rem;
 }
 
-.serie-row {
-    grid-template-columns: 0.5fr 1.5fr 1fr auto;
-    gap: 10px;
-}
-
-.serie-row form {
-    margin: 0;
-}
-
 
 /* =========================================
    SÉANCE TERMINÉE
 ========================================= */
 
-.seance-finished-panel {
-    padding: 50px 25px;
-    text-align: center;
-    border-color: rgba(84, 230, 161, 0.5);
-}
-
 .seance-finished-panel h1 {
-    color: #54e6a1;
+    margin: 0 0 10px;
+    color: #168bff;
+    font-size: 1.6rem;
     font-weight: 900;
-    letter-spacing: 2px;
 }
 
 .seance-finished-panel p {
+    margin: 0;
     color: #aab8ca;
 }
 
@@ -469,7 +546,8 @@
     }
 
     .seance-header-panel,
-    .finish-seance-panel {
+    .finish-seance-panel,
+    .cancel-seance-panel {
         align-items: flex-start;
         flex-direction: column;
     }
@@ -493,13 +571,15 @@
     }
 
     .btn-add,
-    .btn-finish {
+    .btn-finish,
+    .btn-cancel {
         width: 100%;
     }
 
     .muscle-card,
     .add-muscle-panel,
-    .finish-seance-panel {
+    .finish-seance-panel,
+    .cancel-seance-panel {
         padding: 18px;
     }
 
@@ -512,5 +592,13 @@
         grid-template-columns: 0.6fr 1.3fr 1fr;
         padding: 10px 8px;
         font-size: 0.8rem;
+    }
+
+    .serie-row form {
+        grid-column: 4;
+    }
+
+    .cancel-seance-form {
+        width: 100%;
     }
 }

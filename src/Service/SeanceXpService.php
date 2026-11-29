@@ -139,7 +139,32 @@ class SeanceXpService
 
         return $xpTotal;
     }
+    /**
+     * Vérifie qu'une séance contient au moins un groupe musculaire,
+     * un exercice et une série.
+     */
+    public function estSeanceComplete(Seance $seance): bool
+    {
+        $nombreMuscles = 0;
+        $nombreExercices = 0;
+        $nombreSeries = 0;
 
+        foreach ($seance->getMuscleSeances() as $muscleSeance) {
+
+            $nombreMuscles++;
+
+            foreach ($muscleSeance->getExerciceSeances() as $exerciceSeance) {
+
+                $nombreExercices++;
+
+                $nombreSeries += $exerciceSeance->getSeries()->count();
+            }
+        }
+
+        return $nombreMuscles > 0
+            && $nombreExercices > 0
+            && $nombreSeries > 0;
+    }
     /**
      * Clôture une séance et attribue les XP au joueur.
      */
@@ -151,6 +176,12 @@ class SeanceXpService
         if ($seance->getHeureFin() !== null) {
             throw new \LogicException(
                 'Cette séance est déjà terminée.'
+            );
+        }
+
+        if (!$this->estSeanceComplete($seance)) {
+            throw new \LogicException(
+                'Impossible de terminer une séance vide ou incomplète.'
             );
         }
 

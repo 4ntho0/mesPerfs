@@ -4,6 +4,10 @@ namespace App\Controller;
 
 use App\Entity\Seance;
 use App\Entity\User;
+use App\Entity\MuscleSeance;
+use App\Entity\ExerciceSeance;
+use App\Entity\Serie;
+use App\Service\RecordService;
 use App\Repository\MuscleReferenceRepository;
 use App\Repository\SeanceRepository;
 use App\Service\PlayerHeaderService;
@@ -80,35 +84,124 @@ class SeanceController extends AbstractController
         );
     }
 
-    
-/**
- * Clôturer une séance et attribuer les XP
- */
-#[Route('/seance/{id}/finish', name: 'app_seance_finish', methods: ['POST'])]
-public function finish(
-    Seance $seance,
-    SeanceXpService $xpService
-): Response {
 
-    $user = $this->getUser();
+    /**
+     * Clôturer une séance et attribuer les XP
+     */
+    #[Route('/seance/{id}/finish', name: 'app_seance_finish', methods: ['POST'])]
+    public function finish(
+        Seance $seance,
+        SeanceXpService $xpService
+    ): Response {
 
-    if (!$user instanceof User || $seance->getIdUser() !== $user) {
-        throw $this->createAccessDeniedException();
-    }
+        $user = $this->getUser();
 
-    // Évite de terminer deux fois la même séance
-    if ($seance->getHeureFin() !== null) {
+        if (!$user instanceof User || $seance->getIdUser() !== $user) {
+            throw $this->createAccessDeniedException();
+        }
+
+        // Évite de terminer deux fois la même séance
+        if ($seance->getHeureFin() !== null) {
+            $this->addFlash('error', 'Cette séance est déjà terminée.');
+
+            return $this->redirectToRoute('app_home');
+        }
+
+        // Vérification du contenu de la séance
+        if (!$xpService->estSeanceComplete($seance)) {
+            $this->addFlash(
+                'error',
+                'Impossible de terminer cette séance : ajoute au moins un groupe musculaire, un exercice et une série.'
+            );
+
+            return $this->redirectToRoute('app_seance_add', [
+                'id' => $seance->getId()
+            ]);
+        }
+
+        // Attribution des XP et clôture
+        $xpService->cloturerSeance($seance, $user);
+
+        $this->addFlash('success', 'Séance terminée ! XP gagnés.');
+
         return $this->redirectToRoute('app_home');
     }
+    /**
+     * Annuler une séance en cours
+     */
+    #[Route('/seance/{id}/cancel', name: 'app_seance_cancel', methods: ['POST'])]
+    public function cancel(
+        Seance $seance,
+        Request $request,
+        EntityManagerInterface $entityManager,
+        RecordService $recordService
+    ): Response {
 
-    // Le service calcule et attribue les XP
-    $xpService->cloturerSeance($seance, $user);
+        $user = $this->getUser();
 
-    $this->addFlash('success', 'Séance terminée ! XP gagnés.');
+        // Vérification de l'utilisateur
+        if (!$user instanceof User || $seance->getIdUser() !== $user) {
+            throw $this->createAccessDeniedException();
+        }
 
-    return $this->redirectToRoute('app_home');
-}
+        // Vérification du token CSRF
+        if (
+            !$this->isCsrfTokenValid(
+                'cancel_seance_' . $seance->getId(),
+                $request->request->get('_token')
+            )
+        ) {
+            throw $this->createAccessDeniedException('Token CSRF invalide.');
+        }
 
+        // Empêcher l'annulation d'une séance déjà terminée
+        if ($seance->getHeureFin() !== null) {
+            $this->addFlash('error', 'Impossible d’annuler une séance déjà terminée.');
+
+            return $this->redirectToRoute('app_home');
+        }
+
+        // Récupérer les références des exercices concernés
+        $references = [];
+
+        foreach ($seance->getMuscleSeances() as $muscleSeance) {
+
+            foreach ($muscleSeance->getExerciceSeances() as $exerciceSeance) {
+
+                $reference = $exerciceSeance->getIdExerciceReference();
+
+                if ($reference !== null) {
+                    $references[spl_object_id($reference)] = $reference;
+                }
+
+                // Supprimer toutes les séries
+                foreach ($exerciceSeance->getSeries() as $serie) {
+                    $entityManager->remove($serie);
+                }
+
+                // Supprimer l'exercice
+                $entityManager->remove($exerciceSeance);
+            }
+
+            // Supprimer le groupe musculaire
+            $entityManager->remove($muscleSeance);
+        }
+
+        // Supprimer la séance
+        $entityManager->remove($seance);
+
+        // Appliquer les suppressions en base de données
+        $entityManager->flush();
+
+        // Recalculer les records personnels et les champions
+        foreach ($references as $reference) {
+            $recordService->recalculerRecords($reference, $user);
+        }
+
+        $this->addFlash('success', 'Séance annulée et supprimée.');
+
+        return $this->redirectToRoute('app_home');
+    }
 
     /**
      * Liste des séances du joueur
