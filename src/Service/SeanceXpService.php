@@ -140,6 +140,53 @@ class SeanceXpService
         return $xpTotal;
     }
     /**
+ * Clôture automatiquement une séance après 24 heures.
+ * Les XP des exercices sont conservés, sans bonus de fin de séance.
+ */
+public function cloturerAutomatiquement(Seance $seance): int
+{
+    if ($seance->getHeureFin() !== null) {
+        throw new \LogicException(
+            'Cette séance est déjà terminée.'
+        );
+    }
+
+    $user = $seance->getIdUser();
+
+    if (!$user) {
+        throw new \LogicException(
+            'Cette séance ne possède aucun utilisateur.'
+        );
+    }
+
+    $xpTotal = 0;
+
+    foreach ($seance->getMuscleSeances() as $muscleSeance) {
+
+        foreach ($muscleSeance->getExerciceSeances() as $exerciceSeance) {
+
+            $xpTotal += $this->recalculerXpExercice(
+                $exerciceSeance
+            );
+        }
+    }
+
+    // Heure de fin : une heure après le début
+    $heureFin = clone $seance->getHeureDebut();
+    $heureFin->modify('+1 hour');
+
+    $seance->setHeureFin($heureFin);
+    $seance->setXpGagnee($xpTotal);
+    $seance->setClotureeAutomatiquement(true);
+
+    // Attribution des XP au joueur
+    $user->setXp($user->getXp() + $xpTotal);
+
+    $this->entityManager->flush();
+
+    return $xpTotal;
+}
+    /**
      * Vérifie qu'une séance contient au moins un groupe musculaire,
      * un exercice et une série.
      */

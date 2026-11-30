@@ -3,7 +3,7 @@
 namespace App\Command;
 
 use App\Repository\SeanceRepository;
-use Doctrine\ORM\EntityManagerInterface;
+use App\Service\SeanceXpService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -17,7 +17,7 @@ class SeancesCloturerExpireesCommand extends Command
 {
     public function __construct(
         private SeanceRepository $seanceRepository,
-        private EntityManagerInterface $entityManager
+        private SeanceXpService $seanceXpService
     ) {
         parent::__construct();
     }
@@ -31,30 +31,25 @@ class SeancesCloturerExpireesCommand extends Command
             ->findSeancesACloturerAutomatiquement();
 
         $nombreCloturees = 0;
+        $totalXp = 0;
 
         foreach ($seances as $seance) {
 
-            $heureDebut = $seance->getHeureDebut();
+            $xp = $this->seanceXpService
+                ->cloturerAutomatiquement($seance);
 
-            if ($heureDebut === null) {
-                continue;
-            }
-
-            // La séance est considérée comme ayant duré une heure.
-            $heureFin = clone $heureDebut;
-            $heureFin->modify('+1 hour');
-
-            $seance->setHeureFin($heureFin);
-            $seance->setClotureeAutomatiquement(true);
-
+            $totalXp += $xp;
             $nombreCloturees++;
         }
-
-        $this->entityManager->flush();
 
         $output->writeln(sprintf(
             '<info>%d séance(s) clôturée(s) automatiquement.</info>',
             $nombreCloturees
+        ));
+
+        $output->writeln(sprintf(
+            '<info>%d XP attribués au total.</info>',
+            $totalXp
         ));
 
         return Command::SUCCESS;

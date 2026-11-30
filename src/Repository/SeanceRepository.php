@@ -134,48 +134,108 @@ class SeanceRepository extends ServiceEntityRepository
             'dureeMinutes' => $totalDureeMinutes,
         ];
     }
-/**
- * Récupère les séances commencées depuis plus de 24 heures
- * et qui ne sont pas encore terminées.
- */
-public function findSeancesACloturerAutomatiquement(): array
-{
-    $limite = new \DateTimeImmutable('-24 hours');
+    /**
+     * Récupère les séances commencées depuis plus de 24 heures
+     * et qui ne sont pas encore terminées.
+     */
+    public function findSeancesACloturerAutomatiquement(): array
+    {
+        $limite = new \DateTimeImmutable('-24 hours');
 
-    $seancesEnCours = $this->createQueryBuilder('s')
-        ->andWhere('s.heureFin IS NULL')
-        ->getQuery()
-        ->getResult();
+        $seancesEnCours = $this->createQueryBuilder('s')
+            ->andWhere('s.heureFin IS NULL')
+            ->getQuery()
+            ->getResult();
 
-    return array_filter($seancesEnCours, function (Seance $seance) use ($limite) {
-        $date = $seance->getDate();
-        $heureDebut = $seance->getHeureDebut();
+        return array_filter($seancesEnCours, function (Seance $seance) use ($limite) {
+            $date = $seance->getDate();
+            $heureDebut = $seance->getHeureDebut();
 
-        if ($date === null || $heureDebut === null) {
-            return false;
+            if ($date === null || $heureDebut === null) {
+                return false;
+            }
+
+            $debut = new \DateTimeImmutable(
+                $date->format('Y-m-d') . ' ' . $heureDebut->format('H:i:s')
+            );
+
+            return $debut <= $limite;
+        });
+    }
+
+    /**
+     * Récupère la dernière séance encore en cours d'un utilisateur.
+     */
+    public function findSeanceEnCoursByUser($user): ?Seance
+    {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NULL')
+            ->setParameter('user', $user)
+            ->orderBy('s.date', 'DESC')
+            ->addOrderBy('s.id', 'DESC')
+            ->setMaxResults(1)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+    /**
+     * Récupère les statistiques de la semaine en cours.
+     * La semaine commence le lundi et se termine le dimanche.
+     */
+    public function getStatsSemaineByUser($user): array
+    {
+        $debutSemaine = new \DateTime('monday this week');
+        $debutSemaine->setTime(0, 0, 0);
+
+        $finSemaine = clone $debutSemaine;
+        $finSemaine->modify('+1 week');
+
+        $seances = $this->createQueryBuilder('s')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->andWhere('s.date >= :debut')
+            ->andWhere('s.date < :fin')
+            ->setParameter('user', $user)
+            ->setParameter('debut', $debutSemaine)
+            ->setParameter('fin', $finSemaine)
+            ->orderBy('s.date', 'ASC')
+            ->getQuery()
+            ->getResult();
+
+        $nombreSeances = count($seances);
+        $totalXp = 0;
+        $totalDureeMinutes = 0;
+
+        foreach ($seances as $seance) {
+
+            $totalXp += (int) $seance->getXpGagnee();
+
+            $debut = $seance->getHeureDebut();
+            $fin = $seance->getHeureFin();
+
+            if ($debut === null || $fin === null) {
+                continue;
+            }
+
+            $debutMinutes = ((int) $debut->format('H') * 60)
+                + (int) $debut->format('i');
+
+            $finMinutes = ((int) $fin->format('H') * 60)
+                + (int) $fin->format('i');
+
+            $duree = $finMinutes - $debutMinutes;
+
+            if ($duree < 0) {
+                $duree += 1440;
+            }
+
+            $totalDureeMinutes += $duree;
         }
 
-        $debut = new \DateTimeImmutable(
-            $date->format('Y-m-d') . ' ' . $heureDebut->format('H:i:s')
-        );
-
-        return $debut <= $limite;
-    });
-}
-
-/**
- * Récupère la dernière séance encore en cours d'un utilisateur.
- */
-public function findSeanceEnCoursByUser($user): ?Seance
-{
-    return $this->createQueryBuilder('s')
-        ->andWhere('s.idUser = :user')
-        ->andWhere('s.heureFin IS NULL')
-        ->setParameter('user', $user)
-        ->orderBy('s.date', 'DESC')
-        ->addOrderBy('s.id', 'DESC')
-        ->setMaxResults(1)
-        ->getQuery()
-        ->getOneOrNullResult();
-}
+        return [
+            'seances' => $nombreSeances,
+            'xp' => $totalXp,
+            'dureeMinutes' => $totalDureeMinutes,
+        ];
+    }
 }

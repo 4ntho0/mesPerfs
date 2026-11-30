@@ -1,777 +1,681 @@
-/* ========================================
-   PAGE D'ACCUEIL - MESPERFS
-======================================== */
-
-html,
-body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-}
+/* =========================================================
+   BACKGROUND PC / MOBILE
+   ========================================================= */
 
 body {
-    background-image: url('../images/background/backgroundDesktop.png');
+    background-image: url("../images/background/backgroundDesktop.png");
     background-position: center top;
-    background-size: cover;
     background-repeat: no-repeat;
+    background-size: cover;
     background-attachment: fixed;
 }
 
-/* ========================================
-   EN-TÊTE PRINCIPAL
-======================================== */
-
-.home-header {
-    width: 100%;
-    max-width: 1500px;
-    min-height: 210px;
-    margin: 0 auto;
-    padding: 25px 35px;
-
-    box-sizing: border-box;
-
-    display: grid;
-    grid-template-columns: 55px minmax(250px, 1fr) minmax(420px, 650px);
-    align-items: center;
-    gap: 25px;
-
-    position: relative;
-    z-index: 10;
-}
-
-/* ========================================
-   MENU BURGER DANS L'EN-TÊTE
-======================================== */
-
-.home-header .burger-menu {
-    position: relative;
-    top: auto;
-    right: auto;
-    z-index: 1000;
-    justify-self: start;
-}
-
-.home-header .burger-links {
-    top: 55px;
-    left: 0;
-    right: auto;
-}
-
-/* ========================================
-   LOGO
-======================================== */
-
-.home-logo {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    min-width: 0;
-}
-
-.home-logo img {
-    width: 100%;
-    max-width: 480px;
-    height: auto;
-    object-fit: contain;
-}
-
-/* ========================================
-   PANNEAU PROFIL ET RANG
-======================================== */
-
-.player-panel {
-    width: 100%;
-    min-width: 0;
-    min-height: 185px;
-    box-sizing: border-box;
-    padding: 18px 15px;
-
-    display: grid;
-    grid-template-columns: 0.8fr 1.2fr 1.4fr;
-    align-items: center;
-
-    border: 30px solid transparent;
-    border-image-source: url('../images/outils/Panel.png');
-    border-image-slice: 180 fill;
-    border-image-width: 30px;
-    border-image-repeat: stretch;
-
-    color: white;
-}
-
-.player-panel-zone {
-    min-width: 0;
-    height: 100%;
-    box-sizing: border-box;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Séparateurs */
-
-.avatar-zone,
-.user-info-zone {
-    border-right: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-/* ========================================
-   ZONE GAUCHE : AVATAR
-======================================== */
-
-.avatar-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-
-    color: white;
-    text-decoration: none;
-
-    transition: transform 0.2s ease;
-}
-
-.avatar-link:hover {
-    transform: scale(1.05);
-    color: #f59e0b;
-}
-
-.profile-avatar {
-    width: 60px;
-    height: 60px;
-    object-fit: contain;
-}
-
-.avatar-link span {
-    font-size: 15px;
-    font-weight: bold;
-}
-
-/* ========================================
-   ZONE CENTRALE : UTILISATEUR
-======================================== */
-
-.user-info-zone {
-    flex-direction: column;
-    gap: 12px;
-    padding: 10px;
-    text-align: center;
-}
-
-.player-username {
-    margin: 0;
-    color: #f59e0b;
-    font-size: 21px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-.player-current-rank {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.player-current-rank span {
-    color: #d1d5db;
-    font-size: 13px;
-}
-
-.player-current-rank strong {
-    font-size: 17px;
-}
-
-/* ========================================
-   ZONE DROITE : RANG XP
-======================================== */
-
-.rank-panel {
-    flex-direction: column;
-    gap: 5px;
-    padding: 5px;
-    text-align: center;
-}
-
-.rank-panel h2 {
-    margin: 0;
-    font-size: 20px;
-}
-
-.rank-icon {
-    width: 65px;
-    height: 65px;
-    object-fit: contain;
-}
-
-.rank-xp p {
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    margin: 0;
-}
-
-/* ========================================
-   CONTENU PRINCIPAL
-======================================== */
-
-.home-page {
-    min-height: calc(100vh - 210px);
-    width: 100%;
-    box-sizing: border-box;
-    padding: 15px 20px 60px;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-/* =========================================
-   SÉANCE EN COURS
-========================================= */
-
-.active-session {
-    margin-bottom: 35px;
-    padding: 22px;
-    background: linear-gradient(135deg, #101c30, #111827);
-    border: 1px solid #168cff;
-    border-radius: 12px;
-    box-shadow: 0 0 15px rgba(22, 140, 255, 0.12);
-}
-
-.active-session-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.active-session-header h2 {
-    margin: 0;
-    color: #168cff;
-    font-size: 1.1rem;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.active-session-indicator {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #168cff;
-    box-shadow: 0 0 10px #168cff;
-    animation: session-pulse 1.5s infinite;
-}
-
-.active-session-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.active-session-info {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
-
-.active-session-date {
-    color: #ffffff;
-    font-size: 1.2rem;
-    font-weight: 700;
-}
-
-.active-session-time {
-    color: #9ca3af;
-    font-size: 0.9rem;
-}
-
-.resume-session-button {
-    display: inline-block;
-    padding: 13px 22px;
-    color: #ffffff;
-    background: #087cff;
-    border: 1px solid #38a0ff;
-    border-radius: 7px;
-    font-weight: 800;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    text-decoration: none;
-    text-align: center;
-    transition: 0.2s ease;
-}
-
-.resume-session-button:hover {
-    color: #ffffff;
-    background: #0065d9;
-    box-shadow: 0 0 15px rgba(22, 140, 255, 0.5);
-    transform: translateY(-2px);
-}
-/* ========================================
-   DERNIÈRES SÉANCES : CONTENEUR
-======================================== */
-
-.latest-sessions {
-    width: 90%;
-    max-width: 1100px;
-    margin: 10px auto 20px;
-    color: white;
-}
-
-/* ========================================
-   TITRE DERNIÈRES SÉANCES
-======================================== */
-
-.latest-sessions-title {
-    width: fit-content;
-    min-width: 260px;
-    padding: 18px 35px;
-    margin: 0 auto 15px;
-    box-sizing: border-box;
-
-    display: grid;
-    place-items: center;
-
-    border: 25px solid transparent;
-    border-image-source: url('../images/outils/Panel.png');
-    border-image-slice: 180 fill;
-    border-image-width: 25px;
-    border-image-repeat: stretch;
-}
-
-.latest-sessions-title h2 {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-
-    color: #f59e0b;
-    font-size: 25px;
-    text-align: center;
-    line-height: 1.2;
-    text-shadow: 2px 2px 3px #000;
-}
-
-/* ========================================
-   LISTE DES SÉANCES
-======================================== */
-
-.sessions-container {
-    display: flex;
-    gap: 20px;
-    overflow-x: auto;
-    padding: 10px 5px 20px;
-
-    scroll-behavior: smooth;
-
-    scrollbar-width: thin;
-    scrollbar-color: #f59e0b #1f2937;
-}
-
-/* ========================================
-   CARTES DES SÉANCES
-======================================== */
-
-/* CONTENEUR DES CARTES */
-.sessions-container {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 25px;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    width: 100%;
-    padding: 10px 5px 20px;
-    box-sizing: border-box;
-
-    scroll-behavior: smooth;
-    scroll-snap-type: x mandatory;
-}
-
-/* PANNEAU PRINCIPAL */
-.session-card {
-    flex: 0 0 280px;
-    min-height: 330px;
-    box-sizing: border-box;
-
-    border: 35px solid transparent;
-    border-image-source: url('../images/outils/Panel.png');
-    border-image-slice: 180 fill;
-    border-image-width: 35px;
-    border-image-repeat: stretch;
-
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-
-    transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.sessions-container::-webkit-scrollbar {
-    height: 8px;
-}
-
-.sessions-container::-webkit-scrollbar-track {
-    background: #1f2937;
-    border-radius: 10px;
-}
-
-.sessions-container::-webkit-scrollbar-thumb {
-    background: #f59e0b;
-    border-radius: 10px;
-}
-
-.session-card:hover {
-    transform: translateY(-4px);
-    filter: brightness(1.15);
-}
-
-/* EN-TÊTE */
-.session-card-header {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    text-align: center;
-}
-
-/* MUSCLES */
-.session-muscles {
-    color: white;
-    font-weight: bold;
-    font-size: 14px;
-    text-transform: uppercase;
-    line-height: 1.4;
-    overflow-wrap: anywhere;
-}
-
-/* DATE */
-.session-date {
-    color: #00bfff;
-    font-weight: bold;
-    font-size: 16px;
-}
-
-/* PANNEAU BLEU */
-.session-info-panel {
-    width: 100%;
-    aspect-ratio: 1184 / 909;
-    box-sizing: border-box;
-    padding: 12% 10%;
-
-    background-image: url('../images/outils/PanelBleu.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: contain;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-}
-
-/* STATISTIQUES */
-.session-stat {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 3px;
-}
-
-.session-stat-title {
-    color: #00bfff;
-    font-size: 13px;
-    font-weight: bold;
-    letter-spacing: 1px;
-}
-
-.session-stat-value {
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-/* SÉPARATEURS */
-.session-separator {
-    width: 75%;
-    height: 1px;
-    min-height: 1px;
-    background: #00bfff;
-    opacity: 0.7;
-    margin: 3px 0;
-}
-
-/* LIEN */
-.session-link {
-    margin-top: auto;
-    color: #f59e0b;
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 12px;
-    text-align: center;
-}
-
-.session-link:hover {
-    color: white;
-}
-
-/* ========================================
-   BOUTON AJOUTER UNE SÉANCE
-======================================== */
-
-.home-actions {
-    margin-top: 15px;
-    display: flex;
-    justify-content: center;
-    width: 100%;
-}
-
-.add-session-button {
-    width: 400px;
-    max-width: 90vw;
-    aspect-ratio: 1485 / 248;
-    height: auto;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background-image: url('../images/outils/boutonVert.png');
-    background-position: center;
-    background-size: 100% 100%;
-    background-repeat: no-repeat;
-
-    color: white;
-    font-size: 20px;
-    font-weight: bold;
-    text-decoration: none;
-    text-shadow: 2px 2px 3px #000;
-
-    transition: transform 0.2s ease, filter 0.2s ease;
-}
-
-.add-session-button:hover {
-    transform: scale(1.05);
-    filter: brightness(1.15);
-    color: white;
-}
-
-/* ========================================
-   RESPONSIVE TABLETTE
-======================================== */
-
-@media (max-width: 1050px) and (min-width: 601px) {
-
-    .home-header {
-        grid-template-columns: 55px minmax(180px, 1fr) minmax(350px, 1.4fr);
-        gap: 15px;
-        padding: 20px;
-    }
-
-    .home-logo img {
-        max-width: 100%;
-    }
-
-    .player-panel {
-        min-height: 165px;
-        padding: 12px 8px;
-        border-width: 25px;
-        border-image-width: 25px;
-    }
-
-    .profile-avatar {
-        width: 50px;
-        height: 50px;
-    }
-
-    .rank-icon {
-        width: 55px;
-        height: 55px;
-    }
-
-    .rank-panel h2 {
-        font-size: 17px;
-    }
-
-    .player-username {
-        font-size: 17px;
-    }
-}
-@keyframes session-pulse {
-    0%, 100% {
-        opacity: 1;
-        box-shadow: 0 0 10px #168cff;
-    }
-
-    50% {
-        opacity: 0.4;
-        box-shadow: 0 0 3px #168cff;
-    }
-}
-/* ========================================
-   RESPONSIVE MOBILE
-======================================== */
-
-@media (max-width: 600px) {
+@media (max-width: 768px) {
     body {
-        background-image: url('../images/background/backgroundMobile.png');
+        background-image: url("../images/background/backgroundMobile.png");
         background-attachment: scroll;
         background-position: center top;
         background-size: cover;
     }
+}
+/* =========================================================
+   MESPERFS - PAGE D'ACCUEIL
+   Univers RPG / sombre / bleu électrique / or
+   ========================================================= */
 
-    /* En-tête */
+.home-page {
+    width: min(1200px, calc(100% - 40px));
+    margin: 35px auto 70px;
+    color: #e8edf7;
+}
 
-    .home-header {
-        min-height: auto;
-        padding: 15px 12px 5px;
+/* =========================================================
+   ZONE 1 - ACCUEIL / BIENVENUE
+   ========================================================= */
 
-        grid-template-columns: 45px minmax(0, 1fr);
+.welcome-zone {
+    position: relative;
+    overflow: hidden;
+    padding: 38px 42px;
+    margin-bottom: 30px;
+    background:
+        linear-gradient(110deg, rgba(13, 25, 48, 0.98), rgba(8, 14, 29, 0.96));
+    border: 1px solid rgba(48, 130, 255, 0.28);
+    border-radius: 14px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.welcome-zone::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: #2388ff;
+    box-shadow: 0 0 18px rgba(35, 136, 255, 0.7);
+}
+
+.welcome-zone::after {
+    content: "✦";
+    position: absolute;
+    right: 45px;
+    top: 15px;
+    color: rgba(49, 135, 255, 0.10);
+    font-size: 150px;
+    pointer-events: none;
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 1;
+    max-width: 760px;
+}
+
+.welcome-eyebrow {
+    display: inline-block;
+    margin-bottom: 13px;
+    color: #4a9cff;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.welcome-zone h1 {
+    margin: 0 0 13px;
+    color: #f3f6fc;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.welcome-zone h1 span {
+    color: #3c96ff;
+    text-shadow: 0 0 18px rgba(60, 150, 255, 0.3);
+}
+
+.welcome-zone p {
+    max-width: 650px;
+    margin: 0;
+    color: #aab8ce;
+    font-size: 0.98rem;
+    line-height: 1.7;
+}
+
+.welcome-decoration {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: #667995;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.welcome-decoration-symbol {
+    color: #e5b84b;
+    font-size: 1rem;
+}
+
+.welcome-decoration-text {
+    color: #7285a2;
+}
+
+/* =========================================================
+   TITRES DE SECTIONS
+   ========================================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    color: #eaf1ff;
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.section-heading-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        rgba(55, 139, 255, 0.45),
+        transparent
+    );
+}
+
+/* =========================================================
+   ZONE 2 - CARTE DE SÉANCE
+   ========================================================= */
+
+.training-zone {
+    margin-bottom: 34px;
+}
+
+.training-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+    min-height: 155px;
+    padding: 28px 32px;
+    border-radius: 13px;
+    background: #101b2d;
+    border: 1px solid rgba(65, 130, 220, 0.25);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.training-card:hover {
+    transform: translateY(-2px);
+}
+
+.training-card-active {
+    background:
+        linear-gradient(110deg, rgba(12, 35, 62, 0.98), rgba(13, 23, 41, 0.98));
+    border-color: rgba(42, 139, 255, 0.55);
+}
+
+.training-card-active:hover {
+    border-color: #328fff;
+}
+
+.training-card-new {
+    background:
+        linear-gradient(110deg, rgba(34, 29, 20, 0.95), rgba(18, 24, 35, 0.98));
+    border-color: rgba(210, 165, 65, 0.35);
+}
+
+.training-card-new:hover {
+    border-color: rgba(230, 185, 80, 0.75);
+}
+
+.training-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+.training-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #65aaff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.training-card-new .training-status {
+    color: #e4b95d;
+}
+
+.status-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #36a0ff;
+    box-shadow: 0 0 10px rgba(54, 160, 255, 0.8);
+}
+
+.training-card-new .status-indicator {
+    background: #e5b84b;
+    box-shadow: 0 0 10px rgba(229, 184, 75, 0.7);
+}
+
+.training-card h3 {
+    margin: 0 0 9px;
+    color: #f2f6ff;
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.training-card p {
+    margin: 0;
+    color: #9cacc3;
+    font-size: 0.9rem;
+}
+
+.training-button {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 225px;
+    padding: 15px 20px;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.training-button-resume {
+    background: linear-gradient(135deg, #1675df, #249bff);
+    box-shadow: 0 4px 18px rgba(25, 126, 238, 0.25);
+}
+
+.training-button-resume:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #2589f5, #48adff);
+    box-shadow: 0 5px 22px rgba(25, 126, 238, 0.45);
+    transform: translateY(-2px);
+}
+
+.training-button-new {
+    color: #241b0b;
+    background: linear-gradient(135deg, #d6a53c, #f0cb70);
+    box-shadow: 0 4px 18px rgba(214, 165, 60, 0.2);
+}
+
+.training-button-new:hover {
+    color: #1d170b;
+    background: linear-gradient(135deg, #e8b94f, #ffdc88);
+    box-shadow: 0 5px 22px rgba(214, 165, 60, 0.4);
+    transform: translateY(-2px);
+}
+
+.training-card-decoration {
+    position: absolute;
+    right: 230px;
+    top: 50%;
+    color: rgba(65, 145, 255, 0.07);
+    font-size: 110px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* =========================================================
+   ZONE 3 - STATISTIQUES HEBDOMADAIRES
+   ========================================================= */
+
+.weekly-zone {
+    margin-bottom: 38px;
+}
+
+.weekly-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.weekly-stat-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 145px;
+    padding: 23px 24px;
+    background: linear-gradient(145deg, #121f33, #0d1626);
+    border: 1px solid rgba(75, 119, 177, 0.22);
+    border-radius: 11px;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.weekly-stat-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(55, 143, 255, 0.55);
+}
+
+.weekly-stat-card::after {
+    content: "";
+    position: absolute;
+    right: -25px;
+    bottom: -40px;
+    width: 110px;
+    height: 110px;
+    border: 1px solid rgba(56, 137, 255, 0.09);
+    border-radius: 50%;
+    box-shadow: 0 0 0 12px rgba(56, 137, 255, 0.025),
+                0 0 0 25px rgba(56, 137, 255, 0.02);
+}
+
+.weekly-stat-label {
+    display: block;
+    margin-bottom: 14px;
+    color: #91a4c0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.weekly-stat-value {
+    display: block;
+    color: #f1f5fc;
+    font-size: 2rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.weekly-stat-xp {
+    color: #e8bd59;
+    text-shadow: 0 0 15px rgba(232, 189, 89, 0.15);
+}
+
+.weekly-stat-description {
+    display: block;
+    margin-top: 8px;
+    color: #71839f;
+    font-size: 0.78rem;
+}
+
+/* =========================================================
+   ZONE 4 - JOURNAL DE L'AVENTURIER
+   ========================================================= */
+
+.journal-zone {
+    margin-bottom: 30px;
+}
+
+.journal-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.journal-heading .section-heading {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.journal-history-link {
+    flex-shrink: 0;
+    color: #58a3ff;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.journal-history-link:hover {
+    color: #9bcaff;
+}
+
+.journal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.journal-card {
+    display: grid;
+    grid-template-columns: 75px minmax(0, 1fr) auto 35px;
+    align-items: center;
+    gap: 20px;
+    padding: 17px 20px;
+    background: linear-gradient(100deg, #111e30, #0e1828);
+    border: 1px solid rgba(73, 113, 166, 0.2);
+    border-radius: 9px;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.journal-card:hover {
+    background: linear-gradient(100deg, #172943, #111e31);
+    border-color: rgba(54, 139, 255, 0.5);
+}
+
+.journal-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-right: 17px;
+    border-right: 1px solid rgba(93, 125, 169, 0.25);
+}
+
+.journal-date-day {
+    color: #eaf2ff;
+    font-size: 1.55rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.journal-date-month {
+    margin-top: 5px;
+    color: #5da6ff;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.journal-date-year {
+    margin-top: 3px;
+    color: #73849d;
+    font-size: 0.65rem;
+}
+
+.journal-details {
+    min-width: 0;
+}
+
+.journal-muscles-label {
+    display: block;
+    margin-bottom: 7px;
+    color: #e5ecf8;
+    font-size: 0.92rem;
+    font-weight: 800;
+}
+
+.journal-time {
+    color: #7f91ac;
+    font-size: 0.76rem;
+}
+
+.journal-xp {
+    color: #e8bd59;
+    font-size: 0.9rem;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.journal-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    color: #65aaff;
+    font-size: 1.3rem;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.journal-link:hover {
+    color: #fff;
+    background: rgba(49, 137, 255, 0.2);
+}
+
+.journal-empty {
+    padding: 42px 20px;
+    color: #8192aa;
+    text-align: center;
+    background: #101b2c;
+    border: 1px dashed rgba(83, 125, 181, 0.3);
+    border-radius: 10px;
+}
+
+.journal-empty-symbol {
+    display: block;
+    margin-bottom: 12px;
+    color: #e1b552;
+    font-size: 2rem;
+}
+
+.journal-empty p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   RESPONSIVE - TABLETTES
+   ========================================================= */
+
+@media (max-width: 850px) {
+    .home-page {
+        width: min(100% - 30px, 720px);
+        margin-top: 25px;
+    }
+
+    .welcome-zone {
+        padding: 30px;
+    }
+
+    .training-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .training-button {
+        width: 100%;
+    }
+
+    .training-card-decoration {
+        right: 20px;
+        top: 35px;
+        font-size: 75px;
+        transform: none;
+    }
+
+    .weekly-stats-grid {
         gap: 12px;
     }
 
-    .home-header .burger-menu {
-        top: auto;
-        right: auto;
+    .weekly-stat-card {
+        padding: 19px 16px;
     }
 
-    .home-header .burger-links {
-        top: 55px;
-        left: 0;
-        right: auto;
-        width: 200px;
+    .weekly-stat-value {
+        font-size: 1.7rem;
     }
 
-    /* Logo */
-
-    .home-logo {
-        justify-content: flex-start;
+    .journal-card {
+        gap: 13px;
+        padding: 15px;
     }
+}
 
-    .home-logo img {
-        width: 100%;
-        max-width: 350px;
-    }
+/* =========================================================
+   RESPONSIVE - MOBILES
+   ========================================================= */
 
-    /* Panneau profil */
-
-    .player-panel {
-        grid-column: 1 / -1;
-
-        width: 100%;
-        min-height: auto;
-        grid-template-columns: 0.8fr 1.2fr 1.4fr;
-        padding: 12px 8px;
-        gap: 0;
-
-        border-width: 22px;
-        border-image-width: 22px;
-    }
-
-    .player-panel-zone {
-        padding: 8px 4px;
-    }
-
-    .avatar-zone,
-    .user-info-zone {
-        border-right: 1px solid rgba(255, 255, 255, 0.25);
-        border-bottom: none;
-    }
-
-    .profile-avatar {
-        width: 48px;
-        height: 48px;
-    }
-
-    .avatar-link span {
-        font-size: 12px;
-    }
-
-    .user-info-zone {
-        gap: 8px;
-    }
-
-    .player-username {
-        font-size: 15px;
-    }
-
-    .player-current-rank span {
-        font-size: 11px;
-    }
-
-    .player-current-rank strong {
-        font-size: 14px;
-    }
-
-    .rank-panel h2 {
-        font-size: 15px;
-    }
-
-    .rank-icon {
-        width: 45px;
-        height: 45px;
-    }
-
-    .rank-xp p {
-        font-size: 11px;
-    }
-
-    /* Arrière-plan */
-
+@media (max-width: 600px) {
     .home-page {
-        min-height: calc(100vh - 200px);
-        padding: 10px 10px 40px;
+        width: calc(100% - 24px);
+        margin-top: 18px;
+        margin-bottom: 40px;
     }
-  .active-session-content {
+
+    .welcome-zone {
+        padding: 25px 22px;
+        margin-bottom: 24px;
+    }
+
+    .welcome-zone h1 {
+        font-size: 1.8rem;
+    }
+
+    .welcome-zone p {
+        font-size: 0.88rem;
+    }
+
+    .welcome-zone::after {
+        right: 10px;
+        top: 35px;
+        font-size: 90px;
+    }
+
+    .section-heading h2 {
+        font-size: 0.9rem;
+    }
+
+    .training-card {
+        padding: 23px 20px;
+    }
+
+    .training-card h3 {
+        font-size: 1.15rem;
+    }
+
+    .training-button {
+        min-width: 0;
+        padding: 14px 12px;
+        font-size: 0.7rem;
+    }
+
+    .weekly-stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .weekly-stat-card {
+        min-height: 0;
+        padding: 17px 20px;
+    }
+
+    .weekly-stat-label {
+        margin-bottom: 8px;
+    }
+
+    .weekly-stat-value {
+        font-size: 1.65rem;
+    }
+
+    .journal-heading {
+        align-items: flex-start;
         flex-direction: column;
-        align-items: stretch;
+        gap: 10px;
     }
 
-    .resume-session-button {
+    .journal-heading .section-heading {
         width: 100%;
-        box-sizing: border-box;
-    }
-    /* Dernières séances */
-
-    .latest-sessions {
-        width: 95%;
-        margin: 10px auto 15px;
     }
 
-    .latest-sessions-title {
-        min-width: 230px;
-        padding: 15px 25px;
-        border-width: 20px;
-        border-image-width: 20px;
+    .journal-card {
+        grid-template-columns: 55px minmax(0, 1fr) auto;
+        gap: 11px;
+        padding: 13px 10px;
     }
 
-    .latest-sessions-title h2 {
-        font-size: 21px;
+    .journal-date {
+        padding-right: 10px;
     }
 
-    /* Cartes */
-
-    .session-card {
-        flex-basis: 250px;
-        padding: 25px 20px;
+    .journal-date-day {
+        font-size: 1.3rem;
     }
 
-    /* Bouton */
-
-    .home-actions {
-        margin-top: 10px;
+    .journal-muscles-label {
+        font-size: 0.8rem;
     }
 
-    .add-session-button {
-        width: 340px;
-        max-width: 90vw;
-        font-size: 17px;
+    .journal-time {
+        font-size: 0.7rem;
+    }
+
+    .journal-xp {
+        font-size: 0.78rem;
+    }
+
+    .journal-link {
+        display: none;
     }
 }

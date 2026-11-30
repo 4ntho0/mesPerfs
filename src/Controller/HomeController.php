@@ -2,11 +2,9 @@
 
 namespace App\Controller;
 
-use App\Entity\Rang;
 use App\Entity\User;
-use App\Repository\UserRepository;
-use App\Repository\RangRepository;
 use App\Repository\SeanceRepository;
+use App\Service\PlayerHeaderService;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
@@ -15,50 +13,31 @@ class HomeController extends AbstractController
 {
     #[Route('/', name: 'app_home')]
     public function index(
-        RangRepository $rangRepository,
         SeanceRepository $seanceRepository,
-        UserRepository $userRepository
+        PlayerHeaderService $playerHeaderService
     ): Response {
 
         $user = $this->getUser();
 
-        if (!($user instanceof User)) {
+        if (!$user instanceof User) {
             return $this->redirectToRoute('app_login');
         }
 
-        $rang = $rangRepository->findByXp($user->getXp());
+        // Données du joueur pour le header
+        $headerData = $playerHeaderService->getHeaderData($user);
 
-        $rangSuivant = $this->getRangSuivant(
-            $rang,
-            $rangRepository
-        );
-        // Calcul de la position dans le classement général
-        $usersClasses = $userRepository->findBy(
-            [
-                'visible' => true,
-                'banni' => false,
-            ],
-            [
-                'xp' => 'DESC',
-            ]
-        );
+        // Séance actuellement en cours
+        $seanceEnCours = $seanceRepository
+            ->findSeanceEnCoursByUser($user);
 
-        $positionClassement = null;
+        // Statistiques de la semaine
+        $statsSemaine = $seanceRepository
+            ->getStatsSemaineByUser($user);
 
-        foreach ($usersClasses as $index => $userClasse) {
-            if ($userClasse->getId() === $user->getId()) {
-                $positionClassement = $index + 1;
-                break;
-            }
-        }
-
-        // Récupération des 5 dernières séances terminées
+        // Cinq dernières séances terminées
         $seances = $seanceRepository->findDernieresTerminees($user);
 
-        // Récupération de la séance en cours
-$seanceEnCours = $seanceRepository->findSeanceEnCoursByUser($user);
-
-        // Préparation des données pour l'affichage
+        // Préparation des durées des séances
         $dernieresSeances = [];
 
         foreach ($seances as $seance) {
@@ -66,19 +45,23 @@ $seanceEnCours = $seanceRepository->findSeanceEnCoursByUser($user);
             $debut = $seance->getHeureDebut();
             $fin = $seance->getHeureFin();
 
-            // Calcul de la durée en minutes
-            $debutMinutes = ((int) $debut->format('H') * 60)
-                + (int) $debut->format('i');
+            $duree = 0;
 
-            $finMinutes = ((int) $fin->format('H') * 60)
-                + (int) $fin->format('i');
+            if ($debut !== null && $fin !== null) {
 
-            // Gestion d'une séance qui dépasse minuit
-            if ($finMinutes < $debutMinutes) {
-                $finMinutes += 1440;
+                $debutMinutes = ((int) $debut->format('H') * 60)
+                    + (int) $debut->format('i');
+
+                $finMinutes = ((int) $fin->format('H') * 60)
+                    + (int) $fin->format('i');
+
+                $duree = $finMinutes - $debutMinutes;
+
+                // Gestion des séances passant minuit
+                if ($duree < 0) {
+                    $duree += 1440;
+                }
             }
-
-            $duree = $finMinutes - $debutMinutes;
 
             $dernieresSeances[] = [
                 'seance' => $seance,
@@ -86,28 +69,14 @@ $seanceEnCours = $seanceRepository->findSeanceEnCoursByUser($user);
             ];
         }
 
-        return $this->render('home.html.twig', [
-    'user' => $user,
-    'positionClassement' => $positionClassement,
-    'rang' => $rang,
-    'rangSuivant' => $rangSuivant,
-    'dernieresSeances' => $dernieresSeances,
-    'seanceEnCours' => $seanceEnCours,
-]);
+        return $this->render('home.html.twig', array_merge(
+            $headerData,
+            [
+                'user' => $user,
+                'seanceEnCours' => $seanceEnCours,
+                'statsSemaine' => $statsSemaine,
+                'dernieresSeances' => $dernieresSeances,
+            ]
+        ));
     }
-
-    public function getRangSuivant(
-        Rang $rang,
-        RangRepository $rangRepository
-    ): ?Rang {
-        return $rangRepository->createQueryBuilder('r')
-            ->where('r.xpMin > :xpMin')
-            ->setParameter('xpMin', $rang->getXpMin())
-            ->orderBy('r.xpMin', 'ASC')
-            ->setMaxResults(1)
-            ->getQuery()
-            ->getOneOrNullResult();
-    }
-
-    
 }
