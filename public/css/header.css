@@ -1,0 +1,400 @@
+
+/* =========================================
+   HEADER MESPERFS
+========================================= */
+
+.site-header {
+    width: 100%;
+    position: relative;
+    z-index: 100;
+    background: linear-gradient(110deg, #080e19, #111e30 55%, #0a1423);
+    border-bottom: 2px solid #168cff;
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.45),
+        0 2px 12px rgba(22, 140, 255, 0.15);
+    color: #ffffff;
+}
+
+.header-inner {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 155px;
+    margin: 0 auto;
+    padding: 18px 35px;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: minmax(280px, 0.8fr) minmax(650px, 1.8fr);
+    align-items: center;
+    gap: 35px;
+}
+
+/* =========================================
+   PARTIE GAUCHE : IDENTITÉ
+========================================= */
+
+.header-brand {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+/* Menu burger */
+
+.header-brand .burger-menu {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: auto;
+    z-index: 1000;
+}
+
+.header-brand .burger-links {
+    top: 52px;
+    left: 0;
+    right: auto;
+}
+
+/* Logo */
+
+.header-logo {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin-left: 48px;
+}
+
+.header-logo img {
+    display: block;
+    width: 100%;
+    max-height: 95px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.header-tagline {
+    margin-left: 48px;
+    color: #168cff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+/* =========================================
+   PARTIE DROITE : JOUEUR
+========================================= */
+
+.header-player {
+    min-width: 0;
+    display: grid;
+    grid-template-columns: 75px minmax(125px, 1fr) minmax(145px, 1fr) minmax(180px, 1.2fr);
+    align-items: center;
+    gap: 18px;
+}
+
+/* Avatar */
+
+.header-avatar {
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #1d4967, #101b2b);
+    border: 2px solid #00bfff;
+    border-radius: 8px;
+
+    color: #66d9ef;
+    font-size: 30px;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+.header-avatar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(0, 191, 255, 0.35);
+}
+
+.header-avatar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(22, 140, 255, 0.35);
+}
+
+/* Identité */
+
+.header-player-identity {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-right: 15px;
+    border-right: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.header-section-label {
+    color: #168cff;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+}
+
+.header-player-identity h2 {
+    margin: 0;
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+}
+
+.header-player-position {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.header-player-position span {
+    color: #9ca3af;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.header-player-position strong {
+    color: #f5b942;
+    font-size: 15px;
+}
+
+/* Rang */
+
+.header-player-rank {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 15px;
+    border-right: 1px solid rgba(255, 255, 255, 0.13);
+}
+
+.header-player-rank img {
+    width: 75px;
+    height: 75px;
+    flex: 0 0 75px;
+    object-fit: contain;
+}
+
+.header-rank-info {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.header-rank-info strong {
+    color: var(--rank-color, #ffffff);
+    font-size: 16px;
+    font-weight: 900;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   EXPÉRIENCE
+========================================= */
+
+.header-player-xp {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.header-xp-values,
+.header-xp-next {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-xp-values span {
+    color: #9ca3af;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.header-xp-values strong {
+    color: #ffffff;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.header-xp-bar {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #263449;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header-xp-bar div {
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #087cff, #45b4ff);
+    box-shadow: 0 0 12px rgba(22, 140, 255, 0.65);
+    transition: width 0.5s ease;
+}
+
+.header-xp-next {
+    color: #9ca3af;
+    font-size: 9px;
+}
+
+/* =========================================
+   TABLETTE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .header-inner {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 15px 25px;
+    }
+
+    .header-brand {
+        align-items: center;
+    }
+
+    .header-logo {
+        margin-left: 0;
+        max-width: 300px;
+    }
+
+    .header-logo img {
+        object-position: center;
+    }
+
+    .header-tagline {
+        margin-left: 0;
+    }
+
+    .header-brand .burger-menu {
+        top: 15px;
+        left: 20px;
+    }
+
+    .header-player {
+        width: 100%;
+        max-width: 850px;
+        margin: 0 auto;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .header-inner {
+        min-height: auto;
+        padding: 15px 12px 18px;
+        gap: 15px;
+    }
+
+    .header-brand {
+        min-height: 65px;
+        justify-content: center;
+    }
+
+    .header-brand .burger-menu {
+        top: 12px;
+        left: 10px;
+    }
+
+    .header-brand .burger-links {
+        top: 52px;
+        left: 0;
+        right: auto;
+    }
+
+    .header-logo {
+        max-width: 230px;
+    }
+
+    .header-logo img {
+        max-height: 65px;
+    }
+
+    .header-tagline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    /* Informations joueur */
+
+    .header-player {
+        grid-template-columns: 60px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+        background: rgba(15, 28, 45, 0.9);
+        border: 1px solid rgba(22, 140, 255, 0.4);
+        border-radius: 10px;
+    }
+
+    .header-avatar {
+        width: 55px;
+        height: 55px;
+    }
+
+    .header-avatar img {
+        width: 47px;
+        height: 47px;
+    }
+
+    .header-player-identity {
+        border: none;
+        padding: 0;
+    }
+
+    .header-player-identity h2 {
+        font-size: 17px;
+    }
+
+    .header-player-rank {
+        grid-column: 1 / -1;
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding: 10px 0 0;
+    }
+
+    .header-player-rank img {
+    width: 60px;
+    height: 60px;
+    flex-basis: 60px;
+    }
+
+
+    .header-rank-info strong {
+        font-size: 15px;
+    }
+
+    .header-player-xp {
+        grid-column: 1 / -1;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        padding-top: 12px;
+    }
+
+    .header-xp-values strong {
+        font-size: 14px;
+    }
+}

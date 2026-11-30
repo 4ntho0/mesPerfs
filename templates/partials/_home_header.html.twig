@@ -1,118 +1,164 @@
 
-<header class="home-header">
+<header class="site-header">
 
-    {# MENU BURGER #}
-    <nav class="burger-menu">
+    <div class="header-inner">
 
-        <button
-            class="burger-button"
-            id="burgerButton"
-            aria-label="Ouvrir le menu"
-            aria-expanded="false"
-            aria-controls="burgerLinks"
-        >
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
+        {# PARTIE GAUCHE : MENU ET IDENTITÉ #}
+        <div class="header-brand">
 
-        <div class="burger-links" id="burgerLinks">
-            <a href="{{ path('app_home') }}">Home</a>
-            <a href="{{ path('app_profile') }}">Mon profil</a>
-            <a href="{{ path('app_seance_new') }}">+ Ajouter une séance</a>
-            <a href="{{ path('app_seances') }}">Séances</a>
-            <a href="{{ path('app_rangs') }}">Rangs</a>
-            <a href="{{ path('app_classement') }}">Classement</a>
-        </div>
-
-    </nav>
-
-    {# LOGO #}
-    <div class="home-logo">
-        <img
-            src="{{ asset('images/logos/LogoMesPerfs.png') }}"
-            alt="MesPerfs"
-        >
-    </div>
-
-    {# PANNEAU UTILISATEUR #}
-    <section class="player-panel">
-
-        <div class="player-panel-zone avatar-zone">
-            <a href="{{ path('app_profile') }}" class="avatar-link">
-                <img
-                    src="{{ asset('images/outils/Avatar.png') }}"
-                    alt="Avatar"
-                    class="profile-avatar"
+            <nav class="burger-menu">
+                <button
+                    class="burger-button"
+                    id="burgerButton"
+                    aria-label="Ouvrir le menu"
+                    aria-expanded="false"
+                    aria-controls="burgerLinks"
                 >
-                <span>Profil</span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <div class="burger-links" id="burgerLinks">
+                    <a href="{{ path('app_home') }}">Accueil</a>
+                    <a href="{{ path('app_profile') }}">Mon profil</a>
+                    <a href="{{ path('app_seance_new') }}">+ Ajouter une séance</a>
+                    <a href="{{ path('app_seances') }}">Séances</a>
+                    <a href="{{ path('app_rangs') }}">Rangs</a>
+                    <a href="{{ path('app_classement') }}">Classement</a>
+                </div>
+            </nav>
+
+            <a href="{{ path('app_home') }}" class="header-logo">
+                <img
+                    src="{{ asset('images/logos/LogoMesPerfs.png') }}"
+                    alt="MesPerfs"
+                >
             </a>
-        </div>
 
-        <div class="player-panel-zone user-info-zone">
-
-            <p class="player-username">
-                {{ user.username }}
-            </p>
-
-            <div class="player-current-rank">
-                <span>Classement général</span>
-
-                <strong>
-                    {% if positionClassement|default(null) is not null %}
-                        {% if positionClassement == 1 %}
-                            🥇 1er
-                        {% elseif positionClassement == 2 %}
-                            🥈 2e
-                        {% elseif positionClassement == 3 %}
-                            🥉 3e
-                        {% else %}
-                            {{ positionClassement }}e
-                        {% endif %}
-                    {% else %}
-                        Non classé
-                    {% endif %}
-                </strong>
-            </div>
 
         </div>
 
-        
-        <div class="player-panel-zone rank-panel">
+        {# PARTIE DROITE : INFORMATIONS JOUEUR #}
+        <section class="header-player">
 
-            {% if rang is defined and rang is not null %}
+            {# AVATAR #}
+            <a href="{{ path('app_profile') }}" class="header-avatar">
+                {{ user.username|first|upper }}
+            </a>
 
-                <h2 style="color: {{ rang.couleur }};">
-                    {{ rang.nom }}
-                </h2>
+            {# IDENTITÉ ET CLASSEMENT #}
+            <div class="header-player-identity">
 
-                <img
-                    class="rank-icon"
-                    src="{{ asset('images/rangs/' ~ rang.icone) }}"
-                    alt="{{ rang.nom }}"
-                >
+                <span class="header-section-label">JOUEUR</span>
 
-                <div class="rank-xp">
-                    <p>
-                        XP : {{ user.xp }}
-                        /
-                        {% if rangSuivant is defined and rangSuivant %}
-                            {{ rangSuivant.xpMin }}
+                <h2>{{ user.username }}</h2>
+
+                <div class="header-player-position">
+                    <span>CLASSEMENT GÉNÉRAL</span>
+
+                    <strong>
+                        {% if positionClassement|default(null) is not null %}
+                            {% if positionClassement == 1 %}
+                                🥇 1er
+                            {% elseif positionClassement == 2 %}
+                                🥈 2e
+                            {% elseif positionClassement == 3 %}
+                                🥉 3e
+                            {% else %}
+                                {{ positionClassement }}e
+                            {% endif %}
                         {% else %}
-                            MAX
+                            Non classé
                         {% endif %}
-                    </p>
+                    </strong>
                 </div>
 
-            {% else %}
+            </div>
 
-                <h2>RANG INDISPONIBLE</h2>
+            {# RANG #}
+            <div class="header-player-rank">
 
-            {% endif %}
+                {% if rang is defined and rang is not null %}
 
-        </div>
+                    <img
+                        src="{{ asset('images/rangs/' ~ rang.icone) }}"
+                        alt="{{ rang.nom }}"
+                    >
 
+                    <div class="header-rank-info">
+                        <span class="header-section-label">RANG ACTUEL</span>
 
-    </section>
+                        <strong style="--rank-color: {{ rang.couleur }}">
+                            {{ rang.nom }}
+                        </strong>
+                    </div>
+
+                {% else %}
+
+                    <div class="header-rank-info">
+                        <span class="header-section-label">RANG ACTUEL</span>
+                        <strong>Indisponible</strong>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            {# EXPÉRIENCE #}
+            <div class="header-player-xp">
+
+                <div class="header-xp-values">
+                    <span>EXPÉRIENCE</span>
+
+                    <strong>
+                        {{ user.xp|number_format(0, ',', ' ') }} XP
+                    </strong>
+                </div>
+
+                {% if rang is defined and rang is not null and rangSuivant is defined and rangSuivant %}
+
+                    {% set ecartRang = rangSuivant.xpMin - rang.xpMin %}
+
+                    {% if ecartRang > 0 %}
+                        {% set progression = ((user.xp - rang.xpMin) / ecartRang * 100)|round(0, 'floor') %}
+                    {% else %}
+                        {% set progression = 100 %}
+                    {% endif %}
+
+                    {% set progression = max(0, min(100, progression)) %}
+
+                    <div
+                        class="header-xp-bar"
+                        role="progressbar"
+                        aria-valuenow="{{ progression }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        <div style="width: {{ progression }}%"></div>
+                    </div>
+
+                    <div class="header-xp-next">
+                        <span>{{ progression }} %</span>
+                        <span>Prochain rang : {{ rangSuivant.xpMin|number_format(0, ',', ' ') }} XP</span>
+                    </div>
+
+                {% else %}
+
+                    <div class="header-xp-bar">
+                        <div style="width: 100%"></div>
+                    </div>
+
+                    <div class="header-xp-next">
+                        <span>RANG MAXIMUM</span>
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+    </div>
 
 </header>
