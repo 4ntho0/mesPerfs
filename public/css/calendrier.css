@@ -1,0 +1,374 @@
+/* =========================================
+   CALENDRIER
+========================================= */
+
+.seances-calendar {
+    margin-bottom: 35px;
+    padding: 25px;
+    background: linear-gradient(145deg, var(--color-card), var(--color-background));
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.calendar-title {
+    text-align: center;
+}
+
+.calendar-title h2 {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.35rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.calendar-title span {
+    display: block;
+    margin-top: 5px;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+}
+
+.calendar-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-small);
+    background: var(--color-card-light);
+    color: var(--color-primary-light);
+    font-size: 1.8rem;
+    line-height: 1;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.calendar-nav:hover {
+    background: var(--color-primary);
+    color: white;
+    box-shadow: var(--shadow-blue);
+}
+
+.calendar-current {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.calendar-current a {
+    color: var(--color-primary-light);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.calendar-current a:hover {
+    color: white;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.calendar-weekday {
+    padding: 10px 0;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.calendar-day {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    min-height: 42px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-small);
+    background: rgba(23, 41, 67, 0.45);
+    color: var(--color-text-muted);
+    font-weight: 700;
+}
+
+.calendar-empty {
+    border-color: transparent;
+    background: transparent;
+}
+
+.calendar-day.trained {
+    border-color: var(--color-primary);
+    background: linear-gradient(145deg, #155bb0, #123968);
+    color: white;
+    box-shadow: 0 0 12px rgba(50, 143, 255, 0.2);
+}
+
+.calendar-day-indicator {
+    position: absolute;
+    bottom: 5px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: white;
+}
+
+.calendar-session-count {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 3px;
+    border-radius: 10px;
+    background: var(--color-gold);
+    color: #241b0b;
+    font-size: 0.65rem;
+    font-weight: 900;
+}
+
+.calendar-legend {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+.calendar-legend-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-primary);
+}
+
+.calendar-legend-multiple {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 10px;
+    background: var(--color-gold);
+    color: #241b0b;
+    font-size: 0.65rem;
+    font-weight: 900;
+}
+
+.calendar-summary {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-default);
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.calendar-summary strong {
+    color: var(--color-primary-light);
+    font-size: 1.1rem;
+}
+
+
+/* =========================================
+   BOUTONS DES JOURNÉES ENTRAÎNÉES
+========================================= */
+
+.calendar-day.trained {
+    border: 1px solid var(--border-blue);
+    background: linear-gradient(145deg, #155bb0, #123968);
+    color: white;
+    box-shadow: 0 0 12px rgba(50, 143, 255, 0.2);
+
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+}
+
+/* Même effet au survol pour toutes les journées */
+.calendar-day.trained:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-blue);
+    transform: translateY(-2px);
+}
+
+/* Effet au clic */
+.calendar-day.trained:active {
+    transform: translateY(0);
+}
+
+/* Fenêtre modale */
+.sessions-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(3, 9, 18, 0.85);
+    backdrop-filter: blur(6px);
+}
+
+.sessions-modal.is-visible {
+    display: flex;
+}
+
+.sessions-modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+    padding: 30px;
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-large);
+    background: var(--color-card);
+    box-shadow: var(--shadow-blue);
+}
+
+.sessions-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    border: none;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.sessions-modal-close:hover {
+    color: var(--color-danger);
+}
+
+.sessions-modal-eyebrow {
+    color: var(--color-primary-light);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.sessions-modal-content h3 {
+    margin: 10px 0;
+    color: var(--color-text);
+    font-size: 1.6rem;
+}
+
+.sessions-modal-description {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+.sessions-modal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.sessions-modal-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-medium);
+    background: var(--color-card-light);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.sessions-modal-item:hover {
+    border-color: var(--color-primary);
+    background: rgba(50, 143, 255, 0.12);
+    box-shadow: var(--shadow-blue);
+}
+
+.sessions-modal-item > span:first-child {
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.sessions-modal-item strong {
+    color: var(--color-primary-light);
+}
+
+.sessions-modal-arrow {
+    color: var(--color-primary-light);
+    font-size: 1.2rem;
+}
+
+/* =========================================
+   RESPONSIVE DU CALENDRIER
+========================================= */
+
+@media (max-width: 600px) {
+    .seances-calendar {
+        padding: 16px 12px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        min-height: 35px;
+        font-size: 0.8rem;
+    }
+
+    .calendar-weekday {
+        font-size: 0.65rem;
+    }
+
+    .calendar-title h2 {
+        font-size: 1.05rem;
+    }
+
+    .calendar-title span {
+        font-size: 0.6rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .calendar-grid {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 31px;
+    }
+}
+
+.calendar-nav:focus-visible,
+.calendar-current a:focus-visible,
+.calendar-day:focus-visible,
+.sessions-modal-close:focus-visible,
+.sessions-modal-item:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 3px;
+}

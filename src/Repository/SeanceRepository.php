@@ -238,4 +238,196 @@ class SeanceRepository extends ServiceEntityRepository
             'dureeMinutes' => $totalDureeMinutes,
         ];
     }
+
+    /**
+     * Compte uniquement les séances terminées d'un utilisateur.
+     */
+    public function countTermineesByUser($user): int
+    {
+        return (int) $this->createQueryBuilder('s')
+            ->select('COUNT(s.id)')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * Récupère les séances terminées d'un utilisateur avec pagination.
+     */
+    public function findPaginatedTermineesByUser(
+        $user,
+        int $page = 1,
+        int $limit = 10
+    ): array {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user)
+            ->orderBy('s.date', 'DESC')
+            ->addOrderBy('s.id', 'DESC')
+            ->setFirstResult(($page - 1) * $limit)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Calcule les statistiques des séances terminées.
+     */
+    public function getStatsTermineesByUser($user): array
+    {
+        $totalSeances = $this->countTermineesByUser($user);
+
+        // Nombre total d'exercices
+        $totalExercices = (int) $this->createQueryBuilder('s')
+            ->select('COUNT(e.id)')
+            ->innerJoin('s.muscleSeances', 'ms')
+            ->innerJoin('ms.exerciceSeances', 'e')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        // XP totale
+        $totalXp = (int) $this->createQueryBuilder('s')
+            ->select('COALESCE(SUM(s.xpGagnee), 0)')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getSingleScalarResult();
+
+        // Récupération des séances terminées
+        $seances = $this->createQueryBuilder('s')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user)
+            ->getQuery()
+            ->getResult();
+
+        $totalDureeMinutes = 0;
+
+        foreach ($seances as $seance) {
+            $debut = $seance->getHeureDebut();
+            $fin = $seance->getHeureFin();
+
+            if ($debut === null || $fin === null) {
+                continue;
+            }
+
+            $debutMinutes = ((int) $debut->format('H') * 60)
+                + (int) $debut->format('i');
+
+            $finMinutes = ((int) $fin->format('H') * 60)
+                + (int) $fin->format('i');
+
+            $duree = $finMinutes - $debutMinutes;
+
+            if ($duree < 0) {
+                $duree += 1440;
+            }
+
+            $totalDureeMinutes += $duree;
+        }
+
+        return [
+            'seances' => $totalSeances,
+            'exercices' => $totalExercices,
+            'xp' => $totalXp,
+            'dureeMinutes' => $totalDureeMinutes,
+        ];
+    }
+
+    /**
+     * Récupère les séances terminées entre deux dates.
+     */
+    public function findTermineesBetweenDates(
+        $user,
+        \DateTimeInterface $debut,
+        \DateTimeInterface $fin
+    ): array {
+        return $this->createQueryBuilder('s')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->andWhere('s.date >= :debut')
+            ->andWhere('s.date < :fin')
+            ->setParameter('user', $user)
+            ->setParameter('debut', $debut)
+            ->setParameter('fin', $fin)
+            ->orderBy('s.date', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+
+    /**
+     * Compte les séances terminées selon les filtres.
+     */
+    public function countFilteredTerminees(
+        $user,
+        ?\DateTimeInterface $dateDebut,
+        ?int $muscleId
+    ): int {
+        $qb = $this->createQueryBuilder('s')
+            ->select('COUNT(DISTINCT s.id)')
+            ->leftJoin('s.muscleSeances', 'ms')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user);
+
+        if ($dateDebut !== null) {
+            $qb->andWhere('s.date >= :dateDebut')
+                ->setParameter('dateDebut', $dateDebut);
+        }
+
+        if ($muscleId !== null) {
+            $qb->andWhere('IDENTITY(ms.idMuscleReference) = :muscleId')
+                ->setParameter('muscleId', $muscleId);
+        }
+
+        return (int) $qb->getQuery()->getSingleScalarResult();
+    }
+
+    /**
+     * Récupère les séances terminées selon les filtres avec pagination.
+     */
+    public function findFilteredTerminees(
+        $user,
+        ?\DateTimeInterface $dateDebut,
+        ?int $muscleId,
+        string $ordre,
+        int $page,
+        int $limit
+    ): array {
+        $qb = $this->createQueryBuilder('s')
+            ->select('DISTINCT s')
+            ->leftJoin('s.muscleSeances', 'ms')
+            ->andWhere('s.idUser = :user')
+            ->andWhere('s.heureFin IS NOT NULL')
+            ->setParameter('user', $user);
+
+        if ($dateDebut !== null) {
+            $qb->andWhere('s.date >= :dateDebut')
+                ->setParameter('dateDebut', $dateDebut);
+        }
+
+        if ($muscleId !== null) {
+            $qb->andWhere('IDENTITY(ms.idMuscleReference) = :muscleId')
+                ->setParameter('muscleId', $muscleId);
+        }
+
+        $ordre = strtoupper($ordre) === 'ASC' ? 'ASC' : 'DESC';
+
+        return $qb
+            ->orderBy('s.date', $ordre)
+            ->addOrderBy('s.id', $ordre)
+            ->setFirstResult(($page - 1) * $limit)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getResult();
+    }
+
 }

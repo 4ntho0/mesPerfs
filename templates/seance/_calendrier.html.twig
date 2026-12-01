@@ -1,0 +1,195 @@
+
+<section class="seances-calendar">
+
+    <div class="calendar-header">
+
+        <a
+            href="{{ path('app_seances', {mois: moisPrecedent}) }}"
+            class="calendar-nav"
+            aria-label="Mois précédent"
+        >
+            ‹
+        </a>
+
+        {% set nomsMois = {
+            '01': 'JANVIER',
+            '02': 'FÉVRIER',
+            '03': 'MARS',
+            '04': 'AVRIL',
+            '05': 'MAI',
+            '06': 'JUIN',
+            '07': 'JUILLET',
+            '08': 'AOÛT',
+            '09': 'SEPTEMBRE',
+            '10': 'OCTOBRE',
+            '11': 'NOVEMBRE',
+            '12': 'DÉCEMBRE'
+        } %}
+
+        <div class="calendar-title">
+            <h2>
+                {{ nomsMois[moisSelectionne|date('m')] }}
+                {{ moisSelectionne|date('Y') }}
+            </h2>
+            <span>CALENDRIER D'ENTRAÎNEMENT</span>
+        </div>
+
+        <a
+            href="{{ path('app_seances', {mois: moisSuivant}) }}"
+            class="calendar-nav"
+            aria-label="Mois suivant"
+        >
+            ›
+        </a>
+
+    </div>
+
+    {% if moisSelectionne|date('Y-m') != moisActuel %}
+        <div class="calendar-current">
+            <a href="{{ path('app_seances') }}">
+                REVENIR AU MOIS ACTUEL
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="calendar-grid">
+
+        {% for jourNom in ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'] %}
+            <div class="calendar-weekday">
+                {{ jourNom }}
+            </div>
+        {% endfor %}
+
+        
+    {% for jour in joursCalendrier %}
+
+        {% if jour is null %}
+
+            <div class="calendar-day calendar-empty"></div>
+
+        {% else %}
+
+            {% if jour.entraine %}
+
+                {% set seanceDuJour = seancesDuMois|filter(
+                    seance => seance.date|date('Y-m-d') == jour.date
+                ) %}
+
+                <button
+                    type="button"
+                    class="calendar-day trained {{ jour.nombreSeances > 1 ? 'multiple-sessions' : '' }}"
+                    {% if jour.nombreSeances > 1 %}
+                        data-sessions-modal="sessions-{{ jour.date|replace({'-': ''}) }}"
+                        title="Voir les {{ jour.nombreSeances }} séances du {{ jour.date|date('d/m/Y') }}"
+                    {% else %}
+                        onclick="window.location.href='{{ path('app_seance_view', {id: seanceDuJour|first.id}) }}'"
+                        title="Voir la séance du {{ jour.date|date('d/m/Y') }}"
+                    {% endif %}
+                >
+                    <span class="calendar-day-number">
+                        {{ jour.numero }}
+                    </span>
+
+                    {% if jour.nombreSeances > 1 %}
+                        <span class="calendar-session-count">
+                            {{ jour.nombreSeances }}
+                        </span>
+                    {% endif %}
+                </button>
+
+            {% else %}
+
+                <div class="calendar-day">
+                    <span class="calendar-day-number">
+                        {{ jour.numero }}
+                    </span>
+                </div>
+
+            {% endif %}
+
+        {% endif %}
+
+    {% endfor %}
+
+    </div>
+
+    {# MODALES DES JOURNÉES AVEC PLUSIEURS SÉANCES #}
+    {% for jour in joursCalendrier %}
+
+        {% if jour is not null and jour.nombreSeances > 1 %}
+
+            {% set seancesDuJour = seancesDuMois|filter(
+                seance => seance.date|date('Y-m-d') == jour.date
+            ) %}
+
+            <div
+                class="sessions-modal"
+                id="sessions-{{ jour.date|replace({'-': ''}) }}"
+                aria-hidden="true"
+            >
+                <div class="sessions-modal-content">
+
+                    <button
+                        type="button"
+                        class="sessions-modal-close"
+                        aria-label="Fermer"
+                    >
+                        ×
+                    </button>
+
+                    <span class="sessions-modal-eyebrow">
+                        HISTORIQUE SPORTIF
+                    </span>
+
+                    <h3>
+                        {{ jour.date|date('d/m/Y') }}
+                    </h3>
+
+                    <p class="sessions-modal-description">
+                        Plusieurs séances ont été enregistrées ce jour.
+                    </p>
+
+                    <div class="sessions-modal-list">
+
+                        {% for seance in seancesDuJour %}
+
+                            <a
+                                href="{{ path('app_seance_view', {id: seance.id}) }}"
+                                class="sessions-modal-item"
+                            >
+                                <span>
+                                    SÉANCE {{ loop.index }}
+                                </span>
+
+                                <strong>
+                                    {{ seance.heureDebut|date('H:i') }}
+                                </strong>
+
+                                <span class="sessions-modal-arrow">→</span>
+                            </a>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+    <div class="calendar-legend">
+        <span class="calendar-legend-dot"></span>
+        <span>Jour d'entraînement</span>
+
+        <span class="calendar-legend-multiple">2+</span>
+        <span>Plusieurs séances</span>
+    </div>
+
+    <div class="calendar-summary">
+        <strong>{{ seancesDuMois|length }}</strong>
+        séance(s) terminée(s) ce mois-ci
+    </div>
+
+</section>

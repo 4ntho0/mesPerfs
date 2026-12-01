@@ -1,0 +1,470 @@
+/* =========================================
+   LISTE DES SÉANCES
+========================================= */
+
+.seances-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.seances-month-separator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0 5px;
+}
+
+.seances-month-name {
+    color: var(--color-primary-light);
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.seances-month-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border-blue);
+}
+
+/* =========================================
+   CARTE D'UNE SÉANCE
+========================================= */
+
+.seance-card {
+    padding: 22px;
+    background: linear-gradient(145deg, var(--color-card), var(--color-background));
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+    transition: 0.25s ease;
+}
+
+.seance-card:hover {
+    border-color: var(--border-blue);
+    box-shadow: var(--shadow-blue);
+}
+
+.seance-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.seance-card-heading {
+    flex: 1;
+    text-align: center;
+}
+
+.seance-muscles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.seance-muscle-name {
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.seance-muscle-separator {
+    color: var(--color-primary);
+}
+
+.seance-date {
+    margin-top: 10px;
+    color: var(--color-primary-light);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.seance-status-wrapper {
+    flex-shrink: 0;
+}
+
+.seance-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: var(--radius-small);
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.seance-status.finished {
+    border: 1px solid rgba(66, 189, 131, 0.35);
+    background: rgba(66, 189, 131, 0.12);
+    color: var(--color-success);
+}
+
+.seance-status.active {
+    border: 1px solid rgba(232, 189, 89, 0.35);
+    background: rgba(232, 189, 89, 0.12);
+    color: var(--color-gold);
+}
+
+/* =========================================
+   INFORMATIONS DE LA SÉANCE
+========================================= */
+
+.seance-details-panel {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 18px;
+    background: rgba(23, 41, 67, 0.55);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-medium);
+}
+
+.seance-detail {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.seance-detail-title {
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.seance-detail strong {
+    color: var(--color-primary-light);
+    font-size: 1.05rem;
+    font-weight: 900;
+}
+
+/* =========================================
+   BOUTON DE LA CARTE
+========================================= */
+
+.seance-card-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+.seance-card-button,
+.seances-add-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    border: none;
+    border-radius: var(--radius-small);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white;
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.seance-card-button:hover,
+.seances-add-button:hover {
+    background: linear-gradient(135deg, var(--color-primary-light), var(--color-primary));
+    color: white;
+    box-shadow: var(--shadow-blue);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   AUCUNE SÉANCE
+========================================= */
+
+.seances-empty-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 45px 20px;
+    background: linear-gradient(145deg, var(--color-card), var(--color-background));
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+}
+
+.seances-empty-panel p {
+    margin: 0;
+    color: var(--color-text-muted);
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.seances-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+    padding: 18px;
+    background: var(--color-card);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-medium);
+}
+
+.seances-pagination span {
+    color: var(--color-text);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.seances-pagination a {
+    color: var(--color-primary-light);
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.seances-pagination a:hover {
+    color: white;
+}
+
+/* =========================================
+   RESPONSIVE DE LA LISTE
+========================================= */
+
+@media (max-width: 600px) {
+    .seance-card {
+        padding: 16px;
+    }
+
+    .seance-card-header {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .seance-status-wrapper {
+        align-self: center;
+    }
+
+    .seance-details-panel {
+        gap: 8px;
+        padding: 14px 8px;
+    }
+
+    .seance-detail-title {
+        font-size: 0.58rem;
+    }
+
+    .seance-detail strong {
+        font-size: 0.9rem;
+    }
+
+    .seance-card-button {
+        width: 100%;
+        padding: 12px 10px;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .seances-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .seances-filter-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+}
+
+@media (max-width: 600px) {
+    .seances-filters-panel {
+        padding: 18px 14px;
+    }
+
+    .seances-filters-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .seances-filters {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .seances-filter-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-column: auto;
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .seances-filter-button,
+    .seances-reset-button {
+        width: 100%;
+        padding: 0 10px;
+        font-size: 0.68rem;
+    }
+}
+
+@media (max-width: 380px) {
+    .seances-page {
+        width: 94%;
+    }
+}
+
+/* Accessibilité clavier */
+.seances-filter-group select:focus-visible,
+.seances-filter-button:focus-visible,
+.seances-reset-button:focus-visible,
+.seances-pagination a:focus-visible,
+.seance-card-button:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 3px;
+}
+/* =========================================
+   FILTRES DE L'HISTORIQUE
+========================================= */
+
+.seances-filters-panel {
+    margin-bottom: 30px;
+    padding: 22px;
+    background: linear-gradient(145deg, var(--color-card), var(--color-background));
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-card);
+}
+
+.seances-filters-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.seances-filters-heading h2 {
+    margin: 0;
+    color: var(--color-primary-light);
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 1.8px;
+}
+
+.seances-filters-heading > span {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.seances-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 14px;
+}
+
+.seances-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.seances-filter-group label {
+    color: var(--color-text-muted);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+}
+
+.seances-filter-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 36px 0 12px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-small);
+    outline: none;
+    background-color: var(--color-card-light);
+    color: var(--color-text);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.seances-filter-group select:hover {
+    border-color: var(--border-blue);
+}
+
+.seances-filter-group select:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-blue);
+}
+
+.seances-filter-group select option {
+    background: var(--color-card);
+    color: var(--color-text);
+}
+
+.seances-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.seances-filter-button,
+.seances-reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 16px;
+    border-radius: var(--radius-small);
+    font-size: 0.72rem;
+    font-weight: 900;
+    letter-spacing: 0.8px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.seances-filter-button {
+    border: 1px solid transparent;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+    color: white;
+}
+
+.seances-filter-button:hover {
+    box-shadow: var(--shadow-blue);
+    transform: translateY(-2px);
+}
+
+.seances-reset-button {
+    border: 1px solid var(--border-default);
+    background: var(--color-card-light);
+    color: var(--color-text-muted);
+}
+
+.seances-reset-button:hover {
+    border-color: var(--border-blue);
+    color: var(--color-primary-light);
+    box-shadow: var(--shadow-blue);
+}

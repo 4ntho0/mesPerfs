@@ -1,7 +1,8 @@
+
 {% extends 'base.html.twig' %}
 
 {% block title %}
-    Séance du {{ seance.date|date('d/m/Y') }}
+    Séance du {{ seance.date|date('d/m/Y') }} - MesPerfs
 {% endblock %}
 
 {% block stylesheets %}
@@ -10,156 +11,320 @@
     <link rel="stylesheet" href="{{ asset('css/view_seance.css') }}">
 {% endblock %}
 
-
-
 {% block body %}
+
     {% include 'partials/_home_header.html.twig' %}
-<div class="seance-detail-container">
 
-    <div class="seance-detail-header">
+    <main class="seance-view-container">
 
-        <h1>
-            Séance du {{ seance.date|date('d/m/Y') }}
-        </h1>
+        {# =========================================
+           EN-TÊTE
+        ========================================= #}
 
-        <div class="seance-detail-info">
+        <div class="seance-topbar">
+            <a href="{{ path('app_seances') }}" class="seance-back">
+                <span>←</span> Retour à l'historique
+            </a>
 
-            <span>
-                Début :
-                {{ seance.heureDebut|date('H:i') }}
+            <span class="seance-reference">
+                SÉANCE #{{ seance.id }}
             </span>
-
-            {% if seance.heureFin is not null %}
-
-                <span>
-                    Fin :
-                    {{ seance.heureFin|date('H:i') }}
-                </span>
-
-            {% else %}
-
-                <span>
-                    Séance en cours
-                </span>
-
-            {% endif %}
-
         </div>
 
-    </div>
+        <section class="seance-hero">
 
+            <div class="seance-hero-content">
 
-    {# ====================================================== #}
-    {# GROUPES MUSCULAIRES                                    #}
-    {# ====================================================== #}
+                <span class="seance-eyebrow">
+                    RAPPORT D'ENTRAÎNEMENT
+                </span>
 
-    {% for muscleSeance in seance.muscleSeances %}
+                <h1>
+                    Séance du {{ seance.date|date('d/m/Y') }}
+                </h1>
 
-        <section class="muscle-section">
+                <div class="seance-meta">
 
-            <h2>
-                {{ muscleSeance.idMuscleReference.nom }}
-            </h2>
+                    <span>
+                        <span class="meta-icon">◷</span>
+                        Début : {{ seance.heureDebut|date('H:i') }}
+                    </span>
 
-
-            {# ================================================== #}
-            {# EXERCICES                                           #}
-            {# ================================================== #}
-
-            {% for exerciceSeance in muscleSeance.exerciceSeances %}
-
-                <div class="exercice-card">
-
-                    <div class="exercice-header">
-
-                        <h3>
-                            {{ exerciceSeance.idExerciceReference.nom }}
-                        </h3>
-
+                    {% if seance.heureFin %}
                         <span>
-                            {{ exerciceSeance.xpGagnee }} XP
+                            <span class="meta-icon">◷</span>
+                            Fin : {{ seance.heureFin|date('H:i') }}
                         </span>
+                    {% endif %}
 
+                </div>
+
+            </div>
+
+            <div class="seance-status">
+
+                {% if seance.heureFin is null %}
+
+                    <span class="status-indicator ongoing"></span>
+                    EN COURS
+
+                {% elseif seance.clotureeAutomatiquement %}
+
+                    <span class="status-indicator automatic"></span>
+                    CLÔTURÉE AUTOMATIQUEMENT
+
+                {% else %}
+
+                    <span class="status-indicator completed"></span>
+                    TERMINÉE
+
+                {% endif %}
+
+            </div>
+
+        </section>
+
+
+        {# =========================================
+           STATISTIQUES
+        ========================================= #}
+
+        <section class="seance-stats">
+
+            <article class="stat-card stat-xp">
+                <div class="stat-icon">✦</div>
+
+                <div class="stat-content">
+                    <span>EXPÉRIENCE GAGNÉE</span>
+                    <strong>+{{ seance.xpGagnee ?? 0 }} XP</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">◈</div>
+
+                <div class="stat-content">
+                    <span>GROUPES MUSCULAIRES</span>
+                    <strong>{{ seance.muscleSeances|length }}</strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">⌁</div>
+
+                <div class="stat-content">
+                    <span>EXERCICES</span>
+                    <strong>
+                        {% set totalExercices = 0 %}
+                        {% for muscle in seance.muscleSeances %}
+                            {% set totalExercices = totalExercices + muscle.exerciceSeances|length %}
+                        {% endfor %}
+                        {{ totalExercices }}
+                    </strong>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">▤</div>
+
+                <div class="stat-content">
+                    <span>SÉRIES RÉALISÉES</span>
+                    <strong>
+                        {% set totalSeries = 0 %}
+                        {% for muscle in seance.muscleSeances %}
+                            {% for exercice in muscle.exerciceSeances %}
+                                {% set totalSeries = totalSeries + exercice.series|length %}
+                            {% endfor %}
+                        {% endfor %}
+                        {{ totalSeries }}
+                    </strong>
+                </div>
+            </article>
+
+        </section>
+
+
+        {# =========================================
+           DÉTAIL DE L'ENTRAÎNEMENT
+        ========================================= #}
+
+        <section class="seance-workout">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">DÉTAILS</span>
+                    <h2>Entraînement réalisé</h2>
+                </div>
+
+                <span class="section-count">
+                    {{ seance.muscleSeances|length }} GROUPES
+                </span>
+            </div>
+
+
+            {% for muscleSeance in seance.muscleSeances %}
+
+                <section class="muscle-block">
+
+                    <div class="muscle-heading">
+                        <div class="muscle-heading-info">
+                            <span class="muscle-number">
+                                {{ '%02d'|format(loop.index) }}
+                            </span>
+
+                            <h3>
+                                {{ muscleSeance.idMuscleReference.nom }}
+                            </h3>
+                        </div>
+
+                        <span class="muscle-exercise-count">
+                            {{ muscleSeance.exerciceSeances|length }}
+                            exercice(s)
+                        </span>
                     </div>
 
 
-                    {# ============================================== #}
-                    {# SERIES                                           #}
-                    {# ============================================== #}
+                    <div class="exercise-list">
 
-                    <div class="series-list">
+                        {% for exerciceSeance in muscleSeance.exerciceSeances %}
 
-                        {% for serie in exerciceSeance.series %}
+                            <details class="exercise-card">
 
-                            <div class="serie-row">
+                                <summary class="exercise-summary">
 
-                                <span>
-                                    Série {{ serie.ordre }}
-                                </span>
+                                    <div class="exercise-title">
 
-                                <span>
-                                    {{ serie.repetition }} reps
-                                </span>
+                                        <span class="exercise-number">
+                                            {{ loop.index }}
+                                        </span>
 
-                                <span>
-                                    {{ serie.poids }} kg
-                                </span>
+                                        <div>
+                                            <h4>
+                                                {{ exerciceSeance.idExerciceReference.nom }}
+                                            </h4>
 
-                                <span>
-                                    +{{ serie.xpGagnee }} XP
-                                </span>
+                                            <span class="exercise-subtitle">
+                                                {{ exerciceSeance.series|length }}
+                                                série(s) réalisée(s)
+                                            </span>
+                                        </div>
 
-                            </div>
+                                    </div>
+
+                                    <div class="exercise-summary-right">
+
+                                        <span class="exercise-xp">
+                                            +{{ exerciceSeance.xpGagnee ?? 0 }} XP
+                                        </span>
+
+                                        <span class="exercise-chevron">⌄</span>
+
+                                    </div>
+
+                                </summary>
+
+
+                                <div class="exercise-details">
+
+                                    {% if exerciceSeance.series|length > 0 %}
+
+                                        <div class="series-table">
+
+                                            <div class="series-table-header">
+                                                <span>SÉRIE</span>
+                                                <span>RÉPÉTITIONS</span>
+                                                <span>CHARGE</span>
+                                                <span>XP</span>
+                                            </div>
+
+                                            {% for serie in exerciceSeance.series %}
+
+                                                <div class="series-row">
+
+                                                    <span class="series-order">
+                                                        {{ serie.ordre }}
+                                                    </span>
+
+                                                    <span>
+                                                        {{ serie.repetition }} reps
+                                                    </span>
+
+                                                    <span class="series-weight">
+                                                        {{ serie.poids }} kg
+                                                    </span>
+
+                                                    <span class="series-xp">
+                                                        +{{ serie.xpGagnee }} XP
+                                                    </span>
+
+                                                </div>
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    {% else %}
+
+                                        <p class="exercise-empty">
+                                            Aucune série enregistrée pour cet exercice.
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </details>
 
                         {% else %}
 
-                            <p>
-                                Aucune série.
+                            <p class="exercise-empty">
+                                Aucun exercice enregistré.
                             </p>
 
                         {% endfor %}
 
                     </div>
 
+                </section>
+
+            {% else %}
+
+                <div class="seance-empty">
+                    <span>◇</span>
+                    <h3>Aucun exercice enregistré</h3>
+                    <p>Cette séance ne contient aucun groupe musculaire.</p>
                 </div>
 
             {% endfor %}
 
         </section>
 
-    {% else %}
 
-        <p>
-            Aucun exercice dans cette séance.
-        </p>
+        {# =========================================
+           RÉCOMPENSE FINALE
+        ========================================= #}
 
-    {% endfor %}
+        <section class="seance-reward">
 
+            <div class="reward-icon">✦</div>
 
-    {# ====================================================== #}
-    {# TOTAL                                                  #}
-    {# ====================================================== #}
+            <div class="reward-content">
+                <span>RÉCOMPENSE DE LA SÉANCE</span>
+                <h2>Expérience acquise</h2>
+                <p>Chaque entraînement vous rapproche du prochain rang.</p>
+            </div>
 
-    <div class="seance-total">
+            <strong>+{{ seance.xpGagnee ?? 0 }} XP</strong>
 
-        <h2>
-            XP gagnée
-        </h2>
-
-        <strong>
-            {{ seance.xpGagnee ?? 0 }} XP
-        </strong>
-
-    </div>
+        </section>
 
 
-    <a
-        href="{{ path('app_seances') }}"
-        class="back-button"
-    >
-        ← Retour à mes séances
-    </a>
+        <div class="seance-footer">
+            <a href="{{ path('app_seances') }}" class="back-button">
+                ← Retour à mes séances
+            </a>
+        </div>
 
-</div>
+    </main>
 
 {% endblock %}

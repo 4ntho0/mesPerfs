@@ -6,7 +6,7 @@
 .add-seance-container {
     width: min(1100px, 94%);
     margin: 40px auto 70px;
-    color: #e8edf5;
+    color: var(--color-text);
 }
 
 
@@ -21,10 +21,11 @@
     gap: 20px;
     padding: 28px;
     margin-bottom: 30px;
-    background: rgba(10, 17, 30, 0.94);
-    border: 1px solid #087cff;
-    border-radius: 12px;
-    box-shadow: 0 0 18px rgba(0, 123, 255, 0.15);
+
+    background: linear-gradient(145deg, var(--color-card), #0d1626);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow-blue);
 }
 
 .seance-eyebrow,
@@ -32,7 +33,7 @@
 .card-eyebrow,
 .exercice-label {
     display: block;
-    color: #168bff;
+    color: var(--color-primary-light);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 2px;
@@ -40,7 +41,7 @@
 
 .seance-header-info h1 {
     margin: 8px 0;
-    color: #ffffff;
+    color: var(--color-text);
     font-size: 2rem;
     font-weight: 900;
     letter-spacing: 2px;
@@ -48,12 +49,12 @@
 
 .seance-header-info p {
     margin: 0;
-    color: #aab8ca;
+    color: var(--color-text-muted);
 }
 
 .seance-separator {
     margin: 0 8px;
-    color: #168bff;
+    color: var(--color-primary);
 }
 
 .seance-status {
@@ -61,10 +62,12 @@
     align-items: center;
     gap: 9px;
     padding: 10px 15px;
-    color: #54e6a1;
-    background: rgba(30, 180, 110, 0.10);
-    border: 1px solid rgba(84, 230, 161, 0.35);
-    border-radius: 6px;
+
+    color: var(--color-success);
+    background: rgba(66, 189, 131, 0.10);
+    border: 1px solid rgba(66, 189, 131, 0.35);
+    border-radius: var(--radius-small);
+
     font-size: 0.75rem;
     font-weight: 800;
     white-space: nowrap;
@@ -73,9 +76,9 @@
 .status-indicator {
     width: 8px;
     height: 8px;
-    background: #54e6a1;
+    background: var(--color-success);
     border-radius: 50%;
-    box-shadow: 0 0 10px #54e6a1;
+    box-shadow: 0 0 10px rgba(66, 189, 131, 0.7);
 }
 
 
@@ -90,9 +93,16 @@
 .seance-finished-panel {
     padding: 25px;
     margin-bottom: 25px;
-    background: rgba(10, 17, 30, 0.94);
-    border: 1px solid rgba(22, 139, 255, 0.55);
-    border-radius: 10px;
+
+    background: linear-gradient(145deg, var(--color-card), #0d1626);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+}
+
+.add-muscle-panel,
+.finish-seance-panel {
+    border-color: var(--border-blue);
 }
 
 .section-heading {
@@ -101,7 +111,7 @@
 
 .section-heading h2 {
     margin: 7px 0 0;
-    color: #ffffff;
+    color: var(--color-text);
     font-size: 1.25rem;
     font-weight: 900;
     letter-spacing: 1px;
@@ -124,55 +134,71 @@
     width: 100%;
     min-width: 0;
     padding: 13px 15px;
-    color: #ffffff;
-    background: #111d30;
-    border: 1px solid #34465f;
-    border-radius: 6px;
+
+    color: var(--color-text);
+    background: var(--color-background);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-small);
+
     outline: none;
+    font-family: inherit;
     font-size: 0.9rem;
+    transition: 0.2s ease;
 }
 
 .add-muscle-form select:focus,
 .add-exercice-form select:focus,
 .serie-input input:focus {
-    border-color: #168bff;
-    box-shadow: 0 0 10px rgba(22, 139, 255, 0.2);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(50, 143, 255, 0.12);
 }
 
-.add-muscle-form option,
-.add-exercice-form option {
-    color: #ffffff;
-    background: #111d30;
+.add-muscle-form select option,
+.add-exercice-form select option {
+    color: var(--color-text);
+    background: var(--color-card);
 }
 
 .serie-input input::placeholder {
-    color: #718198;
+    color: var(--color-text-muted);
 }
 
 
 /* =========================================
-   BOUTONS BLEUS
+   BOUTONS PRINCIPAUX
 ========================================= */
 
 .btn-add,
-.btn-add-serie {
+.btn-add-serie,
+.btn-finish {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
     padding: 13px 18px;
-    color: #ffffff;
-    background: linear-gradient(135deg, #087cff, #0052b8);
-    border: 1px solid #168bff;
-    border-radius: 6px;
+
+    color: white;
+    background: linear-gradient(135deg, #1675df, #249bff);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
     font-size: 0.78rem;
     font-weight: 900;
     letter-spacing: 0.5px;
     white-space: nowrap;
+
     cursor: pointer;
-    transition: 0.2s ease;
+    transition: 0.25s ease;
 }
 
 .btn-add:hover,
-.btn-add-serie:hover {
-    background: #168bff;
-    box-shadow: 0 0 15px rgba(22, 139, 255, 0.4);
+.btn-add-serie:hover,
+.btn-finish:hover {
+    color: white;
+    background: linear-gradient(135deg, #2589f5, #48adff);
+    box-shadow: var(--shadow-blue);
     transform: translateY(-2px);
 }
 
@@ -182,7 +208,7 @@
 ========================================= */
 
 .muscle-card {
-    border-left: 4px solid #168bff;
+    border-left: 4px solid var(--color-primary);
 }
 
 .muscle-card-header {
@@ -190,27 +216,29 @@
     justify-content: space-between;
     align-items: center;
     gap: 15px;
+
     padding-bottom: 18px;
     margin-bottom: 20px;
-    border-bottom: 1px solid rgba(22, 139, 255, 0.3);
+
+    border-bottom: 1px solid var(--border-default);
 }
 
 .muscle-card-header h2 {
     margin: 7px 0 0;
-    color: #ffffff;
+    color: var(--color-text);
     font-size: 1.5rem;
     font-weight: 900;
     text-transform: uppercase;
+}
+
+.add-exercice-form {
+    margin-bottom: 22px;
 }
 
 
 /* =========================================
    EXERCICES
 ========================================= */
-
-.add-exercice-form {
-    margin-bottom: 22px;
-}
 
 .exercice-list {
     display: flex;
@@ -220,9 +248,16 @@
 
 .exercice-card {
     padding: 20px;
-    background: rgba(20, 32, 50, 0.85);
-    border: 1px solid #30445e;
-    border-radius: 8px;
+
+    background: var(--color-card-light);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-medium);
+
+    transition: border-color 0.2s ease;
+}
+
+.exercice-card:hover {
+    border-color: var(--border-blue);
 }
 
 .exercice-card-header {
@@ -235,7 +270,7 @@
 
 .exercice-card-header h3 {
     margin: 6px 0 0;
-    color: #ffffff;
+    color: var(--color-text);
     font-size: 1.1rem;
     font-weight: 800;
 }
@@ -247,6 +282,8 @@
 
 .series-list {
     margin-bottom: 18px;
+    overflow: hidden;
+    border-radius: var(--radius-small);
 }
 
 .series-heading,
@@ -259,9 +296,10 @@
 }
 
 .series-heading {
-    color: #168bff;
-    background: rgba(0, 0, 0, 0.25);
-    border-bottom: 1px solid rgba(22, 139, 255, 0.4);
+    color: var(--color-primary-light);
+    background: rgba(50, 143, 255, 0.08);
+    border-bottom: 1px solid var(--border-blue);
+
     font-size: 0.7rem;
     font-weight: 900;
     letter-spacing: 1px;
@@ -269,8 +307,11 @@
 
 .serie-row {
     grid-template-columns: 0.5fr 1.5fr 1fr auto;
-    color: #dce5f2;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    color: var(--color-text);
+    background: rgba(11, 20, 34, 0.35);
+    border-bottom: 1px solid var(--border-default);
+
     font-size: 0.9rem;
 }
 
@@ -283,14 +324,19 @@
 }
 
 .serie-number {
-    color: #168bff;
+    color: var(--color-primary-light);
     font-weight: 900;
+}
+
+.serie-weight {
+    color: var(--color-gold);
+    font-weight: 800;
 }
 
 .empty-series,
 .empty-exercices {
     padding: 12px;
-    color: #8d9cb0;
+    color: var(--color-text-muted);
     font-size: 0.85rem;
     font-style: italic;
 }
@@ -304,8 +350,9 @@
     display: flex;
     align-items: flex-end;
     gap: 12px;
+
     padding-top: 17px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid var(--border-default);
 }
 
 .serie-input {
@@ -316,7 +363,8 @@
 .serie-input label {
     display: block;
     margin-bottom: 7px;
-    color: #168bff;
+
+    color: var(--color-primary-light);
     font-size: 0.68rem;
     font-weight: 900;
     letter-spacing: 1px;
@@ -334,20 +382,21 @@
 .empty-muscles {
     padding: 40px 20px;
     margin-bottom: 25px;
+
     text-align: center;
-    background: rgba(10, 17, 30, 0.85);
-    border: 1px dashed #34516f;
-    border-radius: 10px;
+    background: var(--color-card);
+    border: 1px dashed var(--border-blue);
+    border-radius: var(--radius-medium);
 }
 
 .empty-muscles h3 {
-    color: #168bff;
+    color: var(--color-primary-light);
     font-size: 1rem;
     letter-spacing: 1px;
 }
 
 .empty-muscles p {
-    color: #aab8ca;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
@@ -362,23 +411,18 @@
     align-items: center;
     gap: 30px;
     padding: 28px;
-    background: rgba(10, 17, 30, 0.94);
-    border: 1px solid rgba(22, 139, 255, 0.55);
-    border-radius: 10px;
-    box-shadow: 0 0 18px rgba(0, 123, 255, 0.08);
+
+    border-color: var(--border-blue);
+    box-shadow: var(--shadow-card);
 }
 
 .finish-seance-info {
     flex: 1;
 }
 
-.finish-seance-panel .section-eyebrow {
-    color: #168bff;
-}
-
 .finish-seance-panel h2 {
     margin: 7px 0;
-    color: #ffffff;
+    color: var(--color-text);
     font-size: 1.2rem;
     font-weight: 900;
     letter-spacing: 1px;
@@ -386,27 +430,12 @@
 
 .finish-seance-panel p {
     margin: 8px 0 0;
-    color: #aab8ca;
+    color: var(--color-text-muted);
     font-size: 0.85rem;
 }
 
 .btn-finish {
     padding: 15px 22px;
-    color: #ffffff;
-    background: linear-gradient(135deg, #087cff, #0052b8);
-    border: 1px solid #168bff;
-    border-radius: 6px;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.btn-finish:hover {
-    background: #168bff;
-    box-shadow: 0 0 15px rgba(22, 139, 255, 0.4);
-    transform: translateY(-2px);
 }
 
 
@@ -420,11 +449,11 @@
     align-items: center;
     gap: 30px;
     padding: 24px 28px;
-    background: rgba(25, 12, 19, 0.88);
-    border: 1px solid rgba(255, 80, 80, 0.35);
-    border-left: 4px solid #d93636;
-    border-radius: 10px;
-    box-shadow: 0 0 15px rgba(255, 60, 60, 0.04);
+
+    background: linear-gradient(145deg, rgba(224, 82, 82, 0.07), var(--color-card));
+    border: 1px solid rgba(224, 82, 82, 0.3);
+    border-left: 4px solid var(--color-danger);
+    box-shadow: var(--shadow-card);
 }
 
 .cancel-seance-info {
@@ -433,7 +462,7 @@
 
 .cancel-eyebrow {
     display: block;
-    color: #ff6262;
+    color: var(--color-danger);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 1.8px;
@@ -441,7 +470,7 @@
 
 .cancel-seance-panel h2 {
     margin: 7px 0;
-    color: #e9edf4;
+    color: var(--color-text);
     font-size: 1.05rem;
     font-weight: 900;
     letter-spacing: 1px;
@@ -450,7 +479,7 @@
 .cancel-seance-panel p {
     max-width: 650px;
     margin: 8px 0 0;
-    color: #9c8790;
+    color: var(--color-text-muted);
     font-size: 0.82rem;
     line-height: 1.6;
 }
@@ -461,23 +490,27 @@
 
 .btn-cancel {
     padding: 12px 18px;
-    color: #ff7777;
-    background: rgba(180, 35, 45, 0.10);
-    border: 1px solid rgba(255, 80, 80, 0.4);
-    border-radius: 6px;
+
+    color: var(--color-danger);
+    background: rgba(224, 82, 82, 0.08);
+    border: 1px solid rgba(224, 82, 82, 0.4);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
     font-size: 0.75rem;
     font-weight: 900;
     letter-spacing: 0.5px;
     white-space: nowrap;
+
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .btn-cancel:hover {
-    color: #ffffff;
-    background: #b92d38;
-    border-color: #ff6262;
-    box-shadow: 0 0 13px rgba(255, 60, 60, 0.25);
+    color: white;
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    box-shadow: 0 0 13px rgba(224, 82, 82, 0.25);
     transform: translateY(-2px);
 }
 
@@ -490,24 +523,28 @@
     display: flex;
     justify-content: center;
     align-items: center;
+
     width: 34px;
     height: 34px;
     padding: 0;
-    color: #ff6262;
-    background: rgba(255, 60, 60, 0.08);
-    border: 1px solid rgba(255, 80, 80, 0.4);
-    border-radius: 6px;
+
+    color: var(--color-danger);
+    background: rgba(224, 82, 82, 0.08);
+    border: 1px solid rgba(224, 82, 82, 0.35);
+    border-radius: var(--radius-small);
+
     font-size: 1.5rem;
     line-height: 1;
+
     cursor: pointer;
     transition: 0.2s ease;
 }
 
 .btn-delete:hover {
-    color: #ffffff;
-    background: #d93636;
-    border-color: #ff5555;
-    box-shadow: 0 0 12px rgba(255, 60, 60, 0.35);
+    color: white;
+    background: var(--color-danger);
+    border-color: var(--color-danger);
+    box-shadow: 0 0 12px rgba(224, 82, 82, 0.3);
 }
 
 .btn-delete-small {
@@ -521,16 +558,32 @@
    SÉANCE TERMINÉE
 ========================================= */
 
+.seance-finished-panel {
+    border-color: rgba(66, 189, 131, 0.35);
+}
+
 .seance-finished-panel h1 {
     margin: 0 0 10px;
-    color: #168bff;
+    color: var(--color-success);
     font-size: 1.6rem;
     font-weight: 900;
 }
 
 .seance-finished-panel p {
     margin: 0;
-    color: #aab8ca;
+    color: var(--color-text-muted);
+}
+
+
+/* =========================================
+   FOCUS ET ACCESSIBILITÉ
+========================================= */
+
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--color-primary-light);
+    outline-offset: 3px;
 }
 
 
@@ -600,5 +653,26 @@
 
     .cancel-seance-form {
         width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .seance-header-panel {
+        padding: 20px;
+    }
+
+    .seance-header-info h1 {
+        font-size: 1.25rem;
+    }
+
+    .series-heading,
+    .serie-row {
+        gap: 5px;
+        font-size: 0.72rem;
+    }
+
+    .serie-row {
+        padding: 9px 5px;
     }
 }

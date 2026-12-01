@@ -203,15 +203,17 @@ class SeanceController extends AbstractController
         return $this->redirectToRoute('app_home');
     }
 
+   
     /**
-     * Liste des séances du joueur
+     * Historique des séances du joueur
      */
     #[Route('/seances', name: 'app_seances')]
-    public function index(
+        public function index(
         SeanceRepository $seanceRepository,
+        MuscleReferenceRepository $muscleReferenceRepository,
         Request $request,
         PlayerHeaderService $playerHeaderService
-    ): Response {
+        ): Response {
 
         $user = $this->getUser();
 
@@ -219,23 +221,187 @@ class SeanceController extends AbstractController
             return $this->redirectToRoute('app_login');
         }
 
-        $limit = 10;
+        
+        // -----------------------------------------
+        // 1. RÉCUPÉRATION DES FILTRES
+        // -----------------------------------------
 
+        $periode = $request->query->get('periode', 'tout');
+        $muscleParam = $request->query->get('muscle', '');
+        $ordre = $request->query->get('ordre', 'DESC');
+
+        // Sécuriser les valeurs reçues
+        if (!in_array($periode, ['tout', '7', '30', 'annee'], true)) {
+            $periode = 'tout';
+        }
+
+        if (!in_array($ordre, ['ASC', 'DESC'], true)) {
+            $ordre = 'DESC';
+        }
+
+        $muscleId = null;
+
+        if (is_string($muscleParam) && ctype_digit($muscleParam) && (int) $muscleParam > 0) {
+            $muscleId = (int) $muscleParam;
+        }
+
+        // Date de début selon la période
+        $dateDebut = match ($periode) {
+            '7' => new \DateTimeImmutable('-6 days midnight'),
+            '30' => new \DateTimeImmutable('-29 days midnight'),
+            'annee' => new \DateTimeImmutable('first day of January this year'),
+            default => null,
+        };
+
+        // -----------------------------------------
+        // 2. PAGINATION AVEC FILTRES
+        // -----------------------------------------
+
+        $limit = 10;
         $page = max(1, $request->query->getInt('page', 1));
 
-        $totalSeances = $seanceRepository->countByUser($user);
+        $totalSeances = $seanceRepository->countFilteredTerminees(
+            $user,
+            $dateDebut,
+            $muscleId
+        );
 
         $totalPages = max(1, (int) ceil($totalSeances / $limit));
-
         $page = min($page, $totalPages);
 
-        $seances = $seanceRepository->findPaginatedByUser(
+        $seances = $seanceRepository->findFilteredTerminees(
             $user,
+            $dateDebut,
+            $muscleId,
+            $ordre,
             $page,
             $limit
         );
 
-        $stats = $seanceRepository->getStatsByUser($user);
+        // Liste des muscles disponibles
+        $musclesDisponibles = $muscleReferenceRepository->findAll();
+
+
+        // -----------------------------------------
+        // 2. STATISTIQUES GLOBALES
+        // -----------------------------------------
+
+        $stats = $seanceRepository->getStatsTermineesByUser($user);
+
+        // -----------------------------------------
+        // 3. SÉLECTION DU MOIS
+        // -----------------------------------------
+
+        $moisParam = $request->query->get('mois');
+
+        $moisSelectionne = null;
+
+        if (
+            is_string($moisParam)
+            && preg_match('/^\d{4}-\d{2}$/', $moisParam)
+        ) {
+            $dateCandidate = \DateTimeImmutable::createFromFormat(
+                '!Y-m',
+                $moisParam
+            );
+
+            if (
+                $dateCandidate !== false
+                && $dateCandidate->format('Y-m') === $moisParam
+            ) {
+                $moisSelectionne = $dateCandidate;
+            }
+        }
+
+        // Par défaut : mois actuel
+        if ($moisSelectionne === null) {
+            $moisSelectionne = new \DateTimeImmutable('first day of this month');
+        }
+
+        $debutMois = $moisSelectionne->setTime(0, 0, 0);
+
+        $finMois = $debutMois->modify('+1 month');
+
+        // -----------------------------------------
+        // 4. SÉANCES DU MOIS POUR LE CALENDRIER
+        // -----------------------------------------
+
+        $seancesDuMois = $seanceRepository->findTermineesBetweenDates(
+            $user,
+            $debutMois,
+            $finMois
+        );
+
+        // Nombre de séances par jour
+        $seancesParJour = [];
+
+        foreach ($seancesDuMois as $seance) {
+
+            $jour = $seance->getDate()->format('Y-m-d');
+
+            if (!isset($seancesParJour[$jour])) {
+                $seancesParJour[$jour] = 0;
+            }
+
+            $seancesParJour[$jour]++;
+        }
+
+        // -----------------------------------------
+        // 5. CONSTRUCTION DU CALENDRIER
+        // -----------------------------------------
+
+        $nombreJours = (int) $debutMois->format('t');
+
+        // 0 = lundi, 6 = dimanche
+        $decalageDebut = (int) $debutMois->format('N') - 1;
+
+        $joursCalendrier = [];
+
+        for ($i = 0; $i < $decalageDebut; $i++) {
+            $joursCalendrier[] = null;
+        }
+
+        for ($jour = 1; $jour <= $nombreJours; $jour++) {
+
+            $dateJour = $debutMois->setDate(
+                (int) $debutMois->format('Y'),
+                (int) $debutMois->format('m'),
+                $jour
+            );
+
+            $dateCle = $dateJour->format('Y-m-d');
+
+            $joursCalendrier[] = [
+                'numero' => $jour,
+                'date' => $dateCle,
+                'nombreSeances' => $seancesParJour[$dateCle] ?? 0,
+                'entraine' => isset($seancesParJour[$dateCle]),
+            ];
+        }
+
+        // Compléter la dernière semaine
+        while (count($joursCalendrier) % 7 !== 0) {
+            $joursCalendrier[] = null;
+        }
+
+        // -----------------------------------------
+        // 6. NAVIGATION ENTRE LES MOIS
+        // -----------------------------------------
+
+        $moisPrecedent = $debutMois
+            ->modify('-1 month')
+            ->format('Y-m');
+
+        $moisSuivant = $debutMois
+            ->modify('+1 month')
+            ->format('Y-m');
+
+        $moisActuel = (new \DateTimeImmutable('first day of this month'))
+            ->format('Y-m');
+
+        // -----------------------------------------
+        // 7. EN-TÊTE DU JOUEUR
+        // -----------------------------------------
 
         $headerData = $playerHeaderService->getHeaderData($user);
 
@@ -243,14 +409,36 @@ class SeanceController extends AbstractController
             'seance/index.html.twig',
             array_merge([
                 'user' => $user,
+
+                // Historique
                 'seances' => $seances,
                 'page' => $page,
                 'totalPages' => $totalPages,
                 'totalSeances' => $totalSeances,
+
+                // Statistiques
                 'stats' => $stats,
+
+                // Calendrier
+                'moisSelectionne' => $debutMois,
+                'moisPrecedent' => $moisPrecedent,
+                'moisSuivant' => $moisSuivant,
+                'moisActuel' => $moisActuel,
+                'joursCalendrier' => $joursCalendrier,
+                'seancesParJour' => $seancesParJour,
+                'nombreJours' => $nombreJours,
+                'seancesDuMois' => $seancesDuMois,
+
+                // Filtres de l'historique
+                'periode' => $periode,
+                'muscleSelectionne' => $muscleId,
+                'ordre' => $ordre,
+                'musclesDisponibles' => $musclesDisponibles,
+
             ], $headerData)
         );
     }
+
 
     /**
      * Consulter une séance passée

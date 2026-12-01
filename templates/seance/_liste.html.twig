@@ -1,0 +1,412 @@
+
+{# STATISTIQUES GLOBALES #}
+{% set totalHeures = (stats.dureeMinutes / 60)|round(0, 'floor') %}
+{% set minutesRestantes = stats.dureeMinutes % 60 %}
+
+
+{# FILTRES DE L'HISTORIQUE #}
+<section class="seances-filters-panel">
+
+    <div class="seances-filters-heading">
+        <h2>FILTRER L'HISTORIQUE</h2>
+        <span>{{ totalSeances }} résultat(s)</span>
+    </div>
+
+    <form
+        method="get"
+        action="{{ path('app_seances') }}"
+        class="seances-filters"
+    >
+
+        <input
+            type="hidden"
+            name="mois"
+            value="{{ moisSelectionne|date('Y-m') }}"
+        >
+        <input type="hidden" name="vue" value="liste">
+
+        {# FILTRE PÉRIODE #}
+        <div class="seances-filter-group">
+
+            <label for="filtre-periode">PÉRIODE</label>
+
+            <select name="periode" id="filtre-periode">
+
+                <option value="tout" {% if periode == 'tout' %}selected{% endif %}>
+                    Toutes les périodes
+                </option>
+
+                <option value="7" {% if periode == '7' %}selected{% endif %}>
+                    7 derniers jours
+                </option>
+
+                <option value="30" {% if periode == '30' %}selected{% endif %}>
+                    30 derniers jours
+                </option>
+
+                <option value="annee" {% if periode == 'annee' %}selected{% endif %}>
+                    Année en cours
+                </option>
+
+            </select>
+
+        </div>
+
+        {# FILTRE MUSCLE #}
+        <div class="seances-filter-group">
+
+            <label for="filtre-muscle">GROUPE MUSCULAIRE</label>
+
+            <select name="muscle" id="filtre-muscle">
+
+                <option value="">
+                    Tous les muscles
+                </option>
+
+                {% for muscle in musclesDisponibles %}
+
+                    <option
+                        value="{{ muscle.id }}"
+                        {% if muscleSelectionne == muscle.id %}selected{% endif %}
+                    >
+                        {{ muscle.nom }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        {# FILTRE TRI #}
+        <div class="seances-filter-group">
+
+            <label for="filtre-ordre">ORDRE</label>
+
+            <select name="ordre" id="filtre-ordre">
+
+                <option value="DESC" {% if ordre == 'DESC' %}selected{% endif %}>
+                    Plus récentes
+                </option>
+
+                <option value="ASC" {% if ordre == 'ASC' %}selected{% endif %}>
+                    Plus anciennes
+                </option>
+
+            </select>
+
+        </div>
+
+        {# ACTIONS #}
+        <div class="seances-filter-actions">
+
+            <button type="submit" class="seances-filter-button">
+                FILTRER
+            </button>
+
+            <a
+                href="{{ path('app_seances', {
+                    mois: moisSelectionne|date('Y-m'),
+                    vue: 'liste'
+                }) }}"
+                class="seances-reset-button"
+            >
+                RÉINITIALISER
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+{# PAGINATION #}
+    {% if totalPages > 1 %}
+
+        <nav class="seances-pagination">
+
+            {% if page > 1 %}
+
+                <a href="{{ path('app_seances', {
+                    page: page - 1,
+                    mois: moisSelectionne|date('Y-m'),
+                    periode: periode,
+                    muscle: muscleSelectionne ?? '',
+                    ordre: ordre,
+                    vue: 'liste'
+                }) }}">
+                    ← PRÉCÉDENT
+                </a>
+
+            {% endif %}
+
+            <span>
+                PAGE {{ page }} / {{ totalPages }}
+            </span>
+
+            {% if page < totalPages %}
+
+                <a href="{{ path('app_seances', {
+                    page: page + 1,
+                    mois: moisSelectionne|date('Y-m'),
+                    periode: periode,
+                    muscle: muscleSelectionne ?? '',
+                    ordre: ordre,
+                    vue: 'liste'
+                }) }}">
+                    SUIVANT →
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    {% endif %}
+{# LISTE DES SÉANCES #}
+{% if seances is empty %}
+
+    <section class="seances-empty-panel">
+
+        {% if periode != 'tout' or muscleSelectionne is not null %}
+
+            <p>Aucune séance ne correspond à ces filtres.</p>
+
+        {% else %}
+
+            <p>Tu n'as encore effectué aucune séance.</p>
+
+        {% endif %}
+
+        <a href="{{ path('app_seance_new') }}" class="seances-add-button">
+            + AJOUTER UNE SÉANCE
+        </a>
+
+    </section>
+
+{% else %}
+
+    <div class="seances-list">
+
+        {% set dernierMois = null %}
+
+        {% for seance in seances %}
+
+            {% set moisActuel = seance.date|date('Y-m') %}
+
+            {# SÉPARATEUR MENSUEL #}
+            {% if dernierMois != moisActuel %}
+
+                {% set mois = {
+                    '01': 'JANVIER',
+                    '02': 'FÉVRIER',
+                    '03': 'MARS',
+                    '04': 'AVRIL',
+                    '05': 'MAI',
+                    '06': 'JUIN',
+                    '07': 'JUILLET',
+                    '08': 'AOÛT',
+                    '09': 'SEPTEMBRE',
+                    '10': 'OCTOBRE',
+                    '11': 'NOVEMBRE',
+                    '12': 'DÉCEMBRE'
+                } %}
+
+                <div class="seances-month-separator">
+
+                    <span class="seances-month-name">
+                        {{ mois[seance.date|date('m')] }}
+                        {{ seance.date|date('Y') }}
+                    </span>
+
+                    <div class="seances-month-line"></div>
+
+                </div>
+
+                {% set dernierMois = moisActuel %}
+
+            {% endif %}
+
+            {# NOMBRE D'EXERCICES #}
+            {% set nombreExercices = 0 %}
+
+            {% for muscleSeance in seance.muscleSeances %}
+                {% set nombreExercices = nombreExercices + muscleSeance.exerciceSeances|length %}
+            {% endfor %}
+
+            {# DURÉE DE LA SÉANCE #}
+            {% set dureeMinutes = 0 %}
+
+            {% if seance.heureFin is not null %}
+
+                {% set debutMinutes = seance.heureDebut|date('H') * 60 + seance.heureDebut|date('i') %}
+                {% set finMinutes = seance.heureFin|date('H') * 60 + seance.heureFin|date('i') %}
+
+                {% set dureeMinutes = finMinutes - debutMinutes %}
+
+                {% if dureeMinutes < 0 %}
+                    {% set dureeMinutes = dureeMinutes + 1440 %}
+                {% endif %}
+
+            {% endif %}
+
+            {% set heures = (dureeMinutes / 60)|round(0, 'floor') %}
+            {% set minutes = dureeMinutes % 60 %}
+
+            {# CARTE DE SÉANCE #}
+            <article class="seance-card">
+
+                <div class="seance-card-header">
+
+                    <div class="seance-card-heading">
+
+                        <div class="seance-muscles">
+
+                            {% for muscleSeance in seance.muscleSeances %}
+
+                                <span class="seance-muscle-name">
+                                    {{ muscleSeance.idMuscleReference.nom }}
+                                </span>
+
+                                {% if not loop.last %}
+                                    <span class="seance-muscle-separator">•</span>
+                                {% endif %}
+
+                            {% else %}
+
+                                <span class="seance-muscle-name">
+                                    AUCUN MUSCLE
+                                </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <div class="seance-date">
+                            {{ seance.date|date('d/m/Y') }}
+                        </div>
+
+                    </div>
+
+                    <div class="seance-status-wrapper">
+
+                        {% if seance.heureFin is null %}
+
+                            <span class="seance-status active">
+                                EN COURS
+                            </span>
+
+                        {% else %}
+
+                            <span class="seance-status finished">
+                                TERMINÉE
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {# INFORMATIONS PRINCIPALES #}
+                <div class="seance-details-panel">
+
+                    <div class="seance-detail">
+                        <span class="seance-detail-title">EXERCICES</span>
+                        <strong>{{ nombreExercices }}</strong>
+                    </div>
+
+                    <div class="seance-detail">
+
+                        <span class="seance-detail-title">DURÉE</span>
+
+                        <strong>
+                            {% if seance.heureFin is null %}
+                                En cours
+                            {% else %}
+                                {{ heures }}h {{ '%02d'|format(minutes) }}
+                            {% endif %}
+                        </strong>
+
+                    </div>
+
+                    <div class="seance-detail">
+                        <span class="seance-detail-title">XP GAGNÉE</span>
+                        <strong>{{ seance.xpGagnee ?? 0 }} XP</strong>
+                    </div>
+
+                </div>
+
+                {# ACTION #}
+                <div class="seance-card-footer">
+
+                    {% if seance.heureFin is null %}
+
+                        <a
+                            href="{{ path('app_seance_add', {id: seance.id}) }}"
+                            class="seance-card-button"
+                        >
+                            REPRENDRE LA SÉANCE →
+                        </a>
+
+                    {% else %}
+
+                        <a
+                            href="{{ path('app_seance_view', {id: seance.id}) }}"
+                            class="seance-card-button"
+                        >
+                            VOIR LA SÉANCE →
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </article>
+
+        {% endfor %}
+
+    </div>
+
+    {# PAGINATION #}
+    {% if totalPages > 1 %}
+
+        <nav class="seances-pagination">
+
+            {% if page > 1 %}
+
+                <a href="{{ path('app_seances', {
+                    page: page - 1,
+                    mois: moisSelectionne|date('Y-m'),
+                    periode: periode,
+                    muscle: muscleSelectionne ?? '',
+                    ordre: ordre,
+                    vue: 'liste'
+                }) }}">
+                    ← PRÉCÉDENT
+                </a>
+
+            {% endif %}
+
+            <span>
+                PAGE {{ page }} / {{ totalPages }}
+            </span>
+
+            {% if page < totalPages %}
+
+                <a href="{{ path('app_seances', {
+                    page: page + 1,
+                    mois: moisSelectionne|date('Y-m'),
+                    periode: periode,
+                    muscle: muscleSelectionne ?? '',
+                    ordre: ordre,
+                    vue: 'liste'
+                }) }}">
+                    SUIVANT →
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+    {% endif %}
+
+{% endif %}
