@@ -1,0 +1,79 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="admin-container">
+
+    <header class="admin-header">
+        <div>
+            <span class="admin-eyebrow">MESPERFS / ADMINISTRATION</span>
+            <h1>Centre de commandement</h1>
+            <p>Gestion et supervision de la plateforme.</p>
+        </div>
+
+        <a href="{{ path('app_home') }}" class="admin-back">
+            Retour à MesPerfs
+        </a>
+    </header>
+
+    <section class="admin-welcome">
+        <span>ESPACE ADMINISTRATEUR</span>
+        <h2>Bienvenue, {{ app.user.username }}</h2>
+        <p>Depuis cet espace, tu peux administrer l'ensemble de la plateforme.</p>
+    </section>
+
+    <section class="admin-section">
+        <h2>Gestion de la plateforme</h2>
+
+        <div class="admin-grid">
+
+            <a href="{{ path('admin_users') }}" class="admin-card">
+                <span class="admin-card-icon">👥</span>
+                <h3>Utilisateurs</h3>
+                <p>Comptes, rôles et sanctions.</p>
+            </a>
+
+            <a href="#" class="admin-card">
+                <span class="admin-card-icon">🏅</span>
+                <h3>Badges</h3>
+                <p>Créer et gérer les récompenses.</p>
+            </a>
+
+            <a href="#" class="admin-card">
+                <span class="admin-card-icon">⚔️</span>
+                <h3>Rangs</h3>
+                <p>Gérer les niveaux et progressions.</p>
+            </a>
+
+            <a href="{{ path('admin_muscles') }}" class="admin-card">
+                <span class="admin-card-icon">💪</span>
+                <h3>Muscles</h3>
+                <p>Gérer les muscles.</p>
+            </a>
+
+            <a href="{{ path('admin_exercices') }}" class="admin-card">
+                <span class="admin-card-icon">🏋️</span>
+                <h3>Exercices</h3>
+                <p>Gérer les exercices.</p>
+            </a>
+
+            <a href="#" class="admin-card">
+                <span class="admin-card-icon">📊</span>
+                <h3>Statistiques</h3>
+                <p>Consulter l'activité générale.</p>
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

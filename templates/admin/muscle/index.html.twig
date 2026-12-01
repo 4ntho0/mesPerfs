@@ -1,0 +1,145 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des muscles - Administration{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_muscles.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <div class="admin-muscles-page">
+
+        <div class="admin-page-header">
+            <div>
+                <span class="admin-eyebrow">ADMINISTRATION / RÉFÉRENTIEL</span>
+                <h1>Gestion des muscles</h1>
+                <p>Gérez les groupes musculaires disponibles dans MesPerfs.</p>
+            </div>
+            <a href="{{ path('admin_dashboard') }}" class="admin-back">
+                ← Administration
+            </a>
+            <a href="{{ path('admin_muscle_new') }}" class="btn-rpg">
+                + Ajouter un muscle
+            </a>
+        </div>
+
+        <div class="muscle-stats">
+            <div class="muscle-stat-card">
+                <span class="stat-label">MUSCLES RÉFÉRENCÉS</span>
+                <strong>{{ totalMuscles }}</strong>
+                <span class="stat-description">Groupes musculaires enregistrés</span>
+            </div>
+        </div>
+
+        <div class="muscle-list-card">
+
+            <div class="muscle-list-header">
+                <div>
+                    <h2>Référentiel musculaire</h2>
+                    <p>Liste des muscles disponibles sur la plateforme.</p>
+                </div>
+
+                <span class="muscle-count">{{ totalMuscles }} muscles</span>
+            </div>
+
+            <div class="muscle-search">
+                <input
+                    type="text"
+                    id="muscleSearch"
+                    placeholder="Rechercher un muscle..."
+                    autocomplete="off"
+                >
+            </div>
+
+            {% for message in app.flashes('success') %}
+                <div class="admin-alert success">{{ message }}</div>
+            {% endfor %}
+
+            {% for message in app.flashes('error') %}
+                <div class="admin-alert error">{{ message }}</div>
+            {% endfor %}
+
+            <div class="muscle-list" id="muscleList">
+
+                {% for muscle in muscles %}
+
+                    <div class="muscle-item" data-name="{{ muscle.nom|lower }}">
+
+                        <div class="muscle-item-info">
+                            <div class="muscle-icon">💪</div>
+
+                            <div>
+                                <strong>{{ muscle.nom }}</strong>
+                                <span>
+                                    {{ muscle.exerciceReferences|length }}
+                                    exercice(s) associé(s)
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="muscle-item-actions">
+
+                            <a
+                                href="{{ path('admin_muscle_edit', {id: muscle.id}) }}"
+                                class="muscle-action edit"
+                            >
+                                Modifier
+                            </a>
+
+                            <form
+                                method="post"
+                                action="{{ path('admin_muscle_delete', {id: muscle.id}) }}"
+                                onsubmit="return confirm('Voulez-vous vraiment supprimer ce muscle ?');"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="_token"
+                                    value="{{ csrf_token('delete_muscle_' ~ muscle.id) }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="muscle-action delete"
+                                >
+                                    Supprimer
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="muscle-empty">
+                        <span>💪</span>
+                        <h3>Aucun muscle référencé</h3>
+                        <p>Commencez par ajouter votre premier groupe musculaire.</p>
+                    </div>
+
+                {% endfor %}
+
+                <div class="muscle-no-result" id="muscleNoResult" hidden>
+                    Aucun muscle ne correspond à votre recherche.
+                </div>
+
+            </div>
+
+        </div>
+
+        <a href="{{ path('admin_dashboard') }}" class="admin-back-link">
+            ← Retour au tableau de bord
+        </a>
+
+    </div>
+
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/admin_muscles.js') }}" defer></script>
+{% endblock %}

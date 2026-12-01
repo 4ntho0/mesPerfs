@@ -1,0 +1,189 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pageTitle }} - Administration MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_exercices.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_exercice_form.css') }}">
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script src="{{ asset('js/admin_exercice_form.js') }}" defer></script>
+{% endblock %}
+
+{% block body %}
+
+<div class="admin-exercice-form-page">
+
+    <div class="admin-page-header">
+        <div>
+            <span class="admin-eyebrow">ADMINISTRATION / EXERCICES</span>
+            <h1>{{ pageTitle }}</h1>
+            <p>Configure les paramètres et les récompenses de cet exercice.</p>
+        </div>
+
+        <a href="{{ path('admin_exercices') }}" class="btn-rpg btn-rpg-secondary">
+            ← Retour aux exercices
+        </a>
+    </div>
+
+    {% for message in app.flashes('error') %}
+        <div class="admin-alert error">{{ message }}</div>
+    {% endfor %}
+
+    <form method="post" class="admin-exercice-form">
+
+        <input type="hidden" name="_token" value="{{ csrf_token('exercice_form') }}">
+
+        {# INFORMATIONS GÉNÉRALES #}
+
+        <section class="exercice-form-section">
+
+            <div class="exercice-form-section-header">
+                <span class="form-section-icon">🏋️</span>
+                <div>
+                    <h2>Informations générales</h2>
+                    <p>Identité et groupe musculaire de l'exercice.</p>
+                </div>
+            </div>
+
+            <div class="exercice-form-grid">
+
+                <div class="form-field form-field-full">
+                    <label for="nom">Nom de l'exercice</label>
+                    <input
+                        type="text"
+                        id="nom"
+                        name="nom"
+                        value="{{ exercice.nom ?? '' }}"
+                        placeholder="Ex : Développé couché"
+                        maxlength="255"
+                        required
+                    >
+                </div>
+
+                <div class="form-field form-field-full">
+                    <label for="muscle">Groupe musculaire</label>
+                    <select id="muscle" name="muscle" required>
+                        <option value="">Sélectionner un muscle</option>
+
+                        {% for muscle in muscles %}
+                            <option
+                                value="{{ muscle.id }}"
+                                {% if exercice.idMuscleReference and exercice.idMuscleReference.id == muscle.id %}selected{% endif %}
+                            >
+                                {{ muscle.nom }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+        {# PARAMÈTRES XP #}
+
+        <section class="exercice-form-section">
+
+            <div class="exercice-form-section-header">
+                <span class="form-section-icon">✨</span>
+                <div>
+                    <h2>Récompenses d'expérience</h2>
+                    <p>Définis les gains d'XP associés à cet exercice.</p>
+                </div>
+            </div>
+
+            <div class="exercice-form-grid">
+
+                <div class="form-field">
+                    <label for="xpParSerie">XP par série</label>
+                    <div class="input-with-suffix">
+                        <input
+                            type="number"
+                            id="xpParSerie"
+                            name="xpParSerie"
+                            min="0"
+                            value="{{ exercice.xpParSerie }}"
+                            required
+                        >
+                        <span>XP</span>
+                    </div>
+                    <small>Gain pour chaque série réalisée.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="xpParExercice">XP par exercice</label>
+                    <div class="input-with-suffix">
+                        <input
+                            type="number"
+                            id="xpParExercice"
+                            name="xpParExercice"
+                            min="0"
+                            value="{{ exercice.xpParExercice }}"
+                            required
+                        >
+                        <span>XP</span>
+                    </div>
+                    <small>Bonus lorsque l'exercice est terminé.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="xpParPR">XP par record personnel</label>
+                    <div class="input-with-suffix">
+                        <input
+                            type="number"
+                            id="xpParPR"
+                            name="xpParPR"
+                            min="0"
+                            value="{{ exercice.xpParPR }}"
+                            required
+                        >
+                        <span>XP</span>
+                    </div>
+                    <small>Bonus lors d'un nouveau record personnel.</small>
+                </div>
+
+                <div class="form-field">
+                    <label for="xpParChampion">XP par champion</label>
+                    <div class="input-with-suffix">
+                        <input
+                            type="number"
+                            id="xpParChampion"
+                            name="xpParChampion"
+                            min="0"
+                            value="{{ exercice.xpParChampion }}"
+                            required
+                        >
+                        <span>XP</span>
+                    </div>
+                    <small>Bonus associé au statut de champion.</small>
+                </div>
+
+            </div>
+
+        </section>
+
+        {# ACTIONS #}
+
+        <div class="exercice-form-actions">
+
+            <a href="{{ path('admin_exercices') }}" class="btn-rpg btn-rpg-secondary">
+                Annuler
+            </a>
+
+            <button type="submit" class="btn-rpg">
+                {{ exercice.id ? 'Enregistrer les modifications' : 'Créer l’exercice' }}
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

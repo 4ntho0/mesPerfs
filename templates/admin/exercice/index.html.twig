@@ -1,0 +1,236 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des exercices - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_exercices.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <div class="admin-exercices-page">
+
+        {# HEADER #}
+        <div class="admin-page-header">
+            <div>
+                <span class="admin-eyebrow">ADMINISTRATION / RÉFÉRENTIEL</span>
+                <h1>Gestion des exercices</h1>
+                <p>Gérez les exercices, leurs muscles et leurs récompenses d'expérience.</p>
+            </div>
+            <a href="{{ path('admin_dashboard') }}" class="admin-back">
+                ← Administration
+            </a>
+            <a href="{{ path('admin_exercice_new') }}" class="btn-rpg">
+                + Ajouter un exercice
+            </a>
+        </div>
+
+        {# STATISTIQUES #}
+        <div class="exercice-stats">
+
+            <div class="exercice-stat-card">
+                <span class="stat-label">EXERCICES RÉFÉRENCÉS</span>
+                <strong>{{ totalExercices }}</strong>
+                <span class="stat-description">Exercices disponibles sur MesPerfs</span>
+            </div>
+
+            <div class="exercice-stat-card">
+                <span class="stat-label">MUSCLES COUVERTS</span>
+                <strong>
+                    {{ totalMusclesCouverts }}
+                </strong>
+                <span class="stat-description">Groupes musculaires représentés</span>
+            </div>
+
+        </div>
+
+        {# LISTE #}
+        <div class="exercice-list-card">
+
+            <div class="exercice-list-header">
+                <div>
+                    <h2>Référentiel des exercices</h2>
+                    <p>Consultez et gérez les exercices de la plateforme.</p>
+                </div>
+
+                <span class="exercice-count">
+                    {{ exercices|length }} résultat(s)
+                </span>
+            </div>
+
+            {# RECHERCHE #}
+            <form method="get" class="exercice-search">
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ search }}"
+                    placeholder="Rechercher un exercice ou un muscle..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" class="exercice-search-btn">
+                    Rechercher
+                </button>
+
+                {% if search %}
+                    <a href="{{ path('admin_exercices') }}" class="exercice-reset-btn">
+                        Réinitialiser
+                    </a>
+                {% endif %}
+            </form>
+
+            {# MESSAGES #}
+            {% for message in app.flashes('success') %}
+                <div class="admin-alert success">{{ message }}</div>
+            {% endfor %}
+
+            {% for message in app.flashes('error') %}
+                <div class="admin-alert error">{{ message }}</div>
+            {% endfor %}
+
+            {# TABLEAU #}
+            <div class="exercice-table-wrapper">
+
+                <table class="exercice-table">
+
+                    <thead>
+                        <tr>
+                            <th>EXERCICE</th>
+                            <th>MUSCLE</th>
+                            <th>RÉCOMPENSES XP</th>
+                            <th>CHAMPION</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for exercice in exercices %}
+
+                            <tr>
+
+                                {# NOM #}
+                                <td>
+                                    <div class="exercice-name">
+                                        <div class="exercice-icon">🏋️</div>
+                                        <div>
+                                            <strong>{{ exercice.nom }}</strong>
+                                            <span>ID #{{ exercice.id }}</span>
+                                        </div>
+                                    </div>
+                                </td>
+
+                                {# MUSCLE #}
+                                <td>
+                                    <span class="exercice-muscle">
+                                        {{ exercice.idMuscleReference.nom }}
+                                    </span>
+                                </td>
+
+                                {# XP #}
+                                <td>
+                                    <div class="exercice-xp-list">
+                                        <span>
+                                            <b>{{ exercice.xpParSerie }}</b> XP / série
+                                        </span>
+                                        <span>
+                                            <b>{{ exercice.xpParExercice }}</b> XP / exercice
+                                        </span>
+                                        <span>
+                                            <b>{{ exercice.xpParPR }}</b> XP / PR
+                                        </span>
+                                        <span>
+                                            <b>{{ exercice.xpParChampion }}</b> XP / champion
+                                        </span>
+                                    </div>
+                                </td>
+
+                                {# CHAMPION #}
+                                <td>
+                                    {% if exercice.idChampion %}
+                                        <div class="exercice-champion">
+                                            <strong>{{ exercice.idChampion.username }}</strong>
+                                            <span>
+                                                {{ exercice.prChampion is not null ? exercice.prChampion ~ ' kg' : 'Record non renseigné' }}
+                                            </span>
+                                        </div>
+                                    {% else %}
+                                        <span class="exercice-no-champion">
+                                            Aucun champion
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                {# ACTIONS #}
+                                <td>
+                                    <div class="exercice-actions">
+
+                                        <a
+                                            href="{{ path('admin_exercice_edit', {id: exercice.id}) }}"
+                                            class="exercice-action edit"
+                                        >
+                                            Modifier
+                                        </a>
+
+                                        <form
+                                            method="post"
+                                            action="{{ path('admin_exercice_delete', {id: exercice.id}) }}"
+                                            onsubmit="return confirm('Voulez-vous vraiment supprimer cet exercice ?');"
+                                        >
+                                            <input
+                                                type="hidden"
+                                                name="_token"
+                                                value="{{ csrf_token('delete_exercice_' ~ exercice.id) }}"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="exercice-action delete"
+                                            >
+                                                Supprimer
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="5">
+                                    <div class="exercice-empty">
+                                        <span>🏋️</span>
+                                        <h3>Aucun exercice trouvé</h3>
+                                        <p>
+                                            {% if search %}
+                                                Essayez une autre recherche.
+                                            {% else %}
+                                                Commencez par ajouter votre premier exercice.
+                                            {% endif %}
+                                        </p>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+        <a href="{{ path('admin_dashboard') }}" class="admin-back-link">
+            ← Retour au tableau de bord
+        </a>
+
+    </div>
+
+{% endblock %}

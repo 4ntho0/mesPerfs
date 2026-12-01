@@ -1,0 +1,233 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des utilisateurs - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_users.css') }}">
+{% endblock %}
+
+{% block body %}
+
+    <div class="admin-container">
+
+        <header class="admin-header">
+            <div>
+                <span class="admin-eyebrow">MESPERFS / ADMINISTRATION</span>
+                <h1>Gestion des utilisateurs</h1>
+                <p>Consulte et administre les comptes de la plateforme.</p>
+            </div>
+
+            <a href="{{ path('admin_dashboard') }}" class="admin-back">
+                ← Administration
+            </a>
+        </header>
+
+        {# Messages de confirmation #}
+        {% for message in app.flashes('success') %}
+            <div class="admin-alert success">{{ message }}</div>
+        {% endfor %}
+
+        {% for message in app.flashes('error') %}
+            <div class="admin-alert error">{{ message }}</div>
+        {% endfor %}
+
+        {# Statistiques #}
+        <section class="users-stats">
+
+            <div class="users-stat-card">
+                <span>COMPTES INSCRITS</span>
+                <strong>{{ totalUsers }}</strong>
+            </div>
+
+            <div class="users-stat-card">
+                <span>COMPTES ACTIFS</span>
+                <strong>{{ totalUsers - bannedUsers }}</strong>
+            </div>
+
+            <div class="users-stat-card banned">
+                <span>COMPTES BANNIS</span>
+                <strong>{{ bannedUsers }}</strong>
+            </div>
+
+        </section>
+
+        {# Recherche #}
+        <section class="users-panel">
+
+            <div class="users-panel-header">
+                <div>
+                    <span class="admin-eyebrow">BASE DE DONNÉES</span>
+                    <h2>Liste des comptes</h2>
+                </div>
+
+                <span class="users-count">
+                    {{ users|length }} résultat(s)
+                </span>
+            </div>
+
+            <form
+                method="get"
+                action="{{ path('admin_users') }}"
+                class="users-search"
+            >
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search }}"
+                    placeholder="Rechercher un pseudo, nom ou prénom..."
+                >
+
+                <button type="submit">Rechercher</button>
+
+                {% if search %}
+                    <a href="{{ path('admin_users') }}">Effacer</a>
+                {% endif %}
+
+            </form>
+
+            {# Tableau des utilisateurs #}
+            <div class="users-table-wrapper">
+
+                <table class="users-table">
+
+                    <thead>
+                        <tr>
+                            <th>UTILISATEUR</th>
+                            <th>XP</th>
+                            <th>INSCRIPTION</th>
+                            <th>RÔLE</th>
+                            <th>STATUT</th>
+                            <th>ACTIONS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for user in users %}
+
+                            <tr>
+
+                                <td>
+                                
+                                    <div class="user-identity">
+                                        <a
+                                            href="{{ path('admin_user_show', {id: user.id}) }}"
+                                            class="user-profile-link"
+                                        >
+                                            {{ user.username }}
+                                        </a>
+
+                                        <span>{{ user.prenom }} {{ user.nom }}</span>
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    <span class="user-xp">
+                                        {{ user.xp|default(0) }} XP
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if user.dateInscription %}
+                                        {{ user.dateInscription|date('d/m/Y') }}
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if 'ROLE_ADMIN' in user.roles %}
+                                        <span class="user-role admin">ADMIN</span>
+                                    {% else %}
+                                        <span class="user-role">JOUEUR</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if user.banni %}
+                                        <span class="user-status banned">BANNI</span>
+                                    {% else %}
+                                        <span class="user-status active">ACTIF</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="user-actions">
+
+                                        {% if user != app.user %}
+
+                                            <form
+                                                method="post"
+                                                action="{{ path('admin_user_toggle_ban', {id: user.id}) }}"
+                                                onsubmit="return confirm('Confirmer le changement de statut de cet utilisateur ?');"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="_token"
+                                                    value="{{ csrf_token('toggle_ban_' ~ user.id) }}"
+                                                >
+
+                                                <button
+                                                    type="submit"
+                                                    class="user-action-btn {{ user.banni ? 'unban' : 'ban' }}"
+                                                >
+                                                    {{ user.banni ? 'Débannir' : 'Bannir' }}
+                                                </button>
+                                            </form>
+
+                                            <form
+                                                method="post"
+                                                action="{{ path('admin_user_toggle_role', {id: user.id}) }}"
+                                                onsubmit="return confirm('Confirmer la modification du rôle de cet utilisateur ?');"
+                                            >
+                                                <input
+                                                    type="hidden"
+                                                    name="_token"
+                                                    value="{{ csrf_token('toggle_admin_' ~ user.id) }}"
+                                                >
+
+                                                <button
+                                                    type="submit"
+                                                    class="user-action-btn role-action"
+                                                >
+                                                    {{ 'ROLE_ADMIN' in user.roles ? 'Retirer ADMIN' : 'Promouvoir' }}
+                                                </button>
+                                            </form>
+
+                                        {% else %}
+
+                                            <span class="user-self">TON COMPTE</span>
+
+                                        {% endif %}
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% else %}
+
+                            <tr>
+                                <td colspan="6" class="users-empty">
+                                    Aucun utilisateur trouvé.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+{% endblock %}

@@ -1,0 +1,299 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ user.username }} - Administration{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_users.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_user_show.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="admin-container">
+
+    {# EN-TÊTE #}
+    <header class="admin-header">
+        <div>
+            <span class="admin-eyebrow">MESPERFS / UTILISATEURS / PROFIL</span>
+            <h1>Fiche utilisateur</h1>
+            <p>Consultation et administration d'un compte.</p>
+        </div>
+
+        <a href="{{ path('admin_users') }}" class="admin-back">
+            ← Retour aux utilisateurs
+        </a>
+    </header>
+
+    {# IDENTITÉ #}
+    <section class="admin-user-hero">
+
+        <div class="admin-user-avatar">
+            {{ user.username|first|upper }}
+        </div>
+
+        <div class="admin-user-identity">
+            <span class="admin-eyebrow">JOUEUR #{{ user.id }}</span>
+
+            <h2>{{ user.username }}</h2>
+
+            <p>{{ user.prenom }} {{ user.nom }}</p>
+
+            <div class="admin-user-tags">
+
+                {% if 'ROLE_ADMIN' in user.roles %}
+                    <span class="user-role admin">ADMINISTRATEUR</span>
+                {% else %}
+                    <span class="user-role">JOUEUR</span>
+                {% endif %}
+
+                {% if user.banni %}
+                    <span class="user-status banned">BANNI</span>
+                {% else %}
+                    <span class="user-status active">ACTIF</span>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <div class="admin-user-xp">
+            <span>EXPÉRIENCE TOTALE</span>
+            <strong>{{ user.xp|default(0) }} XP</strong>
+        </div>
+
+    </section>
+
+    {# STATISTIQUES #}
+    <section class="admin-user-stats">
+
+        <article class="admin-user-stat">
+            <span>SÉANCES</span>
+            <strong>{{ totalSeances }}</strong>
+            <small>Enregistrées</small>
+        </article>
+
+        <article class="admin-user-stat">
+            <span>BADGES</span>
+            <strong>{{ totalBadges }}</strong>
+            <small>Débloqués</small>
+        </article>
+
+        <article class="admin-user-stat">
+            <span>RECORDS</span>
+            <strong>{{ totalRecords }}</strong>
+            <small>Personnels</small>
+        </article>
+
+    </section>
+
+    {# INFORMATIONS DU COMPTE #}
+    <section class="admin-user-panel">
+
+        <div class="admin-user-panel-heading">
+            <span class="admin-eyebrow">PROFIL</span>
+            <h2>Informations du compte</h2>
+        </div>
+
+        <div class="admin-user-info-grid">
+
+            <div class="admin-user-info">
+                <span>Identifiant</span>
+                <strong>#{{ user.id }}</strong>
+            </div>
+
+            <div class="admin-user-info">
+                <span>Pseudo</span>
+                <strong>{{ user.username }}</strong>
+            </div>
+
+            <div class="admin-user-info">
+                <span>Nom complet</span>
+                <strong>{{ user.prenom }} {{ user.nom }}</strong>
+            </div>
+
+            <div class="admin-user-info">
+                <span>Date de naissance</span>
+                <strong>
+                    {{ user.dateNaissance ? user.dateNaissance|date('d/m/Y') : 'Non renseignée' }}
+                </strong>
+            </div>
+
+            <div class="admin-user-info">
+                <span>Poids</span>
+                <strong>
+                    {{ user.poids is not null ? user.poids ~ ' kg' : 'Non renseigné' }}
+                </strong>
+            </div>
+
+            <div class="admin-user-info">
+                <span>Taille</span>
+                <strong>
+                    {{ user.taille is not null ? user.taille ~ ' cm' : 'Non renseignée' }}
+                </strong>
+            </div>
+
+            <div class="admin-user-info">
+                <span>Inscription</span>
+                <strong>
+                    {{ user.dateInscription ? user.dateInscription|date('d/m/Y à H:i') : 'Inconnue' }}
+                </strong>
+            </div>
+
+            <div class="admin-user-info">
+                <span>Visibilité du profil</span>
+                <strong>{{ user.visible ? 'Public' : 'Privé' }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    {# DERNIÈRES SÉANCES #}
+    <section class="admin-user-panel">
+
+        <div class="admin-user-panel-heading">
+            <span class="admin-eyebrow">ACTIVITÉ SPORTIVE</span>
+            <h2>Dernières séances</h2>
+        </div>
+
+        {% if dernieresSeances is not empty %}
+
+            <div class="admin-user-sessions">
+
+                {% for seance in dernieresSeances %}
+
+                    <div class="admin-user-session">
+
+                        <div class="session-date">
+                            <strong>{{ seance.date|date('d') }}</strong>
+                            <span>{{ seance.date|date('M Y') }}</span>
+                        </div>
+
+                        <div class="session-details">
+                            <strong>
+                                Séance du {{ seance.date|date('d/m/Y') }}
+                            </strong>
+
+                            <span>
+                                Début : {{ seance.heureDebut|date('H:i') }}
+                                {% if seance.heureFin %}
+                                    · Fin : {{ seance.heureFin|date('H:i') }}
+                                {% else %}
+                                    · En cours
+                                {% endif %}
+                            </span>
+                        </div>
+
+                        <div class="session-xp">
+                            +{{ seance.xpGagnee|default(0) }} XP
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="admin-user-empty">
+                Cet utilisateur n'a encore réalisé aucune séance.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+    {# ACTIONS ADMINISTRATIVES #}
+    <section class="admin-user-panel admin-user-actions-panel">
+
+        <div class="admin-user-panel-heading">
+            <span class="admin-eyebrow">MODÉRATION</span>
+            <h2>Actions administratives</h2>
+        </div>
+
+        {% if user != app.user %}
+
+            <div class="admin-user-action-row">
+
+                <div>
+                    <strong>
+                        {{ user.banni ? 'Réactiver ce compte' : 'Bannir cet utilisateur' }}
+                    </strong>
+                    <p>
+                        {{ user.banni
+                            ? 'Autoriser à nouveau cet utilisateur à accéder à son compte.'
+                            : 'Empêcher cet utilisateur d’accéder à son compte.'
+                        }}
+                    </p>
+                </div>
+
+                <form
+                    method="post"
+                    action="{{ path('admin_user_toggle_ban', {id: user.id}) }}"
+                    onsubmit="return confirm('Confirmer cette action ?');"
+                >
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('toggle_ban_' ~ user.id) }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="user-action-btn {{ user.banni ? 'unban' : 'ban' }}"
+                    >
+                        {{ user.banni ? 'Débannir' : 'Bannir' }}
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="admin-user-action-row">
+
+                <div>
+                    <strong>
+                        {{ 'ROLE_ADMIN' in user.roles
+                            ? 'Retirer les droits administrateur'
+                            : 'Promouvoir administrateur'
+                        }}
+                    </strong>
+                    <p>
+                        Modifier les autorisations de ce compte sur la plateforme.
+                    </p>
+                </div>
+
+                <form
+                    method="post"
+                    action="{{ path('admin_user_toggle_role', {id: user.id}) }}"
+                    onsubmit="return confirm('Confirmer le changement de rôle ?');"
+                >
+                    <input
+                        type="hidden"
+                        name="_token"
+                        value="{{ csrf_token('toggle_admin_' ~ user.id) }}"
+                    >
+
+                    <button type="submit" class="user-action-btn role-action">
+                        {{ 'ROLE_ADMIN' in user.roles ? 'Retirer ADMIN' : 'Promouvoir' }}
+                    </button>
+                </form>
+
+            </div>
+
+        {% else %}
+
+            <p class="admin-user-empty">
+                Tu consultes ton propre compte. Les modifications administratives
+                sont désactivées pour éviter de perdre tes droits.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+</div>
+
+{% endblock %}

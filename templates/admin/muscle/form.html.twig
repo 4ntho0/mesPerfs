@@ -1,0 +1,93 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ pageTitle }} - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/admin/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin/admin_muscles.css') }}">
+{% endblock %}
+
+{% block body %}
+
+<div class="admin-muscles-page">
+
+    <div class="admin-page-header">
+        <div>
+            <span class="admin-eyebrow">ADMINISTRATION / RÉFÉRENTIEL</span>
+            <h1>{{ pageTitle }}</h1>
+            <p>
+                {% if muscle %}
+                    Modifiez les informations de ce groupe musculaire.
+                {% else %}
+                    Ajoutez un nouveau groupe musculaire à MesPerfs.
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    <div class="muscle-form-card">
+
+        <div class="muscle-form-heading">
+            <div class="muscle-icon">💪</div>
+            <div>
+                <h2>Informations du muscle</h2>
+                <p>Renseignez le nom du groupe musculaire.</p>
+            </div>
+        </div>
+
+        {% for message in app.flashes('error') %}
+            <div class="admin-alert error">{{ message }}</div>
+        {% endfor %}
+
+        <form method="post">
+
+            <input
+                type="hidden"
+                name="_token"
+                value="{{ csrf_token('muscle_form') }}"
+            >
+
+            <div class="muscle-form-group">
+                <label for="nom">Nom du muscle</label>
+
+                <input
+                    type="text"
+                    id="nom"
+                    name="nom"
+                    value="{{ muscle ? muscle.nom : '' }}"
+                    placeholder="Exemple : Pectoraux"
+                    maxlength="255"
+                    required
+                    autofocus
+                >
+
+                <small>
+                    Utilisez un nom clair et compréhensible pour les utilisateurs.
+                </small>
+            </div>
+
+            <div class="muscle-form-actions">
+
+                <a href="{{ path('admin_muscles') }}" class="muscle-form-cancel">
+                    Annuler
+                </a>
+
+                <button type="submit" class="btn-rpg">
+                    {{ muscle ? 'Enregistrer les modifications' : 'Créer le muscle' }}
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <a href="{{ path('admin_muscles') }}" class="admin-back-link">
+        ← Retour à la gestion des muscles
+    </a>
+
+</div>
+
+{% endblock %}

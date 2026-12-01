@@ -21,16 +21,16 @@ class UserFixture extends Fixture
         $user = new User();
 
         // Identifiants
-        $user->setUsername("test");
+        $user->setUsername("admin");
 
-        $plainPassword = "test123";
+        $plainPassword = "admin123";
         $hashedPassword = $this->passwordHasher->hashPassword(
             $user,
             $plainPassword
         );
 
         $user->setPassword($hashedPassword);
-        $user->setRoles(['ROLE_USER']);
+        $user->setRoles(['ROLE_ADMIN']);
 
         // Informations personnelles
         $user->setNom("N");
