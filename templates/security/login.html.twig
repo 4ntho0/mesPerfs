@@ -1,38 +1,111 @@
+
 {% extends 'base.html.twig' %}
 
-{% block title %}Log in!{% endblock %}
+{% block title %}Connexion - MesPerfs{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ asset('css/login.css') }}">
+{% endblock %}
 
 {% block body %}
-    <form method="post">
+
+<main class="login-page">
+
+    <div class="login-background-effect"></div>
+
+    <section class="login-card">
+
+       {# IDENTITÉ DE L'APPLICATION #}
+        <div class="login-brand">
+            <img
+                src="{{ asset('images/logos/LogoMesPerfs.png') }}"
+                alt="Logo MesPerfs"
+                class="login-logo-image"
+            >
+        </div>
+
+        <div class="login-divider"></div>
+
+        {# MESSAGE D'ERREUR #}
         {% if error %}
-            <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+            <div class="login-error">
+                <span class="error-icon">!</span>
+                <span>{{ error.messageKey|trans(error.messageData, 'security') }}</span>
+            </div>
         {% endif %}
 
         {% if app.user %}
-            <div class="mb-3">
-                You are logged in as {{ app.user.userIdentifier }}, <a href="{{ logout_path() }}">Logout</a>
+            <div class="login-connected">
+                Tu es déjà connecté en tant que
+                <strong>{{ app.user.userIdentifier }}</strong>.
+                <a href="{{ logout_path() }}">Se déconnecter</a>
             </div>
         {% endif %}
 
-        <h1 class="h3 mb-3 font-weight-normal">Please sign in</h1>
-        <label for="username">Username</label>
-        <input type="text" value="{{ last_username }}" name="_username" id="username" class="form-control" autocomplete="username" required autofocus>
-        <label for="password">Password</label>
-        <input type="password" name="_password" id="password" class="form-control" autocomplete="current-password" required>
-        <input type="hidden" name="_csrf_token" data-controller="csrf-protection" value="{{ csrf_token('authenticate') }}">
+        {# FORMULAIRE #}
+        <form method="post" class="login-form">
 
-        {#
-            Uncomment this section and add a remember_me option below your firewall to activate remember me functionality.
-            See https://symfony.com/doc/current/security/remember_me.html
+            <div class="login-field">
+                <label for="username">IDENTIFIANT</label>
 
-            <div class="checkbox mb-3">
-                <input type="checkbox" name="_remember_me" id="_remember_me">
-                <label for="_remember_me">Remember me</label>
+                <div class="login-input-wrapper">
+                    <span class="input-icon">◈</span>
+                    <input
+                        type="text"
+                        value="{{ last_username }}"
+                        name="_username"
+                        id="username"
+                        placeholder="Ton identifiant"
+                        autocomplete="username"
+                        required
+                        autofocus
+                    >
+                </div>
             </div>
-        #}
 
-        <button class="btn btn-lg btn-primary" type="submit">
-            Sign in
-        </button>
-    </form>
+            <div class="login-field">
+                <label for="password">MOT DE PASSE</label>
+
+                <div class="login-input-wrapper">
+                    <span class="input-icon">◇</span>
+                    <input
+                        type="password"
+                        name="_password"
+                        id="password"
+                        placeholder="Ton mot de passe"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+            </div>
+
+            <input
+                type="hidden"
+                name="_csrf_token"
+                data-controller="csrf-protection"
+                value="{{ csrf_token('authenticate') }}"
+            >
+
+            <button type="submit" class="login-button">
+                <span>SE CONNECTER</span>
+                <span class="login-button-arrow">→</span>
+            </button>
+
+        </form>
+
+        <div class="login-footer">
+            <span class="footer-line"></span>
+            <span>CHAQUE SÉANCE COMPTE</span>
+            <span class="footer-line"></span>
+        </div>
+
+    </section>
+
+    <p class="login-copyright">
+        MESPERFS · DÉPASSE TES LIMITES
+    </p>
+
+</main>
+
 {% endblock %}

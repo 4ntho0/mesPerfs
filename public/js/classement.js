@@ -3,9 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const modal = document.getElementById('profileModal');
 
-    if (!modal) {
-        return;
-    }
+    if (!modal) return;
 
     const closeButtons = modal.querySelectorAll('[data-modal-close]');
 
@@ -23,8 +21,57 @@ document.addEventListener('DOMContentLoaded', () => {
     let previousFocus = null;
 
     // FORMATAGE XP
-    const formatXP = (value) => {
-        return new Intl.NumberFormat('fr-FR').format(value) + ' XP';
+    const formatXP = value => {
+        return new Intl.NumberFormat('fr-FR').format(Number(value) || 0) + ' XP';
+    };
+
+    // CRÉATION D'UN BADGE
+    const createBadge = badge => {
+
+        const badgeElement = document.createElement('div');
+        badgeElement.className = 'profile-modal-badge';
+
+        const image = document.createElement('img');
+        image.src = modal.dataset.badgeBase + badge.icone;
+        image.alt = badge.nom;
+        image.className = 'profile-modal-badge-icon';
+        image.loading = 'lazy';
+
+        const tooltip = document.createElement('div');
+        tooltip.className = 'profile-modal-badge-tooltip';
+
+        const badgeName = document.createElement('strong');
+        badgeName.textContent = badge.nom;
+
+        const badgeDescription = document.createElement('p');
+        badgeDescription.textContent =
+            badge.description || 'Aucune description disponible.';
+
+        tooltip.append(badgeName, badgeDescription);
+        badgeElement.append(image, tooltip);
+
+        return badgeElement;
+    };
+
+    // AFFICHER LES BADGES
+    const displayBadges = badges => {
+
+        badgesContainer.replaceChildren();
+
+        if (Array.isArray(badges) && badges.length > 0) {
+
+            badges.forEach(badge => {
+                badgesContainer.appendChild(createBadge(badge));
+            });
+
+        } else {
+
+            const emptyMessage = document.createElement('p');
+            emptyMessage.className = 'profile-modal-empty';
+            emptyMessage.textContent = 'Aucun badge obtenu.';
+
+            badgesContainer.appendChild(emptyMessage);
+        }
     };
 
     // OUVRIR LA MODALE
@@ -44,70 +91,36 @@ document.addEventListener('DOMContentLoaded', () => {
             previousFocus = document.activeElement;
 
             // IDENTITÉ
-            username.textContent = profile.username;
-            avatar.textContent = profile.username.charAt(0).toUpperCase();
+            username.textContent = profile.username || 'Joueur';
 
-            rank.textContent = profile.rangNom;
-            rank.style.color = profile.rangCouleur;
+            avatar.textContent =
+                (profile.username || '?').charAt(0).toUpperCase();
 
-            position.textContent = 'Position : #' + profile.position;
+            rank.textContent = profile.rangNom || 'Sans rang';
+            rank.style.color = profile.rangCouleur || 'var(--color-primary-light)';
+
+            position.textContent = 'Position : #' + (profile.position || '--');
 
             // ICÔNE DU RANG
             if (profile.rangIcone) {
+
                 rankIcon.src = modal.dataset.rankBase + profile.rangIcone;
-                rankIcon.alt = profile.rangNom;
+                rankIcon.alt = profile.rangNom || 'Rang';
                 rankIcon.hidden = false;
+
             } else {
+
                 rankIcon.hidden = true;
                 rankIcon.removeAttribute('src');
             }
 
-            // XP ET STATISTIQUES
+            // EXPÉRIENCE ET STATISTIQUES
             xp.textContent = formatXP(profile.xp);
-            sessions.textContent = profile.nombreSeances;
-            badgesCount.textContent = profile.nombreBadges;
+            sessions.textContent = profile.nombreSeances ?? 0;
+            badgesCount.textContent = profile.nombreBadges ?? 0;
 
             // BADGES
-            badgesContainer.replaceChildren();
-
-            if (profile.badges && profile.badges.length > 0) {
-
-                profile.badges.forEach(badge => {
-
-                    const badgeElement = document.createElement('div');
-                    badgeElement.className = 'profile-modal-badge';
-
-                    const image = document.createElement('img');
-                    image.src = modal.dataset.badgeBase + badge.icone;
-                    image.alt = badge.nom;
-                    image.className = 'profile-modal-badge-icon';
-
-                    const tooltip = document.createElement('div');
-                    tooltip.className = 'profile-modal-badge-tooltip';
-
-                    const badgeName = document.createElement('strong');
-                    badgeName.textContent = badge.nom;
-
-                    const badgeDescription = document.createElement('p');
-                    badgeDescription.textContent = badge.description || 'Aucune description disponible.';
-
-                    tooltip.appendChild(badgeName);
-                    tooltip.appendChild(badgeDescription);
-
-                    badgeElement.appendChild(image);
-                    badgeElement.appendChild(tooltip);
-
-                    badgesContainer.appendChild(badgeElement);
-                });
-
-            } else {
-
-                const emptyMessage = document.createElement('p');
-                emptyMessage.className = 'profile-modal-empty';
-                emptyMessage.textContent = 'Aucun badge obtenu.';
-
-                badgesContainer.appendChild(emptyMessage);
-            }
+            displayBadges(profile.badges);
 
             // AFFICHAGE
             modal.setAttribute('aria-hidden', 'false');

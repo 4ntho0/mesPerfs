@@ -1,30 +1,3 @@
-
-/* =========================================================
-   MESPERFS - PAGE D'ACCUEIL
-   Les composants communs sont gérés par global.css
-   ========================================================= */
-
-/* =========================================================
-   BACKGROUND PC / MOBILE
-   ========================================================= */
-
-body {
-    background-image: url("../images/background/backgroundDesktop.png");
-    background-position: center top;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
-}
-
-@media (max-width: 768px) {
-    body {
-        background-image: url("../images/background/backgroundMobile.png");
-        background-attachment: scroll;
-        background-position: center top;
-        background-size: cover;
-    }
-}
-
 /* =========================================================
    CONTENEUR PRINCIPAL
    ========================================================= */

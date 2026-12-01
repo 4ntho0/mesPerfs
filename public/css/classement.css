@@ -1,25 +1,37 @@
-/* =========================
-   CLASSEMENT
-========================= */
+
+/* =========================================
+   CLASSEMENT - PAGE PRINCIPALE
+========================================= */
+
+.profile-page.background-page {
+    min-height: 100vh;
+    padding: 35px 20px 60px;
+}
 
 .classement-title {
-    margin-bottom: 8px;
+    max-width: 1000px;
+    margin: 0 auto 25px;
+}
+
+.classement-title h1 {
+    color: var(--color-text);
+    font-size: 1.8rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-align: center;
+    text-shadow: 0 0 18px rgba(50, 143, 255, 0.3);
 }
 
 .classement-main-panel {
-    margin-top: 8px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 25px;
 }
 
-/* INTRODUCTION */
-
-.classement-intro {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 14px;
-    margin: 5px 0 25px;
-}
-
-/* LISTE */
+/* =========================================
+   LISTE DES JOUEURS
+========================================= */
 
 .classement-list {
     display: flex;
@@ -27,64 +39,47 @@
     gap: 12px;
 }
 
-/* CARTE JOUEUR */
-
 .classement-card {
     display: grid;
-    grid-template-columns: 65px 85px 1fr 120px;
+    grid-template-columns: 65px 65px 1fr auto;
     align-items: center;
-    gap: 15px;
+    gap: 18px;
 
-    min-height: 100px;
-    padding: 12px 20px;
-    box-sizing: border-box;
+    width: 100%;
+    min-height: 90px;
+    padding: 15px 22px;
 
-    background: linear-gradient(135deg, #17283b, #101b2b);
-    border: 1px solid #294052;
-    border-left: 4px solid var(--rang-color, #00bfff);
-    border-radius: 6px;
+    color: var(--color-text);
+    background: linear-gradient(145deg, var(--color-card-light), var(--color-card));
 
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-medium);
+
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s ease;
 }
 
 .classement-card:hover {
-    transform: translateX(4px);
-    box-shadow: 0 0 12px rgba(0, 191, 255, 0.15);
+    border-color: var(--rang-color);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--rang-color) 20%, transparent);
+    transform: translateY(-3px);
 }
 
-/* PODIUM */
-
-.classement-first {
-    border-color: #d6ad36;
-    border-left: 4px solid #ffd700;
-    background: linear-gradient(135deg, #42391e, #17283b);
-}
-
-.classement-second {
-    border-color: #9da9b5;
-    border-left: 4px solid #c0c0c0;
-    background: linear-gradient(135deg, #303b48, #17283b);
-}
-
-.classement-third {
-    border-color: #a86e43;
-    border-left: 4px solid #cd7f32;
-    background: linear-gradient(135deg, #3c2b23, #17283b);
-}
-
-/* POSITION */
+/* =========================================
+   POSITION
+========================================= */
 
 .classement-position {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    color: #e2e8f0;
-    font-size: 20px;
-    font-weight: bold;
+    color: var(--color-text-muted);
+    font-size: 1.25rem;
+    font-weight: 900;
+    text-align: center;
 }
 
-/* ICONE DU RANG */
+/* =========================================
+   ICÔNE DU RANG
+========================================= */
 
 .classement-rang {
     display: flex;
@@ -93,34 +88,43 @@
 }
 
 .classement-rang img {
-    width: 75px;
-    height: 75px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
-    image-rendering: pixelated;
+    filter: drop-shadow(0 0 7px color-mix(in srgb, var(--rang-color) 35%, transparent));
 }
 
-/* UTILISATEUR */
+/* =========================================
+   INFORMATIONS JOUEUR
+========================================= */
 
 .classement-user {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
     min-width: 0;
 }
 
 .classement-user strong {
-    color: #e5e7eb;
-    font-size: 16px;
-    overflow-wrap: anywhere;
+    overflow: hidden;
+    color: var(--color-text);
+    font-size: 1rem;
+    font-weight: 900;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .classement-user span {
-    color: var(--rang-color, #00bfff);
-    font-size: 12px;
-    font-weight: bold;
+    color: var(--rang-color);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-/* XP */
+/* =========================================
+   EXPÉRIENCE
+========================================= */
 
 .classement-xp {
     display: flex;
@@ -130,139 +134,115 @@
 }
 
 .classement-xp strong {
-    color: #66d9ef;
-    font-size: 20px;
-    font-weight: bold;
+    color: var(--color-primary-light);
+    font-size: 1.2rem;
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
 }
 
 .classement-xp span {
-    color: #64748b;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+    font-weight: 900;
+    letter-spacing: 2px;
 }
 
-/* CLASSEMENT VIDE */
+/* =========================================
+   PODIUM - TOP 3
+========================================= */
+
+.classement-first {
+    background: linear-gradient(110deg, rgba(232, 189, 89, 0.13), var(--color-card));
+    border-color: rgba(232, 189, 89, 0.55);
+}
+
+.classement-first .classement-position,
+.classement-first .classement-xp strong {
+    color: var(--color-gold);
+}
+
+.classement-first:hover {
+    box-shadow: 0 0 22px rgba(232, 189, 89, 0.2);
+}
+
+.classement-second {
+    background: linear-gradient(110deg, rgba(180, 190, 205, 0.10), var(--color-card));
+    border-color: rgba(180, 190, 205, 0.4);
+}
+
+.classement-second .classement-xp strong {
+    color: #c5d0df;
+}
+
+.classement-third {
+    background: linear-gradient(110deg, rgba(190, 120, 75, 0.10), var(--color-card));
+    border-color: rgba(190, 120, 75, 0.4);
+}
+
+.classement-third .classement-xp strong {
+    color: #d99a70;
+}
+
+/* =========================================
+   CLASSEMENT VIDE
+========================================= */
 
 .classement-empty {
+    padding: 40px 20px;
+    color: var(--color-text-muted);
     text-align: center;
-    color: #94a3b8;
-    padding: 35px 10px;
 }
 
-/* RESPONSIVE */
-
-@media (max-width: 650px) {
-
-    .classement-card {
-        grid-template-columns: 40px 60px 1fr 75px;
-        gap: 8px;
-        padding: 10px;
-        min-height: 85px;
-    }
-
-    .classement-rang img {
-        width: 55px;
-        height: 55px;
-    }
-
-    .classement-position {
-        font-size: 16px;
-    }
-
-    .classement-user strong {
-        font-size: 13px;
-    }
-
-    .classement-xp strong {
-        font-size: 15px;
-    }
-}
-
-
-@media (max-width: 400px) {
-
-    .classement-card {
-        grid-template-columns: 30px 45px 1fr 65px;
-        gap: 5px;
-        padding: 8px;
-    }
-
-    .classement-rang img {
-        width: 45px;
-        height: 45px;
-    }
-
-    .classement-xp strong {
-        font-size: 13px;
-    }
-}
-
-
-/* =========================
+/* =========================================
    MODALE PROFIL PUBLIC
-========================= */
-
-/* Les cartes deviennent de vrais boutons */
-.classement-card {
-    width: 100%;
-    text-align: left;
-    font: inherit;
-    cursor: pointer;
-}
-
-/* FOND DE LA MODALE */
-
-.profile-modal[aria-hidden="true"] {
-    display: none;
-}
+========================================= */
 
 .profile-modal {
     position: fixed;
     inset: 0;
-    z-index: 9999;
+    z-index: 1000;
 
-    display: flex;
+    display: none;
     justify-content: center;
     align-items: center;
 
     padding: 20px;
-    box-sizing: border-box;
+}
+
+.profile-modal[aria-hidden="false"] {
+    display: flex;
 }
 
 .profile-modal-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(3, 8, 18, 0.85);
-    backdrop-filter: blur(4px);
+    background: rgba(2, 8, 18, 0.85);
+    backdrop-filter: blur(7px);
 }
-
-/* FENÊTRE */
 
 .profile-modal-dialog {
     position: relative;
     z-index: 1;
 
     width: 100%;
-    max-width: 520px;
+    max-width: 480px;
     max-height: 90vh;
     overflow-y: auto;
 
     padding: 30px;
-    box-sizing: border-box;
 
-    background: linear-gradient(145deg, #17283b, #0b1422);
-    border: 2px solid #0879ad;
-    border-radius: 10px;
+    color: var(--color-text);
+    background: linear-gradient(145deg, var(--color-card-light), var(--color-card));
 
-    box-shadow:
-        0 0 20px rgba(0, 191, 255, 0.2),
-        inset 0 0 15px rgba(0, 191, 255, 0.04);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-large);
 
-    animation: profileModalAppear 0.2s ease-out;
+    box-shadow: var(--shadow-card), 0 0 35px rgba(50, 143, 255, 0.12);
+
+    animation: modal-appear 0.25s ease;
 }
 
-@keyframes profileModalAppear {
+@keyframes modal-appear {
     from {
         opacity: 0;
         transform: translateY(15px) scale(0.97);
@@ -274,49 +254,53 @@
     }
 }
 
-/* BOUTON FERMER */
+/* =========================================
+   FERMETURE MODALE
+========================================= */
 
 .profile-modal-close {
     position: absolute;
-    top: 10px;
-    right: 14px;
+    top: 12px;
+    right: 15px;
 
     width: 35px;
     height: 35px;
 
+    color: var(--color-text-muted);
     background: transparent;
-    border: 1px solid #294052;
-    border-radius: 5px;
+    border: none;
 
-    color: #94a3b8;
-    font-size: 25px;
+    font-size: 1.8rem;
     cursor: pointer;
-
-    transition: all 0.2s ease;
+    transition: 0.2s ease;
 }
 
 .profile-modal-close:hover {
-    color: white;
-    border-color: #00bfff;
-    background: #19334a;
+    color: var(--color-danger);
+    transform: rotate(90deg);
 }
 
-/* IDENTITÉ */
+/* =========================================
+   EN-TÊTE PROFIL
+========================================= */
 
 .profile-modal-header {
     display: flex;
     align-items: center;
     gap: 18px;
 
-    padding-bottom: 20px;
-    border-bottom: 1px solid #294052;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--border-default);
 }
+
+/* =========================================
+   AVATAR MODALE PROFIL
+========================================= */
 
 .profile-modal-avatar {
     flex-shrink: 0;
-
-    width: 75px;
-    height: 75px;
+    width: 68px;
+    height: 68px;
 
     display: flex;
     align-items: center;
@@ -327,43 +311,56 @@
     border-radius: 8px;
 
     color: #66d9ef;
-    font-size: 32px;
+    font-size: 30px;
     font-weight: bold;
     text-transform: uppercase;
+
+    transition: all 0.2s ease;
+}
+
+.profile-modal-avatar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px rgba(22, 140, 255, 0.35);
 }
 
 .profile-modal-identity {
-    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
     min-width: 0;
 }
 
 .profile-modal-identity h2 {
-    margin: 0 0 6px;
-    color: #ffffff;
-    font-size: 21px;
+    margin: 0;
+    color: var(--color-text);
+    font-size: 1.2rem;
+    font-weight: 900;
     overflow-wrap: anywhere;
 }
 
 .profile-modal-identity span {
-    color: #00bfff;
-    font-size: 13px;
-    font-weight: bold;
+    color: var(--color-primary-light);
+    font-size: 0.75rem;
+    font-weight: 900;
+    text-transform: uppercase;
 }
 
 .profile-modal-identity p {
-    margin: 7px 0 0;
-    color: #94a3b8;
-    font-size: 12px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
 }
 
 .profile-modal-rank-icon {
-    width: 70px;
-    height: 70px;
+    width: 130px;
+    height: 130px;
+    margin-left: auto;
     object-fit: contain;
-    image-rendering: pixelated;
 }
 
-/* XP */
+/* =========================================
+   EXPÉRIENCE PROFIL
+========================================= */
 
 .profile-modal-xp {
     display: flex;
@@ -371,31 +368,36 @@
     align-items: center;
     gap: 10px;
 
-    margin-top: 20px;
-    padding: 15px;
+    margin-top: 22px;
+    padding: 16px;
 
-    background: #172c43;
-    border: 1px solid #294052;
-    border-radius: 6px;
+    background: rgba(50, 143, 255, 0.08);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-small);
 }
 
 .profile-modal-xp span {
-    color: #94a3b8;
-    font-size: 12px;
-    font-weight: bold;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
 .profile-modal-xp strong {
-    color: #66d9ef;
-    font-size: 21px;
+    color: var(--color-primary-light);
+    font-size: 1.15rem;
+    font-weight: 900;
 }
 
-/* STATISTIQUES */
+/* =========================================
+   STATISTIQUES
+========================================= */
 
 .profile-modal-stats {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
+
     margin-top: 15px;
 }
 
@@ -407,170 +409,187 @@
 
     padding: 18px 10px;
 
-    background: #172c43;
-    border: 1px solid #294052;
-    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-small);
 }
 
 .profile-modal-stat strong {
-    color: #66d9ef;
-    font-size: 25px;
+    color: var(--color-primary-light);
+    font-size: 1.5rem;
+    font-weight: 900;
 }
 
 .profile-modal-stat span {
-    color: #94a3b8;
-    font-size: 11px;
-    font-weight: bold;
+    color: var(--color-text-muted);
+    font-size: 0.65rem;
+    font-weight: 900;
     letter-spacing: 1px;
 }
 
-/* BADGES */
 
-.profile-modal-badges-section {
-    margin-top: 25px;
-}
-
-.profile-modal-badges-section h3 {
-    margin: 0 0 15px;
-    padding-bottom: 10px;
-
-    color: #00bfff;
-    font-size: 14px;
-    letter-spacing: 1px;
-
-    border-bottom: 1px solid #294052;
-}
+/* =========================================
+   BADGES DU PROFIL PUBLIC
+========================================= */
 
 .profile-modal-badges {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 15px;
-    padding: 5px 0;
+    justify-content: center;
+    gap: 18px;
 }
 
 .profile-modal-badge {
     position: relative;
-    width: 75px;
-    height: 75px;
-
     display: flex;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
-    background-image: url('../images/outils/PanelBleu.png');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: contain;
+    width: 100px;
+    height: 100px;
 
-    transition: transform 0.2s ease;
+    background: rgba(50, 143, 255, 0.07);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-medium);
+
+    cursor: help;
+    transition: 0.25s ease;
 }
 
 .profile-modal-badge:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-blue);
     transform: translateY(-4px);
 }
 
 .profile-modal-badge-icon {
-    width: 78%;
-    height: 78%;
+    width: 140px;
+    height: 140px;
     object-fit: contain;
-    image-rendering: pixelated;
 }
 
 .profile-modal-badge-tooltip {
     position: absolute;
-    bottom: 105%;
+    bottom: calc(100% + 10px);
     left: 50%;
-    transform: translateX(-50%) translateY(5px);
+    z-index: 10;
 
-    width: 155px;
-    padding: 8px;
-    box-sizing: border-box;
+    width: 190px;
+    padding: 12px;
 
-    background: #172554;
-    border: 1px solid #3b82f6;
-    border-radius: 6px;
-
-    color: white;
-    text-align: center;
-    font-size: 11px;
+    background: var(--color-card-light);
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-small);
+    box-shadow: var(--shadow-card);
 
     opacity: 0;
     visibility: hidden;
-
-    transition: opacity 0.2s ease, transform 0.2s ease;
-
-    z-index: 100;
     pointer-events: none;
-}
 
-.profile-modal-badge-tooltip strong {
-    display: block;
-    color: #60a5fa;
-    font-size: 12px;
-    margin-bottom: 4px;
+    transform: translate(-50%, 5px);
+    transition: 0.2s ease;
 }
-
-.profile-modal-badge-tooltip p {
-    margin: 0;
-    font-size: 10px;
-    line-height: 1.4;
-}
-
-/* AFFICHAGE AU SURVOL */
 
 .profile-modal-badge:hover .profile-modal-badge-tooltip {
     opacity: 1;
     visibility: visible;
-    transform: translateX(-50%) translateY(0);
+    transform: translate(-50%, 0);
 }
 
-.profile-modal-badge img {
-    width: 80%;
-    height: 80%;
-    object-fit: contain;
-    image-rendering: pixelated;
+.profile-modal-badge-tooltip strong {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--color-primary-light);
+    font-size: 0.8rem;
 }
 
-.profile-modal-empty {
-    color: #64748b;
-    font-size: 13px;
+.profile-modal-badge-tooltip p {
+    margin: 0;
+
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    line-height: 1.5;
 }
 
-/* EMPÊCHER LE DÉFILEMENT EN ARRIÈRE-PLAN */
+/* =========================================
+   VERROUILLAGE DU SCROLL
+========================================= */
 
 body.modal-open {
     overflow: hidden;
 }
 
-/* RESPONSIVE */
 
-@media (max-width: 550px) {
+/* =========================================
+   RESPONSIVE
+========================================= */
 
-    .profile-modal {
-        padding: 12px;
+@media (max-width: 600px) {
+
+    .profile-page.background-page {
+        padding: 25px 12px 45px;
+    }
+
+    .classement-title h1 {
+        font-size: 1.4rem;
+    }
+
+    .classement-main-panel {
+        padding: 15px 10px;
+    }
+
+    .classement-card {
+        grid-template-columns: 35px 45px minmax(0, 1fr) auto;
+        gap: 9px;
+        min-height: 75px;
+        padding: 12px 9px;
+    }
+
+    .classement-position {
+        font-size: 1rem;
+    }
+
+    .classement-rang img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .classement-user strong {
+        font-size: 0.85rem;
+    }
+
+    .classement-user span {
+        font-size: 0.6rem;
+    }
+
+    .classement-xp strong {
+        font-size: 0.95rem;
+    }
+
+    .classement-xp span {
+        font-size: 0.55rem;
     }
 
     .profile-modal-dialog {
-        padding: 22px 16px;
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .classement-card {
+        grid-template-columns: 28px 38px minmax(0, 1fr) auto;
+        gap: 6px;
+        padding: 10px 6px;
     }
 
-    .profile-modal-avatar {
-        width: 60px;
-        height: 60px;
-        font-size: 25px;
+    .classement-rang img {
+        width: 34px;
+        height: 34px;
     }
 
-    .profile-modal-rank-icon {
-        width: 55px;
-        height: 55px;
-    }
-
-    .profile-modal-identity h2 {
-        font-size: 17px;
-    }
-
-    .profile-modal-xp strong {
-        font-size: 17px;
+    .classement-xp strong {
+        font-size: 0.85rem;
     }
 }

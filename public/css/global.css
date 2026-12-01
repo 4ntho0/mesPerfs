@@ -1,8 +1,13 @@
+
 :root {
     /* Couleurs principales */
     --color-background: #0b1422;
     --color-card: #111e30;
     --color-card-light: #172943;
+
+    /* Fonds d'écran */
+    --background-desktop: url('');
+    --background-mobile: url('');
 
     /* Couleurs RPG */
     --color-primary: #328fff;
@@ -27,6 +32,27 @@
     /* Ombres */
     --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.2);
     --shadow-blue: 0 0 18px rgba(50, 143, 255, 0.25);
+}
+
+/* Fond général */
+body {
+    margin: 0;
+    background-color: var(--color-background);
+}
+
+/* Fond desktop */
+.background-page {
+    background-image: var(--background-desktop);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Fond mobile */
+@media (max-width: 768px) {
+    .background-page {
+        background-image: var(--background-mobile);
+    }
 }
 
 /* Carte standard */

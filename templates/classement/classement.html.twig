@@ -10,17 +10,19 @@
     <link rel="stylesheet" href="{{ asset('css/classement.css') }}">
 {% endblock %}
 
-
-
 {% block body %}
- {% include 'partials/_home_header.html.twig' %}
-    <main class="profile-page">
 
+    {% include 'partials/_home_header.html.twig' %}
+
+    <main class="profile-page background-page">
+
+        {# TITRE #}
         <div class="profile-title-panel classement-title">
             <h1>🏆 CLASSEMENT</h1>
         </div>
 
-        <section class="profile-main-panel classement-main-panel">
+        {# CONTENU PRINCIPAL #}
+        <section class="profile-main-panel classement-main-panel card-rpg">
 
             <div class="classement-list">
 
@@ -32,7 +34,7 @@
                     <button
                         type="button"
                         class="classement-card{% if loop.index == 1 %} classement-first{% elseif loop.index == 2 %} classement-second{% elseif loop.index == 3 %} classement-third{% endif %}"
-                        style="--rang-color: {{ rangJoueur ? rangJoueur.couleur : '#00bfff' }};"
+                        style="--rang-color: {{ rangJoueur ? rangJoueur.couleur : '#328fff' }};"
                         data-profile="{{ ligne.profilPublic|json_encode|e('html_attr') }}"
                         aria-label="Voir le profil de {{ joueur.username }}"
                     >
@@ -69,7 +71,7 @@
                             {% endif %}
                         </div>
 
-                        {# XP #}
+                        {# EXPÉRIENCE #}
                         <div class="classement-xp">
                             <strong>{{ joueur.xp|number_format(0, ',', ' ') }}</strong>
                             <span>XP</span>

@@ -1,0 +1,426 @@
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: var(--color-background);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+/* =========================================
+   PAGE DE CONNEXION
+========================================= */
+
+.login-page {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 40px 20px;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            rgba(50, 143, 255, 0.10),
+            transparent 55%
+        ),
+        var(--color-background);
+}
+
+
+/* =========================================
+   EFFETS D'ARRIÈRE-PLAN
+========================================= */
+
+.login-background-effect {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 650px;
+    height: 650px;
+
+    border: 1px solid rgba(50, 143, 255, 0.07);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.login-background-effect::before,
+.login-background-effect::after {
+    content: "";
+    position: absolute;
+
+    border: 1px solid rgba(50, 143, 255, 0.05);
+    border-radius: 50%;
+}
+
+.login-background-effect::before {
+    inset: 45px;
+}
+
+.login-background-effect::after {
+    inset: 100px;
+}
+
+
+/* =========================================
+   CARTE DE CONNEXION
+========================================= */
+
+.login-card {
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+    max-width: 460px;
+
+    padding: 42px;
+
+    background: linear-gradient(
+        145deg,
+        var(--color-card),
+        #0d1626
+    );
+
+    border: 1px solid var(--border-blue);
+    border-radius: var(--radius-large);
+
+    box-shadow:
+        var(--shadow-card),
+        0 0 35px rgba(50, 143, 255, 0.08);
+}
+
+
+/* =========================================
+   IDENTITÉ MESPERFS
+========================================= */
+
+.login-brand {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-logo-image {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(50, 143, 255, 0.15));
+}
+
+
+/* =========================================
+   SÉPARATEUR
+========================================= */
+
+.login-divider {
+    height: 1px;
+    margin: 30px 0;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--border-blue),
+        transparent
+    );
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.login-heading {
+    margin-bottom: 25px;
+}
+
+.login-eyebrow {
+    color: var(--color-primary-light);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.login-heading h2 {
+    margin: 9px 0 6px;
+
+    color: var(--color-text);
+    font-size: 1.45rem;
+    font-weight: 900;
+}
+
+.login-heading p {
+    margin: 0;
+
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+}
+
+
+/* =========================================
+   ERREUR DE CONNEXION
+========================================= */
+
+.login-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 13px 15px;
+    margin-bottom: 22px;
+
+    color: #ffaaaa;
+    background: rgba(224, 82, 82, 0.10);
+    border: 1px solid rgba(224, 82, 82, 0.35);
+    border-radius: var(--radius-small);
+
+    font-size: 0.82rem;
+}
+
+.error-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    width: 22px;
+    height: 22px;
+
+    color: white;
+    background: var(--color-danger);
+    border-radius: 50%;
+
+    font-weight: 900;
+}
+
+
+/* =========================================
+   UTILISATEUR DÉJÀ CONNECTÉ
+========================================= */
+
+.login-connected {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+
+    color: var(--color-text-muted);
+    background: rgba(66, 189, 131, 0.08);
+    border: 1px solid rgba(66, 189, 131, 0.3);
+    border-radius: var(--radius-small);
+
+    font-size: 0.82rem;
+    line-height: 1.6;
+}
+
+.login-connected strong {
+    color: var(--color-success);
+}
+
+.login-connected a {
+    display: block;
+    margin-top: 5px;
+
+    color: var(--color-primary-light);
+    text-decoration: none;
+}
+
+
+/* =========================================
+   FORMULAIRE
+========================================= */
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.login-field label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: var(--color-primary-light);
+    font-size: 0.68rem;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+}
+
+.login-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 0 15px;
+
+    background: var(--color-background);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-small);
+
+    transition: 0.2s ease;
+}
+
+.login-input-wrapper:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(50, 143, 255, 0.12);
+}
+
+.input-icon {
+    color: var(--color-primary);
+    font-size: 1.2rem;
+}
+
+.login-input-wrapper input {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 0;
+
+    color: var(--color-text);
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.login-input-wrapper input::placeholder {
+    color: var(--color-text-muted);
+    opacity: 0.7;
+}
+
+
+/* =========================================
+   BOUTON DE CONNEXION
+========================================= */
+
+.login-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+    padding: 15px 20px;
+    margin-top: 8px;
+
+    color: white;
+    background: linear-gradient(
+        135deg,
+        #1675df,
+        #249bff
+    );
+
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.login-button:hover {
+    background: linear-gradient(
+        135deg,
+        #2589f5,
+        #48adff
+    );
+
+    box-shadow: var(--shadow-blue);
+    transform: translateY(-2px);
+}
+
+.login-button-arrow {
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+}
+
+.login-button:hover .login-button-arrow {
+    transform: translateX(4px);
+}
+
+
+/* =========================================
+   PIED DE CARTE
+========================================= */
+
+.login-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 30px;
+
+    color: var(--color-text-muted);
+    font-size: 0.58rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    white-space: nowrap;
+}
+
+.footer-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border-default);
+}
+
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+.login-copyright {
+    position: absolute;
+    bottom: 18px;
+
+    margin: 0;
+
+    color: var(--color-text-muted);
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0.55;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 500px) {
+
+    .login-page {
+        padding: 25px 15px 55px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .login-brand h1 {
+        font-size: 1.7rem;
+    }
+
+    .login-heading h2 {
+        font-size: 1.25rem;
+    }
+
+    .login-background-effect {
+        width: 400px;
+        height: 400px;
+    }
+}
