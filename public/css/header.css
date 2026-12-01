@@ -183,8 +183,8 @@
 }
 
 .header-player-rank img {
-    width: 75px;
-    height: 75px;
+    width: 110px;
+    height: 110px;
     flex: 0 0 75px;
     object-fit: contain;
 }

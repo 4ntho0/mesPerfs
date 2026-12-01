@@ -12,6 +12,7 @@
 
 {% block body %}
     {% include 'partials/_home_header.html.twig' %}
+
     <main class="profile-page">
 
         {# TITRE #}
@@ -20,15 +21,20 @@
         </div>
 
         {# PANNEAU PRINCIPAL #}
-        <section class="profile-main-panel profile-edit-panel">
+        <section class="profile-main-panel profile-edit-panel card-rpg card-rpg-blue">
 
             {{ form_start(form, {'attr': {'class': 'profile-edit-form'}}) }}
 
-                {# IDENTITÉ #}
-                <div class="edit-section">
-                    <h2>♟ INFORMATIONS PERSONNELLES</h2>
+                {# INFORMATIONS PERSONNELLES #}
+                <section class="edit-section">
+
+                    <div class="edit-section-heading">
+                        <span class="edit-section-icon">♟</span>
+                        <h2>INFORMATIONS PERSONNELLES</h2>
+                    </div>
 
                     <div class="edit-fields">
+
                         <div class="edit-field">
                             {{ form_row(form.username) }}
                         </div>
@@ -44,16 +50,23 @@
                         <div class="edit-field">
                             {{ form_row(form.dateNaissance) }}
                         </div>
+
                     </div>
-                </div>
+
+                </section>
 
                 <div class="profile-separator"></div>
 
                 {# INFORMATIONS PHYSIQUES #}
-                <div class="edit-section">
-                    <h2>⚖ INFORMATIONS PHYSIQUES</h2>
+                <section class="edit-section">
+
+                    <div class="edit-section-heading">
+                        <span class="edit-section-icon">⚖</span>
+                        <h2>INFORMATIONS PHYSIQUES</h2>
+                    </div>
 
                     <div class="edit-fields edit-fields-physical">
+
                         <div class="edit-field">
                             {{ form_row(form.poids) }}
                         </div>
@@ -61,19 +74,23 @@
                         <div class="edit-field">
                             {{ form_row(form.taille) }}
                         </div>
+
                     </div>
-                </div>
+
+                </section>
 
                 <div class="profile-separator"></div>
 
-                {# BOUTONS #}
+                {# ACTIONS #}
                 <div class="edit-actions">
 
-                    <a href="{{ path('app_profile') }}" class="edit-cancel-button">
+                    <a href="{{ path('app_profile') }}"
+                       class="edit-cancel-button">
                         ANNULER
                     </a>
 
-                    <button type="submit" class="edit-save-button">
+                    <button type="submit"
+                            class="edit-save-button btn-rpg">
                         ENREGISTRER
                     </button>
 
@@ -84,5 +101,4 @@
         </section>
 
     </main>
-
 {% endblock %}

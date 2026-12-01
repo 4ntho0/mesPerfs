@@ -1,5 +1,4 @@
 
-
 {% extends 'base.html.twig' %}
 
 {% block title %}Mon profil - MesPerfs{% endblock %}
@@ -10,9 +9,9 @@
     <link rel="stylesheet" href="{{ asset('css/profil.css') }}">
 {% endblock %}
 
-
 {% block body %}
     {% include 'partials/_home_header.html.twig' %}
+
     <main class="profile-page">
 
         {# TITRE #}
@@ -21,17 +20,15 @@
         </div>
 
         {# PANNEAU PRINCIPAL #}
-        <section class="profile-main-panel">
+        <section class="profile-main-panel card-rpg card-rpg-blue">
 
             {# IDENTITÉ #}
             <div class="profile-identity">
 
                 <div class="profile-avatar-panel">
-                    <img
-                        src="{{ asset('images/outils/Avatar.png') }}"
-                        alt="Avatar du profil"
-                        class="profile-avatar"
-                    >
+                    <div class="profile-avatar">
+                        {{ user.username|first|upper }}
+                    </div>
                 </div>
 
                 <div class="profile-identity-info">
@@ -60,7 +57,7 @@
 
             <div class="profile-separator"></div>
 
-            {# DATES #}
+            {# INFORMATIONS PERSONNELLES #}
             <div class="profile-information">
 
                 <div class="profile-line">
@@ -83,7 +80,7 @@
 
             <div class="profile-separator"></div>
 
-            {# XP #}
+            {# EXPÉRIENCE #}
             <div class="profile-line profile-xp">
                 <span class="profile-icon">⭐</span>
                 <span class="profile-label">XP TOTAL</span>
@@ -94,7 +91,7 @@
 
             <div class="profile-separator"></div>
 
-            {# POIDS ET TAILLE #}
+            {# INFORMATIONS PHYSIQUES #}
             <div class="profile-physical">
 
                 <div class="profile-line">
@@ -122,6 +119,7 @@
 
                 <div class="badges-title">
                     <h2>BADGES DÉBLOQUÉS</h2>
+
                     <span class="badges-count">
                         {{ user.badges|length }}
                     </span>
@@ -158,9 +156,10 @@
 
             </section>
 
-            {# MODIFICATION #}
+            {# MODIFICATION DU PROFIL #}
             <div class="profile-actions">
-                <a href="{{ path('app_profile_edit') }}" class="profile-edit-button">
+                <a href="{{ path('app_profile_edit') }}"
+                   class="profile-edit-button btn-rpg">
                     ✎ MODIFIER MON PROFIL
                 </a>
             </div>
@@ -168,5 +167,4 @@
         </section>
 
     </main>
-
 {% endblock %}

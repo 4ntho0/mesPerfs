@@ -1,0 +1,77 @@
+:root {
+    /* Couleurs principales */
+    --color-background: #0b1422;
+    --color-card: #111e30;
+    --color-card-light: #172943;
+
+    /* Couleurs RPG */
+    --color-primary: #328fff;
+    --color-primary-light: #65aaff;
+    --color-gold: #e8bd59;
+    --color-danger: #e05252;
+    --color-success: #42bd83;
+
+    /* Textes */
+    --color-text: #e8edf7;
+    --color-text-muted: #91a4c0;
+
+    /* Bordures */
+    --border-default: rgba(75, 119, 177, 0.22);
+    --border-blue: rgba(65, 143, 255, 0.45);
+
+    /* Formes */
+    --radius-small: 7px;
+    --radius-medium: 11px;
+    --radius-large: 14px;
+
+    /* Ombres */
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.2);
+    --shadow-blue: 0 0 18px rgba(50, 143, 255, 0.25);
+}
+
+/* Carte standard */
+.card-rpg {
+    padding: 22px;
+    background: linear-gradient(145deg, var(--color-card), #0d1626);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-medium);
+    box-shadow: var(--shadow-card);
+}
+
+/* Carte avec accent bleu */
+.card-rpg-blue {
+    border-color: var(--border-blue);
+}
+
+/* Carte avec accent or */
+.card-rpg-gold {
+    border-color: rgba(232, 189, 89, 0.4);
+}
+
+/* Bouton principal */
+.btn-rpg {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 20px;
+    border: none;
+    border-radius: var(--radius-small);
+    background: linear-gradient(135deg, #1675df, #249bff);
+    color: white;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-rpg:hover {
+    color: white;
+    background: linear-gradient(135deg, #2589f5, #48adff);
+    transform: translateY(-2px);
+}
+
+/* Bouton secondaire doré */
+.btn-rpg-gold {
+    background: linear-gradient(135deg, #d6a53c, #f0cb70);
+    color: #241b0b;
+}

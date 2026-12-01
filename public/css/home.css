@@ -1,3 +1,9 @@
+
+/* =========================================================
+   MESPERFS - PAGE D'ACCUEIL
+   Les composants communs sont gérés par global.css
+   ========================================================= */
+
 /* =========================================================
    BACKGROUND PC / MOBILE
    ========================================================= */
@@ -18,15 +24,15 @@ body {
         background-size: cover;
     }
 }
+
 /* =========================================================
-   MESPERFS - PAGE D'ACCUEIL
-   Univers RPG / sombre / bleu électrique / or
+   CONTENEUR PRINCIPAL
    ========================================================= */
 
 .home-page {
     width: min(1200px, calc(100% - 40px));
     margin: 35px auto 70px;
-    color: #e8edf7;
+    color: var(--color-text);
 }
 
 /* =========================================================
@@ -38,11 +44,6 @@ body {
     overflow: hidden;
     padding: 38px 42px;
     margin-bottom: 30px;
-    background:
-        linear-gradient(110deg, rgba(13, 25, 48, 0.98), rgba(8, 14, 29, 0.96));
-    border: 1px solid rgba(48, 130, 255, 0.28);
-    border-radius: 14px;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
 }
 
 .welcome-zone::before {
@@ -52,15 +53,15 @@ body {
     left: 0;
     width: 4px;
     height: 100%;
-    background: #2388ff;
-    box-shadow: 0 0 18px rgba(35, 136, 255, 0.7);
+    background: var(--color-primary);
+    box-shadow: var(--shadow-blue);
 }
 
 .welcome-zone::after {
     content: "✦";
     position: absolute;
-    right: 45px;
     top: 15px;
+    right: 45px;
     color: rgba(49, 135, 255, 0.10);
     font-size: 150px;
     pointer-events: none;
@@ -75,7 +76,7 @@ body {
 .welcome-eyebrow {
     display: inline-block;
     margin-bottom: 13px;
-    color: #4a9cff;
+    color: var(--color-primary-light);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 3px;
@@ -83,21 +84,21 @@ body {
 
 .welcome-zone h1 {
     margin: 0 0 13px;
-    color: #f3f6fc;
+    color: var(--color-text);
     font-size: clamp(1.8rem, 4vw, 2.6rem);
     font-weight: 800;
     letter-spacing: -1px;
 }
 
 .welcome-zone h1 span {
-    color: #3c96ff;
-    text-shadow: 0 0 18px rgba(60, 150, 255, 0.3);
+    color: var(--color-primary);
+    text-shadow: 0 0 18px rgba(50, 143, 255, 0.3);
 }
 
 .welcome-zone p {
     max-width: 650px;
     margin: 0;
-    color: #aab8ce;
+    color: var(--color-text-muted);
     font-size: 0.98rem;
     line-height: 1.7;
 }
@@ -107,19 +108,19 @@ body {
     align-items: center;
     gap: 10px;
     margin-top: 25px;
-    color: #667995;
+    color: var(--color-text-muted);
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 2px;
 }
 
 .welcome-decoration-symbol {
-    color: #e5b84b;
+    color: var(--color-gold);
     font-size: 1rem;
 }
 
 .welcome-decoration-text {
-    color: #7285a2;
+    color: var(--color-text-muted);
 }
 
 /* =========================================================
@@ -135,7 +136,7 @@ body {
 
 .section-heading h2 {
     margin: 0;
-    color: #eaf1ff;
+    color: var(--color-text);
     font-size: 1.05rem;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -147,7 +148,7 @@ body {
     height: 1px;
     background: linear-gradient(
         90deg,
-        rgba(55, 139, 255, 0.45),
+        var(--border-blue),
         transparent
     );
 }
@@ -169,10 +170,6 @@ body {
     overflow: hidden;
     min-height: 155px;
     padding: 28px 32px;
-    border-radius: 13px;
-    background: #101b2d;
-    border: 1px solid rgba(65, 130, 220, 0.25);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
@@ -181,23 +178,27 @@ body {
 }
 
 .training-card-active {
-    background:
-        linear-gradient(110deg, rgba(12, 35, 62, 0.98), rgba(13, 23, 41, 0.98));
-    border-color: rgba(42, 139, 255, 0.55);
+    background: linear-gradient(
+        110deg,
+        rgba(12, 35, 62, 0.98),
+        rgba(13, 23, 41, 0.98)
+    );
 }
 
 .training-card-active:hover {
-    border-color: #328fff;
+    border-color: var(--color-primary);
 }
 
 .training-card-new {
-    background:
-        linear-gradient(110deg, rgba(34, 29, 20, 0.95), rgba(18, 24, 35, 0.98));
-    border-color: rgba(210, 165, 65, 0.35);
+    background: linear-gradient(
+        110deg,
+        rgba(34, 29, 20, 0.95),
+        rgba(18, 24, 35, 0.98)
+    );
 }
 
 .training-card-new:hover {
-    border-color: rgba(230, 185, 80, 0.75);
+    border-color: var(--color-gold);
 }
 
 .training-card-content {
@@ -210,90 +211,74 @@ body {
     align-items: center;
     gap: 9px;
     margin-bottom: 12px;
-    color: #65aaff;
+    color: var(--color-primary-light);
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 1.8px;
 }
 
 .training-card-new .training-status {
-    color: #e4b95d;
+    color: var(--color-gold);
 }
 
 .status-indicator {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #36a0ff;
-    box-shadow: 0 0 10px rgba(54, 160, 255, 0.8);
+    background: var(--color-primary-light);
+    box-shadow: 0 0 10px rgba(101, 170, 255, 0.8);
 }
 
 .training-card-new .status-indicator {
-    background: #e5b84b;
-    box-shadow: 0 0 10px rgba(229, 184, 75, 0.7);
+    background: var(--color-gold);
+    box-shadow: 0 0 10px rgba(232, 189, 89, 0.7);
 }
 
 .training-card h3 {
     margin: 0 0 9px;
-    color: #f2f6ff;
+    color: var(--color-text);
     font-size: 1.35rem;
     font-weight: 800;
 }
 
 .training-card p {
     margin: 0;
-    color: #9cacc3;
+    color: var(--color-text-muted);
     font-size: 0.9rem;
 }
 
 .training-button {
     position: relative;
     z-index: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
     gap: 12px;
     min-width: 225px;
     padding: 15px 20px;
-    border-radius: 7px;
-    color: #fff;
     font-size: 0.78rem;
-    font-weight: 800;
     letter-spacing: 1px;
     text-align: center;
-    text-decoration: none;
-    transition: all 0.25s ease;
 }
 
 .training-button-resume {
-    background: linear-gradient(135deg, #1675df, #249bff);
     box-shadow: 0 4px 18px rgba(25, 126, 238, 0.25);
 }
 
 .training-button-resume:hover {
-    color: #fff;
-    background: linear-gradient(135deg, #2589f5, #48adff);
     box-shadow: 0 5px 22px rgba(25, 126, 238, 0.45);
-    transform: translateY(-2px);
 }
 
 .training-button-new {
-    color: #241b0b;
-    background: linear-gradient(135deg, #d6a53c, #f0cb70);
     box-shadow: 0 4px 18px rgba(214, 165, 60, 0.2);
 }
 
 .training-button-new:hover {
     color: #1d170b;
-    background: linear-gradient(135deg, #e8b94f, #ffdc88);
     box-shadow: 0 5px 22px rgba(214, 165, 60, 0.4);
-    transform: translateY(-2px);
 }
 
 .training-card-decoration {
     position: absolute;
-    right: 230px;
     top: 50%;
+    right: 230px;
     color: rgba(65, 145, 255, 0.07);
     font-size: 110px;
     transform: translateY(-50%);
@@ -319,15 +304,12 @@ body {
     overflow: hidden;
     min-height: 145px;
     padding: 23px 24px;
-    background: linear-gradient(145deg, #121f33, #0d1626);
-    border: 1px solid rgba(75, 119, 177, 0.22);
-    border-radius: 11px;
     transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
 .weekly-stat-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(55, 143, 255, 0.55);
+    border-color: var(--border-blue);
 }
 
 .weekly-stat-card::after {
@@ -339,14 +321,15 @@ body {
     height: 110px;
     border: 1px solid rgba(56, 137, 255, 0.09);
     border-radius: 50%;
-    box-shadow: 0 0 0 12px rgba(56, 137, 255, 0.025),
-                0 0 0 25px rgba(56, 137, 255, 0.02);
+    box-shadow:
+        0 0 0 12px rgba(56, 137, 255, 0.025),
+        0 0 0 25px rgba(56, 137, 255, 0.02);
 }
 
 .weekly-stat-label {
     display: block;
     margin-bottom: 14px;
-    color: #91a4c0;
+    color: var(--color-text-muted);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 1.5px;
@@ -355,21 +338,21 @@ body {
 
 .weekly-stat-value {
     display: block;
-    color: #f1f5fc;
+    color: var(--color-text);
     font-size: 2rem;
     font-weight: 800;
     line-height: 1.2;
 }
 
 .weekly-stat-xp {
-    color: #e8bd59;
+    color: var(--color-gold);
     text-shadow: 0 0 15px rgba(232, 189, 89, 0.15);
 }
 
 .weekly-stat-description {
     display: block;
     margin-top: 8px;
-    color: #71839f;
+    color: var(--color-text-muted);
     font-size: 0.78rem;
 }
 
@@ -396,7 +379,7 @@ body {
 
 .journal-history-link {
     flex-shrink: 0;
-    color: #58a3ff;
+    color: var(--color-primary-light);
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.7px;
@@ -420,15 +403,21 @@ body {
     align-items: center;
     gap: 20px;
     padding: 17px 20px;
-    background: linear-gradient(100deg, #111e30, #0e1828);
-    border: 1px solid rgba(73, 113, 166, 0.2);
-    border-radius: 9px;
+    background: linear-gradient(
+        100deg,
+        var(--color-card),
+        #0e1828
+    );
     transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .journal-card:hover {
-    background: linear-gradient(100deg, #172943, #111e31);
-    border-color: rgba(54, 139, 255, 0.5);
+    background: linear-gradient(
+        100deg,
+        var(--color-card-light),
+        #111e31
+    );
+    border-color: var(--border-blue);
 }
 
 .journal-date {
@@ -437,11 +426,11 @@ body {
     align-items: center;
     justify-content: center;
     padding-right: 17px;
-    border-right: 1px solid rgba(93, 125, 169, 0.25);
+    border-right: 1px solid var(--border-default);
 }
 
 .journal-date-day {
-    color: #eaf2ff;
+    color: var(--color-text);
     font-size: 1.55rem;
     font-weight: 800;
     line-height: 1;
@@ -449,7 +438,7 @@ body {
 
 .journal-date-month {
     margin-top: 5px;
-    color: #5da6ff;
+    color: var(--color-primary-light);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 1px;
@@ -458,7 +447,7 @@ body {
 
 .journal-date-year {
     margin-top: 3px;
-    color: #73849d;
+    color: var(--color-text-muted);
     font-size: 0.65rem;
 }
 
@@ -469,18 +458,18 @@ body {
 .journal-muscles-label {
     display: block;
     margin-bottom: 7px;
-    color: #e5ecf8;
+    color: var(--color-text);
     font-size: 0.92rem;
     font-weight: 800;
 }
 
 .journal-time {
-    color: #7f91ac;
+    color: var(--color-text-muted);
     font-size: 0.76rem;
 }
 
 .journal-xp {
-    color: #e8bd59;
+    color: var(--color-gold);
     font-size: 0.9rem;
     font-weight: 800;
     white-space: nowrap;
@@ -492,8 +481,8 @@ body {
     justify-content: center;
     width: 32px;
     height: 32px;
-    border-radius: 6px;
-    color: #65aaff;
+    border-radius: var(--radius-small);
+    color: var(--color-primary-light);
     font-size: 1.3rem;
     text-decoration: none;
     transition: background 0.2s ease, color 0.2s ease;
@@ -506,17 +495,15 @@ body {
 
 .journal-empty {
     padding: 42px 20px;
-    color: #8192aa;
+    color: var(--color-text-muted);
     text-align: center;
-    background: #101b2c;
-    border: 1px dashed rgba(83, 125, 181, 0.3);
-    border-radius: 10px;
+    border-style: dashed;
 }
 
 .journal-empty-symbol {
     display: block;
     margin-bottom: 12px;
-    color: #e1b552;
+    color: var(--color-gold);
     font-size: 2rem;
 }
 
@@ -531,7 +518,7 @@ body {
 
 @media (max-width: 850px) {
     .home-page {
-        width: min(100% - 30px, 720px);
+        width: min(calc(100% - 30px), 720px);
         margin-top: 25px;
     }
 
@@ -549,8 +536,8 @@ body {
     }
 
     .training-card-decoration {
-        right: 20px;
         top: 35px;
+        right: 20px;
         font-size: 75px;
         transform: none;
     }
@@ -598,8 +585,8 @@ body {
     }
 
     .welcome-zone::after {
-        right: 10px;
         top: 35px;
+        right: 10px;
         font-size: 90px;
     }
 

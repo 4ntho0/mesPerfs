@@ -263,8 +263,8 @@
 }
 
 .rang-icon img {
-    width: 105px;
-    height: 105px;
+    width: 155px;
+    height: 155px;
     object-fit: contain;
     filter: drop-shadow(0 0 9px rgba(0, 0, 0, 0.35));
     transition: transform 0.25s ease;
@@ -582,8 +582,8 @@
     }
 
     .rang-icon img {
-        width: 82px;
-        height: 82px;
+        width: 120px;
+        height: 1200px;
     }
 
     .rang-info h4 {

@@ -62,13 +62,7 @@
                                     class="rang-card{% if estRangActuel %} rang-card-current{% endif %}"
                                     style="--rang-color: {{ rang.couleur }}"
                                 >
-
-                                    {% if estRangActuel %}
-                                        <span class="rang-current-label">
-                                            TON RANG ACTUEL
-                                        </span>
-                                    {% endif %}
-
+                                        
                                     <div class="rang-card-top">
                                         <span class="rang-card-number">
                                             RANG #{{ '%02d'|format(rang.ordre) }}
