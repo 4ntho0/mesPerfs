@@ -1,58 +1,53 @@
 
-document.addEventListener('DOMContentLoaded', function () {
-
+function initBurgerMenu() {
     const burgerButton = document.getElementById('burgerButton');
     const burgerLinks = document.getElementById('burgerLinks');
 
-    // Vérification de la présence du menu
     if (!burgerButton || !burgerLinks) {
         return;
     }
 
-    // Ouvrir / fermer le menu
-    burgerButton.addEventListener('click', function () {
+    // Éviter de rattacher plusieurs fois les événements
+    if (burgerButton.dataset.initialized === 'true') {
+        return;
+    }
+
+    burgerButton.dataset.initialized = 'true';
+
+    burgerButton.addEventListener('click', function (event) {
+        event.stopPropagation();
 
         const isOpen = burgerLinks.classList.toggle('active');
 
-        burgerButton.setAttribute('aria-expanded', isOpen);
-
+        burgerButton.setAttribute('aria-expanded', String(isOpen));
         burgerButton.setAttribute(
             'aria-label',
             isOpen ? 'Fermer le menu' : 'Ouvrir le menu'
         );
-
     });
 
-    // Fermer le menu en cliquant à l'extérieur
     document.addEventListener('click', function (event) {
-
         if (
             !burgerButton.contains(event.target) &&
             !burgerLinks.contains(event.target)
         ) {
             closeMenu();
         }
-
     });
 
-    // Fermer le menu après sélection d'un lien
     burgerLinks.querySelectorAll('a').forEach(function (link) {
-
-        link.addEventListener('click', function () {
-            closeMenu();
-        });
-
+        link.addEventListener('click', closeMenu);
     });
 
-    // Fonction de fermeture
     function closeMenu() {
-
         burgerLinks.classList.remove('active');
-
         burgerButton.setAttribute('aria-expanded', 'false');
-
         burgerButton.setAttribute('aria-label', 'Ouvrir le menu');
-
     }
+}
 
-});
+// Chargement classique
+document.addEventListener('DOMContentLoaded', initBurgerMenu);
+
+// Navigation avec Turbo
+document.addEventListener('turbo:load', initBurgerMenu);
